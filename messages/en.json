@@ -144,18 +144,7 @@
       "mostPopular": "Most popular",
       "btnShowMore": "Show more features",
       "btnShowLess": "Show fewer features",
-      "availableAddons": "Add-ons for any package",
-      "addons": {
-        "photoBooth": "Photo booth",
-        "stageSparks": "Stage sparks",
-        "liveVocalist": "Live vocalist",
-        "saxophonist": "Saxophonist",
-        "loveSign": "Love Sign",
-        "lowFog": "Low Fog",
-        "confetti": "Confetti",
-        "extraDj": "Extra DJ",
-        "customNeon": "Custom Neon"
-      }
+      "availableAddons": "Add-ons"
     },
     "Process": {
       "sectionLabel": "How it works",

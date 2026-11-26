@@ -144,18 +144,7 @@
       "mostPopular": "Najpopularniejszy",
       "btnShowMore": "Pokaż więcej",
       "btnShowLess": "Pokaż mniej",
-      "availableAddons": "Dodatki do każdego pakietu",
-      "addons": {
-        "photoBooth": "Fotobudka",
-        "stageSparks": "Fontanny iskier",
-        "liveVocalist": "Wokalista na żywo",
-        "saxophonist": "Saksofonista",
-        "loveSign": "Napis LOVE",
-        "lowFog": "Ciężki dym",
-        "confetti": "Konfetti",
-        "extraDj": "Dodatkowy DJ",
-        "customNeon": "Neon na zamówienie"
-      }
+      "availableAddons": "Dodatki"
     },
     "Process": {
       "sectionLabel": "Jak to działa",
