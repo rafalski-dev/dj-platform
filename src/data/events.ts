@@ -55,6 +55,10 @@ export async function getEventDetails(eventId: string) {
       wedding: true,
       contract: { select: { id: true, number: true, contractNumber: true, createdAt: true } },
       playlist: { select: { id: true, _count: { select: { songs: true } } } },
+      eventAddons: {
+        select: { id: true, price: true, addon: { select: { namePl: true, nameEn: true } } },
+        orderBy: { addon: { createdAt: "asc" } },
+      },
     },
   });
 }
@@ -66,7 +70,11 @@ export async function getEventToEdit(eventId: string) {
 
   return db.event.findUnique({
     where: { id: eventId },
-    include: { wedding: true, client: { select: { id: true, name: true } } },
+    include: {
+      wedding: true,
+      client: { select: { id: true, name: true } },
+      eventAddons: { select: { addonId: true } },
+    },
   });
 }
 

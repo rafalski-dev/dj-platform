@@ -1,12 +1,11 @@
 import type { useTranslations } from "next-intl";
 import z from "zod";
-import { EventType, AddonType, Package, WeddingKind } from "../../generated";
+import { EventType, Package, WeddingKind } from "../../generated";
 
 type CreateEventTranslator = ReturnType<typeof useTranslations<"Admin.Events.Form">>;
 
 export function createEventSchema(t: CreateEventTranslator) {
   const type = Object.values(EventType);
-  const addons = Object.values(AddonType);
   const eventPackage = Object.values(Package);
   const weddingKind = Object.values(WeddingKind);
 
@@ -96,7 +95,8 @@ export function createEventSchema(t: CreateEventTranslator) {
       package: z
         .object({
           eventPackage: z.enum(eventPackage, t("package.required.package")),
-          addons: z.array(z.enum(addons)),
+          // ids from the addons table (Settings → Add-ons)
+          addons: z.array(z.string()),
           message: z.string().max(2000, t("package.message.max")),
         })
         .superRefine((data, ctx) => {

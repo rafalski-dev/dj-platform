@@ -9,6 +9,12 @@ import { createEventSchema, CreateEventSchema } from "@/validation/events";
 import { getTranslations } from "next-intl/server";
 import { revalidatePath } from "next/cache";
 
+// Add-ons come only with the Signature package – switching the package clears them in the form,
+// this makes sure the server agrees
+function selectedAddonIds(data: CreateEventSchema) {
+  return data.package.eventPackage === "Signature" ? data.package.addons : [];
+}
+
 export async function createEventAction(formData: CreateEventSchema, allowSameDay: boolean) {
   await adminCheck();
   const t = await getTranslations("Admin.Events.Form");
@@ -38,8 +44,21 @@ export async function createEventAction(formData: CreateEventSchema, allowSameDa
       };
   }
 
+  // each event keeps the price the add-on had when it was booked
+  const addons = await db.addon.findMany({
+    where: { id: { in: selectedAddonIds(result.data) } },
+    select: { id: true, price: true },
+  });
+
   try {
-    await db.event.create({ data: eventDataFormatter(result.data) });
+    await db.event.create({
+      data: {
+        ...eventDataFormatter(result.data),
+        eventAddons: {
+          create: addons.map((addon) => ({ addonId: addon.id, price: addon.price })),
+        },
+      },
+    });
   } catch (err) {
     console.error(err);
     return { success: false, status: "error", message: t("serverMessage.unknown") };
@@ -111,11 +130,27 @@ export async function editEventAction(
   const { wedding, ...eventData } =
     "wedding" in formatted ? formatted : { ...formatted, wedding: undefined };
   const weddingData = wedding?.create;
+  const addonIds = selectedAddonIds(result.data);
 
   try {
     const event = await db.$transaction(async (tx) => {
       // An event that's no longer a wedding shouldn't keep its wedding details.
       if (!weddingData) await tx.weddingDetails.deleteMany({ where: { eventId } });
+
+      // Add-ons that stay selected keep the price they were booked with,
+      // unselected ones are removed and new ones get today's price.
+      await tx.eventAddons.deleteMany({ where: { eventId, addonId: { notIn: addonIds } } });
+      const booked = await tx.eventAddons.findMany({
+        where: { eventId },
+        select: { addonId: true },
+      });
+      const newAddons = await tx.addon.findMany({
+        where: { id: { in: addonIds, notIn: booked.map((row) => row.addonId) } },
+        select: { id: true, price: true },
+      });
+      await tx.eventAddons.createMany({
+        data: newAddons.map((addon) => ({ eventId, addonId: addon.id, price: addon.price })),
+      });
 
       return tx.event.update({
         where: { id: eventId },

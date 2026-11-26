@@ -107,3 +107,41 @@ export function contractDetailsSchema(t: SettingsTranslator) {
 }
 
 export type ContractDetailsType = z.infer<ReturnType<typeof contractDetailsSchema>>;
+
+export function addonSchema(t: SettingsTranslator) {
+  return z
+    .object({
+      namePl: z
+        .string()
+        .trim()
+        .min(1, { error: t("fields.addonName.required") })
+        .max(100, { error: t("fields.addonName.tooLong") }),
+      // optional – the Polish name is shown on the English site when it's empty
+      nameEn: z
+        .string()
+        .trim()
+        .max(100, { error: t("fields.addonName.tooLong") }),
+      // whole PLN as typed in the input – the action turns it into a number
+      price: z.string().trim(),
+      // a free add-on is saved with price 0, so the price input can stay empty
+      isFree: z.boolean(),
+      descriptionPl: z
+        .string()
+        .trim()
+        .max(300, { error: t("fields.addonDescription.tooLong") }),
+      descriptionEn: z
+        .string()
+        .trim()
+        .max(300, { error: t("fields.addonDescription.tooLong") }),
+    })
+    .refine((val) => val.isFree || val.price !== "", {
+      error: t("fields.addonPrice.required"),
+      path: ["price"],
+    })
+    .refine((val) => val.isFree || val.price === "" || /^[1-9]\d{0,5}$/.test(val.price), {
+      error: t("fields.addonPrice.validation"),
+      path: ["price"],
+    });
+}
+
+export type AddonDetailsType = z.infer<ReturnType<typeof addonSchema>>;

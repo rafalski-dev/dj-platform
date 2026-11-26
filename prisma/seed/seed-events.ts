@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import { AddonType, EventStatus, EventType, Package, Prisma, WeddingKind } from "../../generated";
+import { EventStatus, EventType, Package, Prisma, WeddingKind } from "../../generated";
 import { dateFormatter } from "@/lib/utils";
 
 type SeedWedding = {
@@ -27,7 +27,8 @@ type SeedEvent = {
   type: EventType;
   status?: EventStatus;
   package: Package;
-  addons: AddonType[];
+  // Polish names from seed-addons.ts – run that seed first
+  addons: string[];
 };
 
 const eventsData: SeedEvent[] = [
@@ -52,7 +53,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     package: Package.Premium,
-    addons: [AddonType.PhotoBooth, AddonType.LowFog],
+    addons: ["Fotobudka", "Ciężki dym"],
   },
   {
     clientName: "Magdalena Adamczyk",
@@ -77,7 +78,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Completed,
     package: Package.Signature,
-    addons: [AddonType.LowFog, AddonType.StageSparks, AddonType.LoveSign],
+    addons: ["Ciężki dym", "Fontanny iskier", "Napis LOVE"],
   },
   {
     clientName: "Katarzyna Zając",
@@ -99,7 +100,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Completed,
     package: Package.Premium,
-    addons: [AddonType.PhotoBooth],
+    addons: ["Fotobudka"],
   },
   {
     clientName: "Łukasz Górecki",
@@ -112,7 +113,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Anniversary,
     status: EventStatus.Completed,
     package: Package.Classic,
-    addons: [AddonType.Saxophonist],
+    addons: ["Saksofonista"],
   },
   {
     clientName: "Joanna Kaczmarek",
@@ -127,7 +128,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Birthday_18,
     status: EventStatus.Completed,
     package: Package.Classic,
-    addons: [AddonType.PhotoBooth, AddonType.Confetti],
+    addons: ["Fotobudka", "Konfetti"],
   },
   {
     clientName: "Miejski Ośrodek Kultury",
@@ -155,7 +156,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Corporate_Event,
     status: EventStatus.Completed,
     package: Package.Premium,
-    addons: [AddonType.CustomNeon, AddonType.Saxophonist],
+    addons: ["Neon na zamówienie", "Saksofonista"],
   },
   {
     clientName: "Młyn Events",
@@ -183,7 +184,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Other,
     status: EventStatus.Active,
     package: Package.Classic,
-    addons: [AddonType.Confetti],
+    addons: ["Konfetti"],
   },
   {
     clientName: "Panorama Group",
@@ -198,7 +199,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Corporate_Event,
     status: EventStatus.Active,
     package: Package.Premium,
-    addons: [AddonType.LiveVocalist],
+    addons: ["Wokalista na żywo"],
   },
   {
     clientName: "Natalia Baran",
@@ -213,7 +214,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Prom,
     status: EventStatus.Active,
     package: Package.Premium,
-    addons: [AddonType.StageSparks, AddonType.Confetti],
+    addons: ["Fontanny iskier", "Konfetti"],
   },
   {
     clientName: "Aleksandra Kubiak",
@@ -226,7 +227,7 @@ const eventsData: SeedEvent[] = [
     guestCount: 30,
     type: EventType.Birthday_18,
     package: Package.Classic,
-    addons: [AddonType.PhotoBooth],
+    addons: ["Fotobudka"],
   },
   {
     clientName: "Zuzanna Michalska",
@@ -250,7 +251,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Active,
     package: Package.Signature,
-    addons: [AddonType.LowFog, AddonType.StageSparks, AddonType.PhotoBooth, AddonType.LiveVocalist],
+    addons: ["Ciężki dym", "Fontanny iskier", "Fotobudka", "Wokalista na żywo"],
   },
   {
     clientName: "Agnieszka Wróbel",
@@ -291,7 +292,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Active,
     package: Package.Premium,
-    addons: [AddonType.LowFog, AddonType.LoveSign],
+    addons: ["Ciężki dym", "Napis LOVE"],
   },
   {
     clientName: "Tomasz Nowicki",
@@ -315,7 +316,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Completed,
     package: Package.Premium,
-    addons: [AddonType.PhotoBooth, AddonType.LowFog],
+    addons: ["Fotobudka", "Ciężki dym"],
   },
   {
     clientName: "Weronika Dudek",
@@ -329,7 +330,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Birthday_18,
     status: EventStatus.Completed,
     package: Package.Classic,
-    addons: [AddonType.Confetti],
+    addons: ["Konfetti"],
   },
   {
     clientName: "Michał Pawlak",
@@ -351,7 +352,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Completed,
     package: Package.Signature,
-    addons: [AddonType.StageSparks, AddonType.LowFog, AddonType.Saxophonist, AddonType.CustomNeon],
+    addons: ["Fontanny iskier", "Ciężki dym", "Saksofonista", "Neon na zamówienie"],
   },
   {
     clientName: "Sebastian Czarnecki",
@@ -365,7 +366,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Festival,
     status: EventStatus.Completed,
     package: Package.Classic,
-    addons: [AddonType.ExtraDj],
+    addons: ["Dodatkowy DJ"],
   },
   {
     clientName: "Julia Kołodziej",
@@ -390,7 +391,7 @@ const eventsData: SeedEvent[] = [
     status: EventStatus.Cancelled,
     message: "Para przełożyła ślub na kolejny rok.",
     package: Package.Premium,
-    addons: [AddonType.PhotoBooth],
+    addons: ["Fotobudka"],
   },
   {
     clientName: "Anna Lewandowska",
@@ -404,7 +405,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Other,
     status: EventStatus.Active,
     package: Package.Premium,
-    addons: [AddonType.PhotoBooth, AddonType.CustomNeon],
+    addons: ["Fotobudka", "Neon na zamówienie"],
   },
   {
     clientName: "TechConf Polska",
@@ -432,7 +433,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Corporate_Event,
     status: EventStatus.Active,
     package: Package.Premium,
-    addons: [AddonType.PhotoBooth, AddonType.ExtraDj],
+    addons: ["Fotobudka", "Dodatkowy DJ"],
   },
   {
     clientName: "Martyna Krawczyk",
@@ -446,7 +447,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Prom,
     status: EventStatus.Active,
     package: Package.Premium,
-    addons: [AddonType.StageSparks, AddonType.Confetti, AddonType.ExtraDj],
+    addons: ["Fontanny iskier", "Konfetti", "Dodatkowy DJ"],
   },
   {
     clientName: "Magdalena Adamczyk",
@@ -459,7 +460,7 @@ const eventsData: SeedEvent[] = [
     guestCount: 40,
     type: EventType.Anniversary,
     package: Package.Classic,
-    addons: [AddonType.Saxophonist],
+    addons: ["Saksofonista"],
   },
   {
     clientName: "Mateusz Król",
@@ -500,7 +501,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Active,
     package: Package.Premium,
-    addons: [AddonType.LowFog, AddonType.PhotoBooth],
+    addons: ["Ciężki dym", "Fotobudka"],
   },
   {
     clientName: "Patrycja Sobczak",
@@ -513,7 +514,7 @@ const eventsData: SeedEvent[] = [
     guestCount: 40,
     type: EventType.Birthday_18,
     package: Package.Classic,
-    addons: [AddonType.Confetti],
+    addons: ["Konfetti"],
   },
   {
     clientName: "Adrian Jasiński",
@@ -537,7 +538,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Active,
     package: Package.Signature,
-    addons: [AddonType.LowFog, AddonType.StageSparks, AddonType.LoveSign, AddonType.PhotoBooth],
+    addons: ["Ciężki dym", "Fontanny iskier", "Napis LOVE", "Fotobudka"],
   },
   {
     clientName: "Alicja Nowak",
@@ -574,7 +575,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Cancelled,
     package: Package.Premium,
-    addons: [AddonType.LowFog],
+    addons: ["Ciężki dym"],
   },
   {
     clientName: "Weronika Sadowska",
@@ -598,7 +599,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Active,
     package: Package.Premium,
-    addons: [AddonType.LowFog],
+    addons: ["Ciężki dym"],
   },
 ];
 
@@ -619,14 +620,25 @@ async function seedingEventsData() {
   }
 
   const clients = await db.client.findMany({ select: { id: true, name: true } });
+  const addons = await db.addon.findMany({ select: { id: true, namePl: true, price: true } });
 
   const eventsDataWithClientId: Prisma.EventUncheckedCreateInput[] = eventsData.map(
-    ({ clientName, date, startTime, endTime, wedding, ...event }) => {
+    ({ clientName, date, startTime, endTime, wedding, addons: addonNames, ...event }) => {
       const client = clients.find((el) => el.name === clientName);
 
       if (!client) {
         throw new Error(`Client "${clientName}" not found`);
       }
+
+      const eventAddons = addonNames.map((name) => {
+        const addon = addons.find((el) => el.namePl === name);
+
+        if (!addon) {
+          throw new Error(`Add-on "${name}" not found – run seed-addons.ts first`);
+        }
+
+        return { addonId: addon.id, price: addon.price };
+      });
 
       const { eventDate, eventStartTime, eventEndTime } = dateFormatter(
         new Date(date),
@@ -642,6 +654,7 @@ async function seedingEventsData() {
         clientId: client.id,
         wedding: wedding && toWeddingCreate(date, wedding),
         playlist: { create: {} },
+        eventAddons: { create: eventAddons },
       };
     },
   );
@@ -650,7 +663,7 @@ async function seedingEventsData() {
   await db.playlist.deleteMany();
   await db.event.deleteMany();
 
-  // create (not createMany), because wedding details and playlist are created as nested relations
+  // create (not createMany), because wedding details, playlist and add-ons are created as nested relations
   const events = await db.$transaction(
     eventsDataWithClientId.map((data) => db.event.create({ data })),
   );

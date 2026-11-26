@@ -10,6 +10,7 @@ import { CreateEventSchema, createEventSchema } from "@/validation/events";
 import { editEventAction } from "@/actions/events";
 import type { EventToEdit } from "@/data/events";
 import { useRouter } from "@/i18n/navigation";
+import type { AddonItem } from "@/data/addons";
 import { toWarsawTime } from "@/lib/utils";
 import { Spinner } from "@/components/ui/shadcn/spinner";
 import { toast } from "@/components/ui/shadcn/toast";
@@ -34,6 +35,7 @@ import { SummaryStep } from "../eventCreate/steps/summaryStep";
 type EditEventFormProps = {
   fetchedData: EventToEdit;
   clientsList: Pick<Client, "id" | "name">[];
+  addonsList: AddonItem[];
 };
 
 // The event date is stored as a calendar day (UTC midnight) – turn it into a local Date for the picker.
@@ -46,7 +48,7 @@ function toWarsawDay(date: Date) {
   return new Date(warsaw.getFullYear(), warsaw.getMonth(), warsaw.getDate());
 }
 
-export function EditEventForm({ fetchedData, clientsList }: EditEventFormProps) {
+export function EditEventForm({ fetchedData, clientsList, addonsList }: EditEventFormProps) {
   const t = useTranslations("Admin.Events.Form");
   const tEdit = useTranslations("Admin.Events.Edit");
 
@@ -93,7 +95,7 @@ export function EditEventForm({ fetchedData, clientsList }: EditEventFormProps) 
       },
       package: {
         eventPackage: fetchedData.package ?? undefined,
-        addons: fetchedData.addons,
+        addons: fetchedData.eventAddons.map((row) => row.addonId),
         message: fetchedData.message ?? "",
       },
     },
@@ -175,8 +177,8 @@ export function EditEventForm({ fetchedData, clientsList }: EditEventFormProps) 
             {currentStep === 1 && <EventTypeStep />}
             {currentStep === 2 && <BasicsStep clientsList={clientsList} />}
             {currentStep === 3 && <DateAndPlaceStep />}
-            {currentStep === 4 && <PackageStep />}
-            {currentStep === 5 && <SummaryStep />}
+            {currentStep === 4 && <PackageStep addonsList={addonsList} />}
+            {currentStep === 5 && <SummaryStep addonsList={addonsList} />}
           </form>
         </div>
       </FormProvider>

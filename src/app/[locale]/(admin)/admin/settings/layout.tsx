@@ -1,7 +1,7 @@
 import { SectionHeader } from "@/components/admin/shared/section/sectionHeader";
 import { PageTabs } from "@/components/shared/tabs";
 import { Pathname } from "@/types/navigation";
-import { Briefcase, FileTextIcon, UserIcon } from "lucide-react";
+import { Briefcase, FileTextIcon, SparklesIcon, UserIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 export default async function SettingsLayout({ children }: { children: React.ReactNode }) {
@@ -30,6 +30,12 @@ export default async function SettingsLayout({ children }: { children: React.Rea
       label: t("tabs.contractDetails"),
       icon: <FileTextIcon size={18} />,
       pathname: "/admin/settings/contract-details",
+    },
+    {
+      key: "addons",
+      label: t("tabs.addons"),
+      icon: <SparklesIcon size={18} />,
+      pathname: "/admin/settings/addons",
     },
   ];
 

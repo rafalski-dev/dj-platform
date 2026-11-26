@@ -1462,7 +1462,8 @@
       "tabs": {
         "accountDetails": "Konto",
         "businessDetails": "Dane firmy",
-        "contractDetails": "Umowa"
+        "contractDetails": "Umowa",
+        "addons": "Dodatki"
       },
       "password": {
         "title": "Hasło",
@@ -1517,6 +1518,17 @@
         "overtimeRate": {
           "required": "Podaj stawkę za nadgodzinę",
           "validation": "Podaj pełną kwotę w złotych"
+        },
+        "addonName": {
+          "required": "Podaj nazwę dodatku",
+          "tooLong": "Nazwa może mieć maksymalnie 100 znaków"
+        },
+        "addonPrice": {
+          "required": "Podaj cenę",
+          "validation": "Podaj pełną kwotę w złotych"
+        },
+        "addonDescription": {
+          "tooLong": "Opis może mieć maksymalnie 300 znaków"
         }
       }
     },

@@ -27,12 +27,14 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/shadcn/alert-dialog";
 import { useRouter } from "@/i18n/navigation";
+import type { AddonItem } from "@/data/addons";
 
 type CreateEventFormProps = {
   clientsList: Pick<Client, "id" | "name">[];
+  addonsList: AddonItem[];
 };
 
-export function CreateEventForm({ clientsList }: CreateEventFormProps) {
+export function CreateEventForm({ clientsList, addonsList }: CreateEventFormProps) {
   const t = useTranslations("Admin.Events.Form");
 
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -138,8 +140,8 @@ export function CreateEventForm({ clientsList }: CreateEventFormProps) {
             {currentStep === 1 && <EventTypeStep />}
             {currentStep === 2 && <BasicsStep clientsList={clientsList} />}
             {currentStep === 3 && <DateAndPlaceStep />}
-            {currentStep === 4 && <PackageStep />}
-            {currentStep === 5 && <SummaryStep />}
+            {currentStep === 4 && <PackageStep addonsList={addonsList} />}
+            {currentStep === 5 && <SummaryStep addonsList={addonsList} />}
           </form>
         </div>
       </FormProvider>

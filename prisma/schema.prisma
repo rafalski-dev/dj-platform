@@ -453,9 +453,12 @@ model Inquiry {
 
 model Addon {
   id              String        @id @default(cuid())
-  name            String
-  description     String?
-  price           Int        
+  // the English texts are optional – the Polish ones are shown when they're missing
+  namePl          String
+  nameEn          String?
+  descriptionPl   String?
+  descriptionEn   String?
+  price           Int
 
   events          EventAddons[]
 

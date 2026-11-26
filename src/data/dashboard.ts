@@ -136,7 +136,10 @@ export async function getContractDetails(eventId: string) {
       place: true,
       address: true,
       package: true,
-      addons: true,
+      eventAddons: {
+        select: { id: true, addon: { select: { namePl: true, nameEn: true } } },
+        orderBy: { addon: { createdAt: "asc" } },
+      },
       wedding: {
         select: {
           weddingKind: true,
