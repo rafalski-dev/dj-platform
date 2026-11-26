@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import { Addon, EventStatus, EventType, Package, Prisma, WeddingKind } from "../../generated";
+import { AddonType, EventStatus, EventType, Package, Prisma, WeddingKind } from "../../generated";
 import { dateFormatter } from "@/lib/utils";
 
 type SeedWedding = {
@@ -27,7 +27,7 @@ type SeedEvent = {
   type: EventType;
   status?: EventStatus;
   package: Package;
-  addons: Addon[];
+  addons: AddonType[];
 };
 
 const eventsData: SeedEvent[] = [
@@ -52,7 +52,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     package: Package.Premium,
-    addons: [Addon.PhotoBooth, Addon.LowFog],
+    addons: [AddonType.PhotoBooth, AddonType.LowFog],
   },
   {
     clientName: "Magdalena Adamczyk",
@@ -77,7 +77,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Completed,
     package: Package.Signature,
-    addons: [Addon.LowFog, Addon.StageSparks, Addon.LoveSign],
+    addons: [AddonType.LowFog, AddonType.StageSparks, AddonType.LoveSign],
   },
   {
     clientName: "Katarzyna Zając",
@@ -99,7 +99,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Completed,
     package: Package.Premium,
-    addons: [Addon.PhotoBooth],
+    addons: [AddonType.PhotoBooth],
   },
   {
     clientName: "Łukasz Górecki",
@@ -112,7 +112,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Anniversary,
     status: EventStatus.Completed,
     package: Package.Classic,
-    addons: [Addon.Saxophonist],
+    addons: [AddonType.Saxophonist],
   },
   {
     clientName: "Joanna Kaczmarek",
@@ -127,7 +127,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Birthday_18,
     status: EventStatus.Completed,
     package: Package.Classic,
-    addons: [Addon.PhotoBooth, Addon.Confetti],
+    addons: [AddonType.PhotoBooth, AddonType.Confetti],
   },
   {
     clientName: "Miejski Ośrodek Kultury",
@@ -155,7 +155,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Corporate_Event,
     status: EventStatus.Completed,
     package: Package.Premium,
-    addons: [Addon.CustomNeon, Addon.Saxophonist],
+    addons: [AddonType.CustomNeon, AddonType.Saxophonist],
   },
   {
     clientName: "Młyn Events",
@@ -183,7 +183,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Other,
     status: EventStatus.Active,
     package: Package.Classic,
-    addons: [Addon.Confetti],
+    addons: [AddonType.Confetti],
   },
   {
     clientName: "Panorama Group",
@@ -198,7 +198,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Corporate_Event,
     status: EventStatus.Active,
     package: Package.Premium,
-    addons: [Addon.LiveVocalist],
+    addons: [AddonType.LiveVocalist],
   },
   {
     clientName: "Natalia Baran",
@@ -213,7 +213,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Prom,
     status: EventStatus.Active,
     package: Package.Premium,
-    addons: [Addon.StageSparks, Addon.Confetti],
+    addons: [AddonType.StageSparks, AddonType.Confetti],
   },
   {
     clientName: "Aleksandra Kubiak",
@@ -226,7 +226,7 @@ const eventsData: SeedEvent[] = [
     guestCount: 30,
     type: EventType.Birthday_18,
     package: Package.Classic,
-    addons: [Addon.PhotoBooth],
+    addons: [AddonType.PhotoBooth],
   },
   {
     clientName: "Zuzanna Michalska",
@@ -250,7 +250,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Active,
     package: Package.Signature,
-    addons: [Addon.LowFog, Addon.StageSparks, Addon.PhotoBooth, Addon.LiveVocalist],
+    addons: [AddonType.LowFog, AddonType.StageSparks, AddonType.PhotoBooth, AddonType.LiveVocalist],
   },
   {
     clientName: "Agnieszka Wróbel",
@@ -291,7 +291,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Active,
     package: Package.Premium,
-    addons: [Addon.LowFog, Addon.LoveSign],
+    addons: [AddonType.LowFog, AddonType.LoveSign],
   },
   {
     clientName: "Tomasz Nowicki",
@@ -315,7 +315,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Completed,
     package: Package.Premium,
-    addons: [Addon.PhotoBooth, Addon.LowFog],
+    addons: [AddonType.PhotoBooth, AddonType.LowFog],
   },
   {
     clientName: "Weronika Dudek",
@@ -329,7 +329,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Birthday_18,
     status: EventStatus.Completed,
     package: Package.Classic,
-    addons: [Addon.Confetti],
+    addons: [AddonType.Confetti],
   },
   {
     clientName: "Michał Pawlak",
@@ -351,7 +351,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Completed,
     package: Package.Signature,
-    addons: [Addon.StageSparks, Addon.LowFog, Addon.Saxophonist, Addon.CustomNeon],
+    addons: [AddonType.StageSparks, AddonType.LowFog, AddonType.Saxophonist, AddonType.CustomNeon],
   },
   {
     clientName: "Sebastian Czarnecki",
@@ -365,7 +365,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Festival,
     status: EventStatus.Completed,
     package: Package.Classic,
-    addons: [Addon.ExtraDj],
+    addons: [AddonType.ExtraDj],
   },
   {
     clientName: "Julia Kołodziej",
@@ -390,7 +390,7 @@ const eventsData: SeedEvent[] = [
     status: EventStatus.Cancelled,
     message: "Para przełożyła ślub na kolejny rok.",
     package: Package.Premium,
-    addons: [Addon.PhotoBooth],
+    addons: [AddonType.PhotoBooth],
   },
   {
     clientName: "Anna Lewandowska",
@@ -404,7 +404,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Other,
     status: EventStatus.Active,
     package: Package.Premium,
-    addons: [Addon.PhotoBooth, Addon.CustomNeon],
+    addons: [AddonType.PhotoBooth, AddonType.CustomNeon],
   },
   {
     clientName: "TechConf Polska",
@@ -432,7 +432,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Corporate_Event,
     status: EventStatus.Active,
     package: Package.Premium,
-    addons: [Addon.PhotoBooth, Addon.ExtraDj],
+    addons: [AddonType.PhotoBooth, AddonType.ExtraDj],
   },
   {
     clientName: "Martyna Krawczyk",
@@ -446,7 +446,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Prom,
     status: EventStatus.Active,
     package: Package.Premium,
-    addons: [Addon.StageSparks, Addon.Confetti, Addon.ExtraDj],
+    addons: [AddonType.StageSparks, AddonType.Confetti, AddonType.ExtraDj],
   },
   {
     clientName: "Magdalena Adamczyk",
@@ -459,7 +459,7 @@ const eventsData: SeedEvent[] = [
     guestCount: 40,
     type: EventType.Anniversary,
     package: Package.Classic,
-    addons: [Addon.Saxophonist],
+    addons: [AddonType.Saxophonist],
   },
   {
     clientName: "Mateusz Król",
@@ -500,7 +500,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Active,
     package: Package.Premium,
-    addons: [Addon.LowFog, Addon.PhotoBooth],
+    addons: [AddonType.LowFog, AddonType.PhotoBooth],
   },
   {
     clientName: "Patrycja Sobczak",
@@ -513,7 +513,7 @@ const eventsData: SeedEvent[] = [
     guestCount: 40,
     type: EventType.Birthday_18,
     package: Package.Classic,
-    addons: [Addon.Confetti],
+    addons: [AddonType.Confetti],
   },
   {
     clientName: "Adrian Jasiński",
@@ -537,7 +537,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Active,
     package: Package.Signature,
-    addons: [Addon.LowFog, Addon.StageSparks, Addon.LoveSign, Addon.PhotoBooth],
+    addons: [AddonType.LowFog, AddonType.StageSparks, AddonType.LoveSign, AddonType.PhotoBooth],
   },
   {
     clientName: "Alicja Nowak",
@@ -574,7 +574,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Cancelled,
     package: Package.Premium,
-    addons: [Addon.LowFog],
+    addons: [AddonType.LowFog],
   },
   {
     clientName: "Weronika Sadowska",
@@ -598,7 +598,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Active,
     package: Package.Premium,
-    addons: [Addon.LowFog],
+    addons: [AddonType.LowFog],
   },
 ];
 

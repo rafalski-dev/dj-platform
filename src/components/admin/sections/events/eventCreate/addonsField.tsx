@@ -1,5 +1,5 @@
 import { Field, FieldLabel, FieldTitle } from "@/components/ui/shadcn/field";
-import { Addon } from "../../../../../../generated";
+import { AddonType } from "../../../../../../generated";
 import { useTranslations } from "next-intl";
 import { useController, useFormContext } from "react-hook-form";
 import { Checkbox } from "@/components/ui/shadcn/checkbox";
@@ -8,7 +8,7 @@ import { CreateEventSchema } from "@/validation/events";
 
 export function AddonsField() {
   const t = useTranslations("Admin.Events.Form.package.addons");
-  const addons = Object.values(Addon);
+  const addons = Object.values(AddonType);
   const { control } = useFormContext<CreateEventSchema>();
   const {
     field,

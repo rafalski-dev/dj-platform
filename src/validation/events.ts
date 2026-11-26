@@ -1,12 +1,12 @@
 import type { useTranslations } from "next-intl";
 import z from "zod";
-import { EventType, Addon, Package, WeddingKind } from "../../generated";
+import { EventType, AddonType, Package, WeddingKind } from "../../generated";
 
 type CreateEventTranslator = ReturnType<typeof useTranslations<"Admin.Events.Form">>;
 
 export function createEventSchema(t: CreateEventTranslator) {
   const type = Object.values(EventType);
-  const addons = Object.values(Addon);
+  const addons = Object.values(AddonType);
   const eventPackage = Object.values(Package);
   const weddingKind = Object.values(WeddingKind);
 

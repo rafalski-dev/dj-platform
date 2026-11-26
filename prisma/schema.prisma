@@ -49,7 +49,9 @@ enum Package {
   Signature
 }
 
-enum Addon {
+// The old fixed add-ons – kept until events use the Addon table (EventAddons).
+// @@map keeps the database name "Addon", so existing data stays untouched.
+enum AddonType {
   PhotoBooth
   StageSparks
   LiveVocalist
@@ -59,6 +61,8 @@ enum Addon {
   Confetti
   ExtraDj
   CustomNeon
+
+  @@map("Addon")
 }
 
 enum WeddingKind {
@@ -196,7 +200,6 @@ model BusinessDetails {
 // The DJ's terms that are the same in every contract (Settings → Contract)
 model ContractSettings {
   id                   String       @id @default(cuid())
-  // whole PLN for each started hour over the contract time
   overtimeRate         Int
 
   userId               String       @unique
@@ -251,7 +254,6 @@ model Event {
   status               EventStatus  @default(Pending)
 
   date                 DateTime     @db.Date
-  // hours, address and package can be missing – an accepted inquiry is filled in later
   startsAt             DateTime?
   endsAt               DateTime?
 
@@ -262,7 +264,8 @@ model Event {
   message              String?
 
   package              Package?
-  addons               Addon[]
+  addons               AddonType[]
+  eventAddons          EventAddons[]
   
 
   clientId             String
@@ -280,6 +283,20 @@ model Event {
   @@index([clientId])
   @@index([date])
   @@map("event")
+}
+
+model EventAddons {
+  id        String      @id @default(cuid())
+
+  eventId   String
+  evevnt    Event       @relation(fields: [eventId], references: [id], onDelete: Cascade) 
+
+  addonId   String
+  addon     Addon       @relation(fields: [addonId], references: [id])
+
+  price     Int       
+
+  @@map("eventAddons")
 }
 
 model WeddingDetails {
@@ -432,6 +449,20 @@ model Inquiry {
   @@index([date])
   @@index([status])
   @@map("inquiry")
+}
+
+model Addon {
+  id              String        @id @default(cuid())
+  name            String
+  description     String?
+  price           Int        
+
+  events          EventAddons[]
+
+  updatedAt       DateTime      @updatedAt
+  createdAt       DateTime      @default(now())
+
+  @@map("addons")
 }
 
 // One row per action + IP – a fixed-window counter (see src/lib/rateLimit.ts)
