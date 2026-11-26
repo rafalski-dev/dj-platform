@@ -83,8 +83,15 @@ export async function ContractDetails({ details }: { details: ContractDetailsTyp
               label: t("ceremony.startTime"),
               value: ceremony.ceremonyStartsAt && toWarsawTime(ceremony.ceremonyStartsAt),
             },
-            { label: t("ceremony.place"), value: ceremony.ceremonyPlace },
-            { label: t("ceremony.address"), value: ceremony.ceremonyAddress },
+            // at the venue – the party's place and address
+            {
+              label: t("ceremony.place"),
+              value: ceremony.ceremonyAtVenue ? details.place : ceremony.ceremonyPlace,
+            },
+            {
+              label: t("ceremony.address"),
+              value: ceremony.ceremonyAtVenue ? details.address : ceremony.ceremonyAddress,
+            },
           ]}
         />
       )}

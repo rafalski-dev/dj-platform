@@ -25,6 +25,7 @@ export const getClientEventOptions = cache(async () => {
         date: true,
         status: true,
         place: true,
+        package: true,
       },
       orderBy: { date: "asc" },
     }),
@@ -89,6 +90,7 @@ export async function getEventDetailsToEdit(eventId: string) {
           ceremonyStartsAt: true,
           ceremonyPlace: true,
           ceremonyAddress: true,
+          ceremonyAtVenue: true,
         },
       },
     },
@@ -121,6 +123,38 @@ export async function getWeddingDetailsToEdit(eventId: string) {
   });
 }
 
+// The selected Signature event's add-ons for the client's Add-ons page – checked against the user.
+// null for another package (add-ons come only with Signature).
+export async function getEventAddonsToEdit(eventId: string) {
+  const session = await getSession();
+  if (!session) return null;
+
+  const [event, addons] = await Promise.all([
+    db.event.findFirst({
+      where: { id: eventId, package: "Signature", client: { userId: session.user.id } },
+      select: {
+        id: true,
+        contract: { select: { status: true } },
+        eventAddons: { select: { addonId: true, price: true } },
+      },
+    }),
+    // the DJ's whole price list – the same one the landing page shows
+    db.addon.findMany({
+      orderBy: { createdAt: "asc" },
+      select: {
+        id: true,
+        namePl: true,
+        nameEn: true,
+        descriptionPl: true,
+        descriptionEn: true,
+        price: true,
+      },
+    }),
+  ]);
+
+  return event ? { event, addons } : null;
+}
+
 // What goes into the contract of the selected event – shown read-only while the DJ prepares it,
 // so the client can still fix something. Checked against the user.
 export async function getContractDetails(eventId: string) {
@@ -146,6 +180,7 @@ export async function getContractDetails(eventId: string) {
           ceremonyStartsAt: true,
           ceremonyPlace: true,
           ceremonyAddress: true,
+          ceremonyAtVenue: true,
         },
       },
       client: {

@@ -1,6 +1,7 @@
 import { CreateClientType } from "@/validation/clients";
 import { CreateEventSchema } from "@/validation/events";
 import { dateFormatter } from "./utils";
+import type { Prisma } from "../../generated";
 
 export function clientDataFormatter(formData: CreateClientType) {
   const {
@@ -54,9 +55,17 @@ export function eventDataFormatter(formData: CreateEventSchema) {
     formData.dateAndPlace.eventEndTime,
   );
 
-  const { weddingKind, ceremonyDate, ceremonyStartTime, ceremonyPlace, ceremonyAddress } =
-    formData.dateAndPlace;
+  const {
+    weddingKind,
+    ceremonyDate,
+    ceremonyStartTime,
+    ceremonyPlace,
+    ceremonyAddress,
+    ceremonyAtVenue,
+  } = formData.dateAndPlace;
   const hasCeremony = weddingKind !== "None";
+  // at the venue – the place and address come from the event, so they aren't stored twice
+  const atVenue = hasCeremony && ceremonyAtVenue;
   const ceremonyStartsAt =
     hasCeremony && ceremonyDate
       ? dateFormatter(ceremonyDate, ceremonyStartTime).eventStartTime
@@ -90,8 +99,9 @@ export function eventDataFormatter(formData: CreateEventSchema) {
           groomFather: formData.basics.wedding.groomFather || null,
           weddingKind: weddingKind ?? "None",
           ceremonyStartsAt,
-          ceremonyPlace: hasCeremony ? ceremonyPlace || null : null,
-          ceremonyAddress: hasCeremony ? ceremonyAddress || null : null,
+          ceremonyPlace: hasCeremony && !atVenue ? ceremonyPlace || null : null,
+          ceremonyAddress: hasCeremony && !atVenue ? ceremonyAddress || null : null,
+          ceremonyAtVenue: atVenue,
         },
       },
 
@@ -118,4 +128,26 @@ export function eventDataFormatter(formData: CreateEventSchema) {
       create: {},
     },
   };
+}
+
+// Saves the event's add-ons (admin event form and the client's Add-ons page), inside a transaction.
+// Add-ons that stay selected keep the price they were booked with,
+// unselected ones are removed and new ones get today's price.
+export async function syncEventAddons(
+  tx: Prisma.TransactionClient,
+  eventId: string,
+  addonIds: string[],
+) {
+  await tx.eventAddons.deleteMany({ where: { eventId, addonId: { notIn: addonIds } } });
+  const booked = await tx.eventAddons.findMany({
+    where: { eventId },
+    select: { addonId: true },
+  });
+  const newAddons = await tx.addon.findMany({
+    where: { id: { in: addonIds, notIn: booked.map((row) => row.addonId) } },
+    select: { id: true, price: true },
+  });
+  await tx.eventAddons.createMany({
+    data: newAddons.map((addon) => ({ eventId, addonId: addon.id, price: addon.price })),
+  });
 }

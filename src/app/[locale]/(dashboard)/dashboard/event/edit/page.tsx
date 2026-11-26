@@ -47,6 +47,7 @@ export default async function EventEdit() {
             ceremony: wedding
               ? {
                   startTime: wedding.ceremonyStartsAt ? toWarsawTime(wedding.ceremonyStartsAt) : "",
+                  atVenue: wedding.ceremonyAtVenue,
                   place: wedding.ceremonyPlace ?? "",
                   address: wedding.ceremonyAddress ?? "",
                 }

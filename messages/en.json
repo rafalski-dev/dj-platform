@@ -842,6 +842,7 @@
           "home": "Overview",
           "event": "Time and Place",
           "wedding": "Wedding",
+          "addons": "Add-ons",
           "contracts": "Contract",
           "playlists": "Playlist",
           "notes": "Notes",
@@ -1085,6 +1086,23 @@
         }
       }
     },
+    "AddonsEdit": {
+      "title": "Add-ons",
+      "cardTitle": "Pick your add-ons",
+      "empty": "There are no add-ons to pick yet.",
+      "free": "Free",
+      "price": "{price} zł",
+      "total": "Add-ons total",
+      "save": "Save add-ons",
+      "saving": "Saving",
+      "saved": "Add-ons are saved",
+      "notSaved": "Add-ons weren't saved",
+      "error": "Something went wrong. Please try again.",
+      "locked": {
+        "title": "Add-ons are fixed",
+        "description": "The contract has been sent, so the add-ons can't be changed. Contact the DJ if you need a change."
+      }
+    },
     "WeddingEdit": {
       "title": "Wedding",
       "coupleTitle": "Couple",
@@ -1127,7 +1145,11 @@
         "address": { "label": "Venue address", "required": "Enter the venue address" },
         "ceremonyStartTime": { "required": "Enter the ceremony start time" },
         "ceremonyPlace": { "label": "Ceremony place", "required": "Enter the ceremony place" },
-        "ceremonyAddress": { "label": "Ceremony address", "required": "Enter the ceremony address" }
+        "ceremonyAddress": {
+          "label": "Ceremony address",
+          "required": "Enter the ceremony address"
+        },
+        "ceremonyAtVenue": { "label": "The ceremony is at the venue" }
       }
     }
   },
@@ -2064,7 +2086,8 @@
           },
           "ceremonyAddress": {
             "required": "Provide the ceremony address"
-          }
+          },
+          "ceremonyAtVenue": "The ceremony is at the venue"
         },
         "package": {
           "groups": {

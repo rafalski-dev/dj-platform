@@ -47,6 +47,8 @@ export function createEventSchema(t: CreateEventTranslator) {
           ceremonyStartTime: z.string(),
           ceremonyPlace: z.string(),
           ceremonyAddress: z.string(),
+          // the ceremony is at the party venue – no separate place and address
+          ceremonyAtVenue: z.boolean(),
         })
         .superRefine(
           (data, ctx) => {
@@ -73,7 +75,10 @@ export function createEventSchema(t: CreateEventTranslator) {
                 message: t("dateAndPlace.ceremonyStartsAt.required"),
               });
             }
-            if (data.weddingKind === "Church" || data.weddingKind === "Civil") {
+            if (
+              !data.ceremonyAtVenue &&
+              (data.weddingKind === "Church" || data.weddingKind === "Civil")
+            ) {
               if (!data.ceremonyPlace) {
                 ctx.addIssue({
                   code: "custom",

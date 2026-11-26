@@ -1,6 +1,6 @@
 "use server";
 
-import { eventDataFormatter } from "@/lib/actionHelpers";
+import { eventDataFormatter, syncEventAddons } from "@/lib/actionHelpers";
 import { adminCheck } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
 import { getDbErrorKind } from "@/lib/prismaErrors";
@@ -137,20 +137,7 @@ export async function editEventAction(
       // An event that's no longer a wedding shouldn't keep its wedding details.
       if (!weddingData) await tx.weddingDetails.deleteMany({ where: { eventId } });
 
-      // Add-ons that stay selected keep the price they were booked with,
-      // unselected ones are removed and new ones get today's price.
-      await tx.eventAddons.deleteMany({ where: { eventId, addonId: { notIn: addonIds } } });
-      const booked = await tx.eventAddons.findMany({
-        where: { eventId },
-        select: { addonId: true },
-      });
-      const newAddons = await tx.addon.findMany({
-        where: { id: { in: addonIds, notIn: booked.map((row) => row.addonId) } },
-        select: { id: true, price: true },
-      });
-      await tx.eventAddons.createMany({
-        data: newAddons.map((addon) => ({ eventId, addonId: addon.id, price: addon.price })),
-      });
+      await syncEventAddons(tx, eventId, addonIds);
 
       return tx.event.update({
         where: { id: eventId },

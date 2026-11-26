@@ -842,6 +842,7 @@
           "home": "Przegląd",
           "event": "Godziny i miejsce",
           "wedding": "Wesele",
+          "addons": "Dodatki",
           "contracts": "Umowa",
           "playlists": "Playlista",
           "notes": "Notatki",
@@ -1085,6 +1086,23 @@
         }
       }
     },
+    "AddonsEdit": {
+      "title": "Dodatki",
+      "cardTitle": "Wybierz dodatki",
+      "empty": "Nie ma jeszcze dodatków do wyboru.",
+      "free": "Gratis",
+      "price": "{price} zł",
+      "total": "Razem za dodatki",
+      "save": "Zapisz dodatki",
+      "saving": "Zapisywanie",
+      "saved": "Dodatki zostały zapisane",
+      "notSaved": "Nie udało się zapisać dodatków",
+      "error": "Coś poszło nie tak. Spróbuj ponownie.",
+      "locked": {
+        "title": "Dodatki są już ustalone",
+        "description": "Umowa została wysłana, więc dodatków nie można już zmienić. Jeśli potrzebujesz zmiany, skontaktuj się z DJ-em."
+      }
+    },
     "WeddingEdit": {
       "title": "Wesele",
       "coupleTitle": "Para młoda",
@@ -1127,7 +1145,8 @@
         "address": { "label": "Adres miejsca", "required": "Podaj adres miejsca" },
         "ceremonyStartTime": { "required": "Podaj godzinę rozpoczęcia ceremonii" },
         "ceremonyPlace": { "label": "Miejsce ceremonii", "required": "Podaj miejsce ceremonii" },
-        "ceremonyAddress": { "label": "Adres ceremonii", "required": "Podaj adres ceremonii" }
+        "ceremonyAddress": { "label": "Adres ceremonii", "required": "Podaj adres ceremonii" },
+        "ceremonyAtVenue": { "label": "Ceremonia w miejscu przyjęcia" }
       }
     }
   },
@@ -1776,7 +1795,8 @@
           },
           "ceremonyAddress": {
             "required": "Podaj adres ceremonii"
-          }
+          },
+          "ceremonyAtVenue": "Ceremonia w miejscu przyjęcia"
         },
         "package": {
           "groups": {

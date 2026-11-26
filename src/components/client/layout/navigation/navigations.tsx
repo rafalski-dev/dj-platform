@@ -14,6 +14,7 @@ import {
   ListMusicIcon,
   NotebookPenIcon,
   MapPinIcon,
+  SparklesIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
@@ -22,6 +23,7 @@ const icons = {
   home: <HomeIcon size={19} strokeWidth={1.4} />,
   event: <MapPinIcon size={19} strokeWidth={1.4} />,
   wedding: <HeartIcon size={19} strokeWidth={1.4} />,
+  addons: <SparklesIcon size={19} strokeWidth={1.4} />,
   contracts: <FilesIcon size={19} strokeWidth={1.4} />,
   playlists: <ListMusicIcon size={19} strokeWidth={1.4} />,
   notes: <NotebookPenIcon size={19} strokeWidth={1.4} />,
@@ -35,12 +37,15 @@ type NavigationClientProps = {
   hasEvent: boolean;
   // the selected event is a wedding – shows the Wedding page
   isWedding: boolean;
+  // the selected event has the Signature package – shows the Add-ons page
+  isSignature: boolean;
 };
 
 export function NavigationClientContent({
   eventSelector,
   hasEvent,
   isWedding,
+  isSignature,
 }: NavigationClientProps) {
   return (
     <div className="mt-6 print:hidden">
@@ -48,6 +53,7 @@ export function NavigationClientContent({
         eventSelector={eventSelector}
         hasEvent={hasEvent}
         isWedding={isWedding}
+        isSignature={isSignature}
         isSheet
       />
     </div>
@@ -58,10 +64,16 @@ export function NavigationClientDesktop({
   eventSelector,
   hasEvent,
   isWedding,
+  isSignature,
 }: NavigationClientProps) {
   return (
     <div className="print:hidden">
-      <NavigationGroups eventSelector={eventSelector} hasEvent={hasEvent} isWedding={isWedding} />
+      <NavigationGroups
+        eventSelector={eventSelector}
+        hasEvent={hasEvent}
+        isWedding={isWedding}
+        isSignature={isSignature}
+      />
     </div>
   );
 }
@@ -70,6 +82,7 @@ function NavigationGroups({
   eventSelector,
   hasEvent,
   isWedding,
+  isSignature,
   isSheet = false,
 }: NavigationClientProps & { isSheet?: boolean }) {
   const t = useTranslations("Dashboard.Header");
@@ -80,7 +93,10 @@ function NavigationGroups({
         <GroupTitle>{t("nav.eventTitle")}</GroupTitle>
         {eventSelector && <div className="mt-3">{eventSelector}</div>}
         <NavigationList
-          items={dashboardEventItems.filter((item) => !item.requiresWedding || isWedding)}
+          items={dashboardEventItems.filter(
+            (item) =>
+              (!item.requiresWedding || isWedding) && (!item.requiresSignature || isSignature),
+          )}
           hasEvent={hasEvent}
           isSheet={isSheet}
         />

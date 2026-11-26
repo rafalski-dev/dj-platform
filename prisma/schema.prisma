@@ -319,6 +319,8 @@ model WeddingDetails {
   ceremonyStartsAt     DateTime?
   ceremonyPlace        String?
   ceremonyAddress      String?
+  // the ceremony is at the party venue – its place and address are read from the event
+  ceremonyAtVenue      Boolean      @default(false)
 
   createdAt            DateTime     @default(now())
   updatedAt            DateTime     @updatedAt

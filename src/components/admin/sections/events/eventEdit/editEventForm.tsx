@@ -92,6 +92,7 @@ export function EditEventForm({ fetchedData, clientsList, addonsList }: EditEven
         ceremonyStartTime: wedding?.ceremonyStartsAt ? toWarsawTime(wedding.ceremonyStartsAt) : "",
         ceremonyPlace: wedding?.ceremonyPlace ?? "",
         ceremonyAddress: wedding?.ceremonyAddress ?? "",
+        ceremonyAtVenue: wedding?.ceremonyAtVenue ?? false,
       },
       package: {
         eventPackage: fetchedData.package ?? undefined,

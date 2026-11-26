@@ -21,11 +21,13 @@ export type AdminItem = {
 };
 
 export type DashboardItem = {
-  navKey: "home" | "event" | "wedding" | "contracts" | "playlists" | "notes" | "account";
+  navKey: "home" | "event" | "wedding" | "addons" | "contracts" | "playlists" | "notes" | "account";
   path: Pathname;
   requiresEvent?: boolean;
   // hidden (not greyed out) unless the selected event is a wedding
   requiresWedding?: boolean;
+  // hidden unless the selected event has the Signature package – only it comes with add-ons
+  requiresSignature?: boolean;
 };
 
 // TS can match `{ pathname: <union> }` against Link's href only for up to 25 routes –

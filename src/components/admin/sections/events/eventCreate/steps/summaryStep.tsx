@@ -163,15 +163,24 @@ export function SummaryStep({ addonsList }: { addonsList: AddonItem[] }) {
                     label={t("summary.ceremonyStartTime")}
                     value={summaryValues.dateAndPlace.ceremonyStartTime}
                   />
-                  {summaryValues.dateAndPlace.weddingKind !== "Outdoor" && (
+                  {(summaryValues.dateAndPlace.weddingKind !== "Outdoor" ||
+                    summaryValues.dateAndPlace.ceremonyAtVenue) && (
                     <>
                       <SummaryItem
                         label={t("dateAndPlace.ceremonyPlace.label")}
-                        value={summaryValues.dateAndPlace.ceremonyPlace}
+                        value={
+                          summaryValues.dateAndPlace.ceremonyAtVenue
+                            ? summaryValues.dateAndPlace.eventPlace
+                            : summaryValues.dateAndPlace.ceremonyPlace
+                        }
                       />
                       <SummaryItem
                         label={t("summary.ceremonyAddress")}
-                        value={summaryValues.dateAndPlace.ceremonyAddress}
+                        value={
+                          summaryValues.dateAndPlace.ceremonyAtVenue
+                            ? summaryValues.dateAndPlace.eventAddress
+                            : summaryValues.dateAndPlace.ceremonyAddress
+                        }
                       />
                     </>
                   )}

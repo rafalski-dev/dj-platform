@@ -143,6 +143,10 @@ export const routing = defineRouting({
       pl: "/panel-klienta/notatki",
       en: "/dashboard/notes",
     },
+    "/dashboard/addons": {
+      pl: "/panel-klienta/dodatki",
+      en: "/dashboard/addons",
+    },
     "/dashboard/wedding": {
       pl: "/panel-klienta/wesele",
       en: "/dashboard/wedding",

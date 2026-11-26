@@ -69,6 +69,7 @@ export function CreateEventForm({ clientsList, addonsList }: CreateEventFormProp
         ceremonyStartTime: "",
         ceremonyPlace: "",
         ceremonyAddress: "",
+        ceremonyAtVenue: false,
       },
       package: { addons: [], message: "" },
     },

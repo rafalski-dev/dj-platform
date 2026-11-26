@@ -56,14 +56,25 @@ export function eventDetailsSchema(t: EventDetailsTranslator) {
     ceremony: z
       .object({
         startTime: z.string().min(1, { error: t("fields.ceremonyStartTime.required") }),
-        place: z
-          .string()
-          .trim()
-          .min(1, { error: t("fields.ceremonyPlace.required") }),
-        address: z
-          .string()
-          .trim()
-          .min(1, { error: t("fields.ceremonyAddress.required") }),
+        // at the party venue – the place and address are the venue's, so they aren't asked for
+        atVenue: z.boolean(),
+        place: z.string().trim(),
+        address: z.string().trim(),
+      })
+      .superRefine((data, ctx) => {
+        if (data.atVenue) return;
+        if (!data.place)
+          ctx.addIssue({
+            code: "custom",
+            path: ["place"],
+            message: t("fields.ceremonyPlace.required"),
+          });
+        if (!data.address)
+          ctx.addIssue({
+            code: "custom",
+            path: ["address"],
+            message: t("fields.ceremonyAddress.required"),
+          });
       })
       .optional(),
   });
@@ -114,3 +125,8 @@ export function weddingDetailsSchema(t: WeddingDetailsTranslator) {
 }
 
 export type WeddingDetailsType = z.infer<ReturnType<typeof weddingDetailsSchema>>;
+
+// The ids of the add-ons the client checked – the action checks they exist
+export const eventAddonsSchema = z.object({ addons: z.array(z.string()) });
+
+export type EventAddonsType = z.infer<typeof eventAddonsSchema>;
