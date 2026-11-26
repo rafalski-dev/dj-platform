@@ -42,11 +42,17 @@ export type MyDetailsType = z.infer<ReturnType<typeof myDetailsSchema>>;
 
 type EventDetailsTranslator = ReturnType<typeof useTranslations<"Dashboard.EventEdit">>;
 
-// Time and place the contract needs – the dates and the venue name stay with the DJ.
+// Guests, time and place the contract needs – the dates and the venue name stay with the DJ.
 // ceremony – only for a wedding with a ceremony (the action checks that it's there);
 // its place is the client's to change any time
 export function eventDetailsSchema(t: EventDetailsTranslator) {
   return z.object({
+    // a string from the input, like in the admin form – the action stores it as a number
+    guestCount: z
+      .string()
+      .trim()
+      .min(1, { error: t("fields.guestCount.required") })
+      .regex(/^[1-9]\d{0,4}$/, { error: t("fields.guestCount.validation") }),
     startTime: z.string().min(1, { error: t("fields.startTime.required") }),
     endTime: z.string().min(1, { error: t("fields.endTime.required") }),
     address: z

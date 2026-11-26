@@ -60,6 +60,7 @@ export async function getEventMissingFields(eventId: string) {
   const event = await db.event.findFirst({
     where: { id: eventId, client: { userId: session.user.id } },
     select: {
+      guestCount: true,
       startsAt: true,
       endsAt: true,
       address: true,
@@ -70,7 +71,8 @@ export async function getEventMissingFields(eventId: string) {
   return event ? getMissingFields(event) : [];
 }
 
-// The selected event's time and place for the client's edit form – checked against the user
+// The selected event's details (guests, time and place) for the client's edit form –
+// checked against the user
 export async function getEventDetailsToEdit(eventId: string) {
   const session = await getSession();
   if (!session) return null;
@@ -79,6 +81,7 @@ export async function getEventDetailsToEdit(eventId: string) {
     where: { id: eventId, client: { userId: session.user.id } },
     select: {
       id: true,
+      guestCount: true,
       date: true,
       startsAt: true,
       endsAt: true,

@@ -840,7 +840,7 @@
         "afterConfirmation": "Available once the event is confirmed",
         "navItems": {
           "home": "Overview",
-          "event": "Time and Place",
+          "event": "Event details",
           "wedding": "Wedding",
           "addons": "Add-ons",
           "contracts": "Contract",
@@ -1070,13 +1070,14 @@
         "edit": "Edit",
         "fields": {
           "hours": "event hours",
+          "guests": "number of guests",
           "venueAddress": "venue address"
         },
         "event": {
-          "label": "Time and Place",
-          "title": "Time and Place",
+          "label": "Event details",
+          "title": "Event details",
           "description": "Missing: {fields}",
-          "action": "Add time and place"
+          "action": "Add event details"
         },
         "address": {
           "label": "Your details",
@@ -1128,13 +1129,13 @@
       }
     },
     "EventEdit": {
-      "title": "Time and Place",
+      "title": "Event details",
       "eventTitle": "Event",
       "ceremonyTitle": "Ceremony",
-      "save": "Save time and place",
+      "save": "Save event details",
       "saving": "Saving",
-      "saved": "Time and place are saved",
-      "notSaved": "Time and place weren't saved",
+      "saved": "Event details are saved",
+      "notSaved": "Event details weren't saved",
       "invalid": "Check the details and try again.",
       "error": "Something went wrong. Please try again.",
       "fields": {
@@ -1143,6 +1144,11 @@
         "endTime": { "label": "End", "required": "Enter the end time" },
         "place": { "label": "Venue name" },
         "address": { "label": "Venue address", "required": "Enter the venue address" },
+        "guestCount": {
+          "label": "Number of guests",
+          "required": "Enter the number of guests",
+          "validation": "Enter a whole number, e.g. 120"
+        },
         "ceremonyStartTime": { "required": "Enter the ceremony start time" },
         "ceremonyPlace": { "label": "Ceremony place", "required": "Enter the ceremony place" },
         "ceremonyAddress": {

@@ -41,6 +41,7 @@ export default async function EventEdit() {
               : undefined,
           }}
           defaultValues={{
+            guestCount: event.guestCount?.toString() ?? "",
             startTime: event.startsAt ? toWarsawTime(event.startsAt) : "",
             endTime: event.endsAt ? toWarsawTime(event.endsAt) : "",
             address: event.address ?? "",

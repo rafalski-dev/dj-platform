@@ -137,6 +137,7 @@ export async function eventDetailsAction(eventId: string, formData: EventDetails
     await db.event.update({
       where: { id: eventId },
       data: {
+        guestCount: Number(result.data.guestCount),
         startsAt: eventStartTime,
         endsAt: eventEndTime,
         address: result.data.address,

@@ -13,7 +13,7 @@ import {
   HomeIcon,
   ListMusicIcon,
   NotebookPenIcon,
-  MapPinIcon,
+  ClipboardListIcon,
   SparklesIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -21,7 +21,7 @@ import type { ReactNode } from "react";
 
 const icons = {
   home: <HomeIcon size={19} strokeWidth={1.4} />,
-  event: <MapPinIcon size={19} strokeWidth={1.4} />,
+  event: <ClipboardListIcon size={19} strokeWidth={1.4} />,
   wedding: <HeartIcon size={19} strokeWidth={1.4} />,
   addons: <SparklesIcon size={19} strokeWidth={1.4} />,
   contracts: <FilesIcon size={19} strokeWidth={1.4} />,

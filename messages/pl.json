@@ -840,7 +840,7 @@
         "afterConfirmation": "Dostępne po potwierdzeniu wydarzenia",
         "navItems": {
           "home": "Przegląd",
-          "event": "Godziny i miejsce",
+          "event": "Szczegóły wydarzenia",
           "wedding": "Wesele",
           "addons": "Dodatki",
           "contracts": "Umowa",
@@ -1070,13 +1070,14 @@
         "edit": "Edytuj",
         "fields": {
           "hours": "godziny wydarzenia",
+          "guests": "liczba gości",
           "venueAddress": "adres miejsca"
         },
         "event": {
-          "label": "Godziny i miejsce",
-          "title": "Godziny i miejsce",
+          "label": "Szczegóły wydarzenia",
+          "title": "Szczegóły wydarzenia",
           "description": "Brakuje: {fields}",
-          "action": "Uzupełnij godziny i miejsce"
+          "action": "Uzupełnij szczegóły"
         },
         "address": {
           "label": "Twoje dane",
@@ -1128,13 +1129,13 @@
       }
     },
     "EventEdit": {
-      "title": "Godziny i miejsce",
+      "title": "Szczegóły wydarzenia",
       "eventTitle": "Wydarzenie",
       "ceremonyTitle": "Ceremonia",
-      "save": "Zapisz godziny i miejsce",
+      "save": "Zapisz szczegóły",
       "saving": "Zapisywanie",
-      "saved": "Godziny i miejsce zostały zapisane",
-      "notSaved": "Nie udało się zapisać godzin i miejsca",
+      "saved": "Szczegóły wydarzenia zostały zapisane",
+      "notSaved": "Nie udało się zapisać szczegółów wydarzenia",
       "invalid": "Sprawdź dane i spróbuj ponownie.",
       "error": "Coś poszło nie tak. Spróbuj ponownie.",
       "fields": {
@@ -1143,6 +1144,11 @@
         "endTime": { "label": "Koniec", "required": "Podaj godzinę zakończenia" },
         "place": { "label": "Nazwa miejsca" },
         "address": { "label": "Adres miejsca", "required": "Podaj adres miejsca" },
+        "guestCount": {
+          "label": "Liczba gości",
+          "required": "Podaj liczbę gości",
+          "validation": "Podaj liczbę całkowitą, np. 120"
+        },
         "ceremonyStartTime": { "required": "Podaj godzinę rozpoczęcia ceremonii" },
         "ceremonyPlace": { "label": "Miejsce ceremonii", "required": "Podaj miejsce ceremonii" },
         "ceremonyAddress": { "label": "Adres ceremonii", "required": "Podaj adres ceremonii" },

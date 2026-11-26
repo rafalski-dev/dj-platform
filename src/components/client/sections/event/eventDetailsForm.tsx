@@ -20,6 +20,7 @@ import {
   HeartIcon,
   HotelIcon,
   MapPinIcon,
+  UsersIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useId, useMemo, type ReactNode } from "react";
@@ -41,7 +42,8 @@ type EventDetailsFormProps = {
   };
 };
 
-// Time and place address of the selected event (and its ceremony) – after saving, back to the overview
+// Guests, time and place address of the selected event (and its ceremony) – after saving,
+// back to the overview
 export function EventDetailsForm({ eventId, defaultValues, confirmed }: EventDetailsFormProps) {
   const t = useTranslations("Dashboard.EventEdit");
   const { push } = useRouter();
@@ -115,6 +117,16 @@ export function EventDetailsForm({ eventId, defaultValues, confirmed }: EventDet
             label={t("fields.address.label")}
             placeholder="ul. Długa 12, 31-146 Kraków"
             icon={<MapPinIcon />}
+            align="inline-end"
+            required
+          />
+          <ControlledInput
+            control={control}
+            name="guestCount"
+            type="number"
+            label={t("fields.guestCount.label")}
+            placeholder="120"
+            icon={<UsersIcon />}
             align="inline-end"
             required
           />
