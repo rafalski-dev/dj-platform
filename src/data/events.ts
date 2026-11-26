@@ -27,7 +27,6 @@ export async function getPaginatedEvents(limit: number, page: number, query?: st
     where: checkEventsWhere(query),
     include: { client: { select: { name: true } } },
     omit: {
-      addons: true,
       message: true,
       updatedAt: true,
       createdAt: true,

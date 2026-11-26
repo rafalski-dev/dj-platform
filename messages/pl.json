@@ -1571,17 +1571,6 @@
         "from": "od {time}",
         "until": "do {time}"
       },
-      "addons": {
-        "PhotoBooth": "Fotobudka",
-        "StageSparks": "Fontanny iskier",
-        "LiveVocalist": "Wokalista na żywo",
-        "Saxophonist": "Saksofonista",
-        "LoveSign": "Napis LOVE",
-        "LowFog": "Ciężki dym",
-        "Confetti": "Konfetti",
-        "ExtraDj": "Dodatkowy DJ",
-        "CustomNeon": "Neon na zamówienie"
-      },
       "Details": {
         "header": {
           "created": "Utworzono",
@@ -1820,45 +1809,6 @@
             "Signature": {
               "title": "Signature",
               "description": "Wszystko z Premium z możliwością wyboru dodatków, np. muzyki na żywo, ciężkiego dymu, napisu LOVE czy zimnych ogni."
-            }
-          },
-          "addonInfo": "Więcej o: {name}",
-          "addons": {
-            "PhotoBooth": {
-              "title": "Fotobudka",
-              "description": "Samoobsługowa fotobudka z gadżetami i natychmiastowym wydrukiem — goście zabierają pamiątkę do domu."
-            },
-            "StageSparks": {
-              "title": "Zimne ognie",
-              "description": "Fontanny iskier bezpieczne w sali — idealne na pierwszy taniec albo wejście pary."
-            },
-            "LiveVocalist": {
-              "title": "Wokal na żywo",
-              "description": "Wokalistka lub wokalista śpiewający na żywo do setu DJ-a."
-            },
-            "Saxophonist": {
-              "title": "Saksofonista",
-              "description": "Saksofon na żywo do muzyki DJ-a — świetny na powitanie albo szczyt imprezy."
-            },
-            "LoveSign": {
-              "title": "Napis LOVE",
-              "description": "Duże podświetlane litery LOVE — dekoracja i ulubione miejsce do zdjęć."
-            },
-            "LowFog": {
-              "title": "Ciężki dym",
-              "description": "Gęsty dym przy samej podłodze — efekt „tańca w chmurach” podczas pierwszego tańca."
-            },
-            "Confetti": {
-              "title": "Konfetti",
-              "description": "Wystrzał konfetti w kulminacyjnym momencie wieczoru."
-            },
-            "ExtraDj": {
-              "title": "Drugi DJ",
-              "description": "Dodatkowy DJ — inny styl muzyczny albo dłuższa impreza bez przerw."
-            },
-            "CustomNeon": {
-              "title": "Neon na zamówienie",
-              "description": "Neon wykonany na zamówienie, np. z imionami pary albo hashtagiem."
             }
           },
           "message": {

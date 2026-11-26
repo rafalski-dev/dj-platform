@@ -51,20 +51,6 @@ enum Package {
 
 // The old fixed add-ons – kept until events use the Addon table (EventAddons).
 // @@map keeps the database name "Addon", so existing data stays untouched.
-enum AddonType {
-  PhotoBooth
-  StageSparks
-  LiveVocalist
-  Saxophonist
-  LoveSign
-  LowFog
-  Confetti
-  ExtraDj
-  CustomNeon
-
-  @@map("Addon")
-}
-
 enum WeddingKind {
   Church
   Civil
@@ -264,9 +250,7 @@ model Event {
   message              String?
 
   package              Package?
-  addons               AddonType[]
   eventAddons          EventAddons[]
-  
 
   clientId             String
   client               Client       @relation(fields: [clientId], references: [id], onDelete: Cascade)
