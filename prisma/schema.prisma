@@ -289,7 +289,7 @@ model EventAddons {
   id        String      @id @default(cuid())
 
   eventId   String
-  evevnt    Event       @relation(fields: [eventId], references: [id], onDelete: Cascade) 
+  event    Event       @relation(fields: [eventId], references: [id], onDelete: Cascade) 
 
   addonId   String
   addon     Addon       @relation(fields: [addonId], references: [id])
