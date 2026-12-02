@@ -88,9 +88,9 @@ export function CreateEventForm({ clientsList, addonsList }: CreateEventFormProp
       return;
     }
 
-    if (response.success) {
+    if (response.success && response.eventId) {
       toast.add({ type: "success", title: t("toast.successTitle"), description: response.message });
-      push({ pathname: "/admin/events" });
+      push({ pathname: "/admin/events/[eventId]", params: { eventId: response.eventId } });
     }
 
     if (!response.success) {
