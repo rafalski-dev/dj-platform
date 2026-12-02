@@ -8,7 +8,8 @@ import type { Pathname } from "@/types/navigation";
 import { TZDate } from "@date-fns/tz";
 import { format } from "date-fns";
 import { CalendarIcon, HeartIcon, Music2Icon, PencilIcon, UserIcon } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getAddonName } from "@/lib/addons";
 import type { ReactNode } from "react";
 
 // "11.12.2026" – the same date format as Time and Place
@@ -16,9 +17,10 @@ const formatDate = (date: Date) => format(new TZDate(date, "Europe/Warsaw"), "dd
 
 // Read-only summary of what goes into the contract – each card links to the form that changes it
 export async function ContractDetails({ details }: { details: ContractDetailsType }) {
-  const [t, tEvents] = await Promise.all([
+  const [t, tEvents, locale] = await Promise.all([
     getTranslations("Dashboard.Contract.details"),
     getTranslations("Admin.Events"),
+    getLocale(),
   ]);
   const { client, wedding } = details;
   // a wedding without a ceremony (or another event type) – no ceremony card
@@ -81,8 +83,15 @@ export async function ContractDetails({ details }: { details: ContractDetailsTyp
               label: t("ceremony.startTime"),
               value: ceremony.ceremonyStartsAt && toWarsawTime(ceremony.ceremonyStartsAt),
             },
-            { label: t("ceremony.place"), value: ceremony.ceremonyPlace },
-            { label: t("ceremony.address"), value: ceremony.ceremonyAddress },
+            // at the venue – the party's place and address
+            {
+              label: t("ceremony.place"),
+              value: ceremony.ceremonyAtVenue ? details.place : ceremony.ceremonyPlace,
+            },
+            {
+              label: t("ceremony.address"),
+              value: ceremony.ceremonyAtVenue ? details.address : ceremony.ceremonyAddress,
+            },
           ]}
         />
       )}
@@ -99,8 +108,8 @@ export async function ContractDetails({ details }: { details: ContractDetailsTyp
           {
             label: t("package.addons"),
             value:
-              details.addons.length > 0
-                ? details.addons.map((addon) => tEvents(`addons.${addon}`)).join(", ")
+              details.eventAddons.length > 0
+                ? details.eventAddons.map((row) => getAddonName(row.addon, locale)).join(", ")
                 : t("package.noAddons"),
           },
         ]}

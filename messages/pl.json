@@ -144,18 +144,7 @@
       "mostPopular": "Najpopularniejszy",
       "btnShowMore": "Pokaż więcej",
       "btnShowLess": "Pokaż mniej",
-      "availableAddons": "Dodatki do każdego pakietu",
-      "addons": {
-        "photoBooth": "Fotobudka",
-        "stageSparks": "Fontanny iskier",
-        "liveVocalist": "Wokalista na żywo",
-        "saxophonist": "Saksofonista",
-        "loveSign": "Napis LOVE",
-        "lowFog": "Ciężki dym",
-        "confetti": "Konfetti",
-        "extraDj": "Dodatkowy DJ",
-        "customNeon": "Neon na zamówienie"
-      }
+      "availableAddons": "Dodatki"
     },
     "Process": {
       "sectionLabel": "Jak to działa",
@@ -851,8 +840,9 @@
         "afterConfirmation": "Dostępne po potwierdzeniu wydarzenia",
         "navItems": {
           "home": "Przegląd",
-          "event": "Godziny i miejsce",
+          "event": "Szczegóły wydarzenia",
           "wedding": "Wesele",
+          "addons": "Dodatki",
           "contracts": "Umowa",
           "playlists": "Playlista",
           "notes": "Notatki",
@@ -1080,13 +1070,14 @@
         "edit": "Edytuj",
         "fields": {
           "hours": "godziny wydarzenia",
+          "guests": "liczba gości",
           "venueAddress": "adres miejsca"
         },
         "event": {
-          "label": "Godziny i miejsce",
-          "title": "Godziny i miejsce",
+          "label": "Szczegóły wydarzenia",
+          "title": "Szczegóły wydarzenia",
           "description": "Brakuje: {fields}",
-          "action": "Uzupełnij godziny i miejsce"
+          "action": "Uzupełnij szczegóły"
         },
         "address": {
           "label": "Twoje dane",
@@ -1094,6 +1085,23 @@
           "description": "Trafi do Twojej umowy.",
           "action": "Dodaj adres"
         }
+      }
+    },
+    "AddonsEdit": {
+      "title": "Dodatki",
+      "cardTitle": "Wybierz dodatki",
+      "empty": "Nie ma jeszcze dodatków do wyboru.",
+      "free": "Gratis",
+      "price": "{price} zł",
+      "total": "Razem za dodatki",
+      "save": "Zapisz dodatki",
+      "saving": "Zapisywanie",
+      "saved": "Dodatki zostały zapisane",
+      "notSaved": "Nie udało się zapisać dodatków",
+      "error": "Coś poszło nie tak. Spróbuj ponownie.",
+      "locked": {
+        "title": "Dodatki są już ustalone",
+        "description": "Umowa została wysłana, więc dodatków nie można już zmienić. Jeśli potrzebujesz zmiany, skontaktuj się z DJ-em."
       }
     },
     "WeddingEdit": {
@@ -1121,13 +1129,13 @@
       }
     },
     "EventEdit": {
-      "title": "Godziny i miejsce",
+      "title": "Szczegóły wydarzenia",
       "eventTitle": "Wydarzenie",
       "ceremonyTitle": "Ceremonia",
-      "save": "Zapisz godziny i miejsce",
+      "save": "Zapisz szczegóły",
       "saving": "Zapisywanie",
-      "saved": "Godziny i miejsce zostały zapisane",
-      "notSaved": "Nie udało się zapisać godzin i miejsca",
+      "saved": "Szczegóły wydarzenia zostały zapisane",
+      "notSaved": "Nie udało się zapisać szczegółów wydarzenia",
       "invalid": "Sprawdź dane i spróbuj ponownie.",
       "error": "Coś poszło nie tak. Spróbuj ponownie.",
       "fields": {
@@ -1136,9 +1144,15 @@
         "endTime": { "label": "Koniec", "required": "Podaj godzinę zakończenia" },
         "place": { "label": "Nazwa miejsca" },
         "address": { "label": "Adres miejsca", "required": "Podaj adres miejsca" },
+        "guestCount": {
+          "label": "Liczba gości",
+          "required": "Podaj liczbę gości",
+          "validation": "Podaj liczbę całkowitą, np. 120"
+        },
         "ceremonyStartTime": { "required": "Podaj godzinę rozpoczęcia ceremonii" },
         "ceremonyPlace": { "label": "Miejsce ceremonii", "required": "Podaj miejsce ceremonii" },
-        "ceremonyAddress": { "label": "Adres ceremonii", "required": "Podaj adres ceremonii" }
+        "ceremonyAddress": { "label": "Adres ceremonii", "required": "Podaj adres ceremonii" },
+        "ceremonyAtVenue": { "label": "Ceremonia w miejscu przyjęcia" }
       }
     }
   },
@@ -1462,7 +1476,8 @@
       "tabs": {
         "accountDetails": "Konto",
         "businessDetails": "Dane firmy",
-        "contractDetails": "Umowa"
+        "contractDetails": "Umowa",
+        "addons": "Dodatki"
       },
       "password": {
         "title": "Hasło",
@@ -1517,6 +1532,17 @@
         "overtimeRate": {
           "required": "Podaj stawkę za nadgodzinę",
           "validation": "Podaj pełną kwotę w złotych"
+        },
+        "addonName": {
+          "required": "Podaj nazwę dodatku",
+          "tooLong": "Nazwa może mieć maksymalnie 100 znaków"
+        },
+        "addonPrice": {
+          "required": "Podaj cenę",
+          "validation": "Podaj pełną kwotę w złotych"
+        },
+        "addonDescription": {
+          "tooLong": "Opis może mieć maksymalnie 300 znaków"
         }
       }
     },
@@ -1550,17 +1576,6 @@
         "notSet": "Nie podano",
         "from": "od {time}",
         "until": "do {time}"
-      },
-      "addons": {
-        "PhotoBooth": "Fotobudka",
-        "StageSparks": "Fontanny iskier",
-        "LiveVocalist": "Wokalista na żywo",
-        "Saxophonist": "Saksofonista",
-        "LoveSign": "Napis LOVE",
-        "LowFog": "Ciężki dym",
-        "Confetti": "Konfetti",
-        "ExtraDj": "Dodatkowy DJ",
-        "CustomNeon": "Neon na zamówienie"
       },
       "Details": {
         "header": {
@@ -1775,7 +1790,8 @@
           },
           "ceremonyAddress": {
             "required": "Podaj adres ceremonii"
-          }
+          },
+          "ceremonyAtVenue": "Ceremonia w miejscu przyjęcia"
         },
         "package": {
           "groups": {
@@ -1799,45 +1815,6 @@
             "Signature": {
               "title": "Signature",
               "description": "Wszystko z Premium z możliwością wyboru dodatków, np. muzyki na żywo, ciężkiego dymu, napisu LOVE czy zimnych ogni."
-            }
-          },
-          "addonInfo": "Więcej o: {name}",
-          "addons": {
-            "PhotoBooth": {
-              "title": "Fotobudka",
-              "description": "Samoobsługowa fotobudka z gadżetami i natychmiastowym wydrukiem — goście zabierają pamiątkę do domu."
-            },
-            "StageSparks": {
-              "title": "Zimne ognie",
-              "description": "Fontanny iskier bezpieczne w sali — idealne na pierwszy taniec albo wejście pary."
-            },
-            "LiveVocalist": {
-              "title": "Wokal na żywo",
-              "description": "Wokalistka lub wokalista śpiewający na żywo do setu DJ-a."
-            },
-            "Saxophonist": {
-              "title": "Saksofonista",
-              "description": "Saksofon na żywo do muzyki DJ-a — świetny na powitanie albo szczyt imprezy."
-            },
-            "LoveSign": {
-              "title": "Napis LOVE",
-              "description": "Duże podświetlane litery LOVE — dekoracja i ulubione miejsce do zdjęć."
-            },
-            "LowFog": {
-              "title": "Ciężki dym",
-              "description": "Gęsty dym przy samej podłodze — efekt „tańca w chmurach” podczas pierwszego tańca."
-            },
-            "Confetti": {
-              "title": "Konfetti",
-              "description": "Wystrzał konfetti w kulminacyjnym momencie wieczoru."
-            },
-            "ExtraDj": {
-              "title": "Drugi DJ",
-              "description": "Dodatkowy DJ — inny styl muzyczny albo dłuższa impreza bez przerw."
-            },
-            "CustomNeon": {
-              "title": "Neon na zamówienie",
-              "description": "Neon wykonany na zamówienie, np. z imionami pary albo hashtagiem."
             }
           },
           "message": {

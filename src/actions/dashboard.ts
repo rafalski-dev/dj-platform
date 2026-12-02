@@ -3,6 +3,7 @@
 import { DeleteObjectCommand, HeadObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import {
+  ADDONS_LOCKED_CONTRACT_STATUSES,
   SELECTED_EVENT_COOKIE,
   SIGNED_CONTRACT_MAX_SIZE,
   SIGNED_CONTRACT_TYPES,
@@ -12,8 +13,11 @@ import { getClientEventOptions, getOptionValue } from "@/data/dashboard";
 import { getSession } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
 import { r2 } from "@/lib/r2";
+import { syncEventAddons } from "@/lib/actionHelpers";
 import { dateFormatter, formatZodErrors } from "@/lib/utils";
 import {
+  eventAddonsSchema,
+  EventAddonsType,
   eventDetailsSchema,
   EventDetailsType,
   myDetailsSchema,
@@ -133,6 +137,7 @@ export async function eventDetailsAction(eventId: string, formData: EventDetails
     await db.event.update({
       where: { id: eventId },
       data: {
+        guestCount: Number(result.data.guestCount),
         startsAt: eventStartTime,
         endsAt: eventEndTime,
         address: result.data.address,
@@ -145,8 +150,10 @@ export async function eventDetailsAction(eventId: string, formData: EventDetails
                   wedding.ceremonyStartsAt ?? event.date,
                   ceremony.startTime,
                 ).eventStartTime,
-                ceremonyPlace: ceremony.place,
-                ceremonyAddress: ceremony.address,
+                // at the venue – read from the event, not stored twice
+                ceremonyAtVenue: ceremony.atVenue,
+                ceremonyPlace: ceremony.atVenue ? null : ceremony.place,
+                ceremonyAddress: ceremony.atVenue ? null : ceremony.address,
               },
             },
           }),
@@ -204,6 +211,37 @@ export async function weddingDetailsAction(eventId: string, formData: WeddingDet
       create: { ...data, eventId: event.id, weddingKind: "None" },
       update: data,
     });
+
+    return { success: true, status: "success", message: t("saved") };
+  } catch (error) {
+    console.error(error);
+    return { success: false, status: "error", message: t("error") };
+  }
+}
+
+// The client picks add-ons for their own Signature event – until the DJ sends the contract,
+// then the price list on it is fixed. The same rules as the admin form.
+export async function eventAddonsAction(eventId: string, formData: EventAddonsType) {
+  const session = await getSession();
+  const t = await getTranslations("Dashboard.AddonsEdit");
+  if (!session) return { success: false, status: "invalidAuth", message: t("error") };
+
+  const result = eventAddonsSchema.safeParse(formData);
+  if (!result.success) return { success: false, status: "invalid", message: t("error") };
+
+  try {
+    const event = await db.event.findFirst({
+      where: { id: eventId, package: "Signature", client: { userId: session.user.id } },
+      select: { id: true, contract: { select: { status: true } } },
+    });
+    if (!event) return { success: false, status: "notFound", message: t("error") };
+
+    const status = event.contract?.status;
+    const isLocked = ADDONS_LOCKED_CONTRACT_STATUSES.some((locked) => locked === status);
+    if (isLocked) return { success: false, status: "locked", message: t("locked.description") };
+
+    // unknown ids are skipped – syncEventAddons books only add-ons that exist
+    await db.$transaction((tx) => syncEventAddons(tx, event.id, result.data.addons));
 
     return { success: true, status: "success", message: t("saved") };
   } catch (error) {

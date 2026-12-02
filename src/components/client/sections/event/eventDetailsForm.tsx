@@ -3,6 +3,7 @@
 import { eventDetailsAction } from "@/actions/dashboard";
 import { GeneralCardHeader } from "@/components/admin/shared/generalCardHeader";
 import { ControlledInput } from "@/components/shared/form/inputFields";
+import { ControlledCheckbox } from "@/components/shared/form/checkboxField";
 import { Button } from "@/components/ui/shadcn/button";
 import { Card, CardContent } from "@/components/ui/shadcn/card";
 import { Field, FieldLabel } from "@/components/ui/shadcn/field";
@@ -19,10 +20,11 @@ import {
   HeartIcon,
   HotelIcon,
   MapPinIcon,
+  UsersIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useId, useMemo, type ReactNode } from "react";
-import { FieldPath, useForm } from "react-hook-form";
+import { FieldPath, useForm, useWatch } from "react-hook-form";
 
 // same look as the time inputs in the admin event form (no native picker icon)
 const timeInputStyles =
@@ -40,7 +42,8 @@ type EventDetailsFormProps = {
   };
 };
 
-// Time and place address of the selected event (and its ceremony) – after saving, back to the overview
+// Guests, time and place address of the selected event (and its ceremony) – after saving,
+// back to the overview
 export function EventDetailsForm({ eventId, defaultValues, confirmed }: EventDetailsFormProps) {
   const t = useTranslations("Dashboard.EventEdit");
   const { push } = useRouter();
@@ -51,6 +54,7 @@ export function EventDetailsForm({ eventId, defaultValues, confirmed }: EventDet
     setError,
     formState: { isSubmitting, isDirty },
   } = useForm<EventDetailsType>({ defaultValues, resolver: zodResolver(schema) });
+  const ceremonyAtVenue = useWatch({ control, name: "ceremony.atVenue" });
 
   async function onSubmit(formData: EventDetailsType) {
     const response = await eventDetailsAction(eventId, formData);
@@ -116,6 +120,16 @@ export function EventDetailsForm({ eventId, defaultValues, confirmed }: EventDet
             align="inline-end"
             required
           />
+          <ControlledInput
+            control={control}
+            name="guestCount"
+            type="number"
+            label={t("fields.guestCount.label")}
+            placeholder="120"
+            icon={<UsersIcon />}
+            align="inline-end"
+            required
+          />
         </CardContent>
       </Card>
 
@@ -140,24 +154,33 @@ export function EventDetailsForm({ eventId, defaultValues, confirmed }: EventDet
                 required
               />
             </div>
-            <ControlledInput
+            <ControlledCheckbox
               control={control}
-              name="ceremony.place"
-              label={t("fields.ceremonyPlace.label")}
-              placeholder="Kościół św. Anny"
-              icon={<ChurchIcon />}
-              align="inline-end"
-              required
+              name="ceremony.atVenue"
+              label={t("fields.ceremonyAtVenue.label")}
             />
-            <ControlledInput
-              control={control}
-              name="ceremony.address"
-              label={t("fields.ceremonyAddress.label")}
-              placeholder="ul. Kościelna 1, 31-146 Kraków"
-              icon={<MapPinIcon />}
-              align="inline-end"
-              required
-            />
+            {!ceremonyAtVenue && (
+              <>
+                <ControlledInput
+                  control={control}
+                  name="ceremony.place"
+                  label={t("fields.ceremonyPlace.label")}
+                  placeholder="Kościół św. Anny"
+                  icon={<ChurchIcon />}
+                  align="inline-end"
+                  required
+                />
+                <ControlledInput
+                  control={control}
+                  name="ceremony.address"
+                  label={t("fields.ceremonyAddress.label")}
+                  placeholder="ul. Kościelna 1, 31-146 Kraków"
+                  icon={<MapPinIcon />}
+                  align="inline-end"
+                  required
+                />
+              </>
+            )}
           </CardContent>
         </Card>
       )}

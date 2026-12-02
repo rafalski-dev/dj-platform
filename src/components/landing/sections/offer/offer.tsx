@@ -1,14 +1,18 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Section } from "../../shared/sections/section";
 import { SectionDescription } from "../../shared/sections/sectionDescription";
 import { SectionLabel } from "../../shared/sections/sectionLabel";
 import { SectionTitle } from "../../shared/sections/sectionTitle";
 import { Wrapper } from "../../../shared/wrapper";
-import { offerAddonsData, offerCardsData } from "@/constants/offer";
 import { OfferCardsList } from "./offerCardsList";
+import { offerCardsData } from "@/constants/offer";
+import { getAddonName } from "@/lib/addons";
+import { getAddonList } from "@/data/landingPage";
 
 export async function Offer() {
+  const locale = await getLocale();
   const t = await getTranslations("LandingPage.Offer");
+  const addonsList = await getAddonList();
 
   return (
     <Section anchorLink={t("id")}>
@@ -29,15 +33,14 @@ export async function Offer() {
           <div className="flex flex-col items-center gap-4 md:max-w-160">
             <p className="text-muted-foreground text-center uppercase">{t("availableAddons")}</p>
             <ul className="flex flex-wrap justify-center">
-              {offerAddonsData.map((addon) => {
+              {addonsList.map((addon) => {
+                const addonItem = getAddonName(addon, locale);
                 return (
                   <li
-                    key={addon}
+                    key={addon.id}
                     className="border-border bg-secondary m-1.5 flex h-9 items-center rounded-full border px-4"
                   >
-                    <p className="text-muted-foreground text-[14px] font-extralight">
-                      {t(`addons.${addon}`)}
-                    </p>
+                    <p className="text-muted-foreground text-[14px] font-extralight">{addonItem}</p>
                   </li>
                 );
               })}

@@ -58,6 +58,7 @@ export async function NavigationClientMobile({ display }: { display: string }) {
           eventSelector={<EventSelector />}
           hasEvent={selected?.kind === "event"}
           isWedding={selected?.kind === "event" && selected.type === "Wedding"}
+          isSignature={selected?.kind === "event" && selected.package === "Signature"}
         />
         <SheetFooter>
           <LogoutButton />

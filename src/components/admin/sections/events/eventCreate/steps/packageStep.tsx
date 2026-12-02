@@ -12,8 +12,9 @@ import { PackageField } from "../packageField";
 import { FormFieldset } from "../formFieldset";
 import { AddonsField } from "../addonsField";
 import { CreateEventSchema } from "@/validation/events";
+import type { AddonItem } from "@/data/addons";
 
-export function PackageStep() {
+export function PackageStep({ addonsList }: { addonsList: AddonItem[] }) {
   const t = useTranslations("Admin.Events.Form");
   const { setCurrentStep } = useCreateEventContext();
   const { control, trigger } = useFormContext<CreateEventSchema>();
@@ -30,7 +31,7 @@ export function PackageStep() {
           {eventPackage === "Signature" && (
             <div className="border-t pt-6">
               <FormFieldset title={t("package.groups.addons")} className="md:grid-cols-1">
-                <AddonsField />
+                <AddonsField addonsList={addonsList} />
               </FormFieldset>
             </div>
           )}

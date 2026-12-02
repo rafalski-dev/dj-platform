@@ -115,6 +115,10 @@ export const routing = defineRouting({
       pl: "/administrator/ustawienia/umowa",
       en: "/admin/settings/contract-details",
     },
+    "/admin/settings/addons": {
+      pl: "/administrator/ustawienia/dodatki",
+      en: "/admin/settings/addons",
+    },
     "/dashboard": {
       pl: "/panel-klienta",
       en: "/dashboard",
@@ -138,6 +142,10 @@ export const routing = defineRouting({
     "/dashboard/notes": {
       pl: "/panel-klienta/notatki",
       en: "/dashboard/notes",
+    },
+    "/dashboard/addons": {
+      pl: "/panel-klienta/dodatki",
+      en: "/dashboard/addons",
     },
     "/dashboard/wedding": {
       pl: "/panel-klienta/wesele",

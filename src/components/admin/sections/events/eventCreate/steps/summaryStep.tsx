@@ -6,13 +6,15 @@ import { EditIcon } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/shadcn/card";
 import { Separator } from "@/components/ui/shadcn/separator";
 import { Spinner } from "@/components/ui/shadcn/spinner";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useCreateEventContext } from "@/hooks/useCreateEventContext";
 import { useFormContext, useFormState } from "react-hook-form";
 import { SummaryItem } from "@/components/admin/shared/summaryRow";
 import { CreateEventSchema } from "@/validation/events";
+import type { AddonItem } from "@/data/addons";
+import { getAddonName } from "@/lib/addons";
 
-export function SummaryStep() {
+export function SummaryStep({ addonsList }: { addonsList: AddonItem[] }) {
   const t = useTranslations("Admin.Events.Form");
   const tHeader = useTranslations("Admin.GeneralCardHeader");
   const { setCurrentStep, submitLabel } = useCreateEventContext();
@@ -20,6 +22,7 @@ export function SummaryStep() {
   const { isSubmitting } = useFormState<CreateEventSchema>();
   const summaryValues = getValues();
   const format = useFormatter();
+  const locale = useLocale();
 
   return (
     <div className="flex flex-col gap-5">
@@ -160,15 +163,24 @@ export function SummaryStep() {
                     label={t("summary.ceremonyStartTime")}
                     value={summaryValues.dateAndPlace.ceremonyStartTime}
                   />
-                  {summaryValues.dateAndPlace.weddingKind !== "Outdoor" && (
+                  {(summaryValues.dateAndPlace.weddingKind !== "Outdoor" ||
+                    summaryValues.dateAndPlace.ceremonyAtVenue) && (
                     <>
                       <SummaryItem
                         label={t("dateAndPlace.ceremonyPlace.label")}
-                        value={summaryValues.dateAndPlace.ceremonyPlace}
+                        value={
+                          summaryValues.dateAndPlace.ceremonyAtVenue
+                            ? summaryValues.dateAndPlace.eventPlace
+                            : summaryValues.dateAndPlace.ceremonyPlace
+                        }
                       />
                       <SummaryItem
                         label={t("summary.ceremonyAddress")}
-                        value={summaryValues.dateAndPlace.ceremonyAddress}
+                        value={
+                          summaryValues.dateAndPlace.ceremonyAtVenue
+                            ? summaryValues.dateAndPlace.eventAddress
+                            : summaryValues.dateAndPlace.ceremonyAddress
+                        }
                       />
                     </>
                   )}
@@ -196,8 +208,9 @@ export function SummaryStep() {
           {summaryValues.package.eventPackage === "Signature" && (
             <SummaryItem
               label={t("package.groups.addons")}
-              value={summaryValues.package.addons
-                .map((addon) => t(`package.addons.${addon}.title`))
+              value={addonsList
+                .filter((addon) => summaryValues.package.addons.includes(addon.id))
+                .map((addon) => getAddonName(addon, locale))
                 .join(", ")}
             />
           )}

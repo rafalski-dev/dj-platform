@@ -42,11 +42,17 @@ export type MyDetailsType = z.infer<ReturnType<typeof myDetailsSchema>>;
 
 type EventDetailsTranslator = ReturnType<typeof useTranslations<"Dashboard.EventEdit">>;
 
-// Time and place the contract needs – the dates and the venue name stay with the DJ.
+// Guests, time and place the contract needs – the dates and the venue name stay with the DJ.
 // ceremony – only for a wedding with a ceremony (the action checks that it's there);
 // its place is the client's to change any time
 export function eventDetailsSchema(t: EventDetailsTranslator) {
   return z.object({
+    // a string from the input, like in the admin form – the action stores it as a number
+    guestCount: z
+      .string()
+      .trim()
+      .min(1, { error: t("fields.guestCount.required") })
+      .regex(/^[1-9]\d{0,4}$/, { error: t("fields.guestCount.validation") }),
     startTime: z.string().min(1, { error: t("fields.startTime.required") }),
     endTime: z.string().min(1, { error: t("fields.endTime.required") }),
     address: z
@@ -56,14 +62,25 @@ export function eventDetailsSchema(t: EventDetailsTranslator) {
     ceremony: z
       .object({
         startTime: z.string().min(1, { error: t("fields.ceremonyStartTime.required") }),
-        place: z
-          .string()
-          .trim()
-          .min(1, { error: t("fields.ceremonyPlace.required") }),
-        address: z
-          .string()
-          .trim()
-          .min(1, { error: t("fields.ceremonyAddress.required") }),
+        // at the party venue – the place and address are the venue's, so they aren't asked for
+        atVenue: z.boolean(),
+        place: z.string().trim(),
+        address: z.string().trim(),
+      })
+      .superRefine((data, ctx) => {
+        if (data.atVenue) return;
+        if (!data.place)
+          ctx.addIssue({
+            code: "custom",
+            path: ["place"],
+            message: t("fields.ceremonyPlace.required"),
+          });
+        if (!data.address)
+          ctx.addIssue({
+            code: "custom",
+            path: ["address"],
+            message: t("fields.ceremonyAddress.required"),
+          });
       })
       .optional(),
   });
@@ -114,3 +131,8 @@ export function weddingDetailsSchema(t: WeddingDetailsTranslator) {
 }
 
 export type WeddingDetailsType = z.infer<ReturnType<typeof weddingDetailsSchema>>;
+
+// The ids of the add-ons the client checked – the action checks they exist
+export const eventAddonsSchema = z.object({ addons: z.array(z.string()) });
+
+export type EventAddonsType = z.infer<typeof eventAddonsSchema>;

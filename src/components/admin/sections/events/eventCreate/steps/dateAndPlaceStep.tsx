@@ -9,6 +9,7 @@ import { FormFieldset } from "../formFieldset";
 import { ControlledDatePicker } from "@/components/shared/form/dateTimeField";
 import { ClockIcon } from "lucide-react";
 import { ControlledSelect } from "@/components/shared/form/selectField";
+import { ControlledCheckbox } from "@/components/shared/form/checkboxField";
 import { CreateEventSchema } from "@/validation/events";
 import { WeddingKind } from "../../../../../../../generated";
 
@@ -16,9 +17,12 @@ export function DateAndPlaceStep() {
   const t = useTranslations("Admin.Events.Form");
   const { setCurrentStep } = useCreateEventContext();
   const { control, trigger } = useFormContext<CreateEventSchema>();
-  const watchedValues = useWatch({ name: ["eventType.type", "dateAndPlace.weddingKind"] });
+  const watchedValues = useWatch({
+    name: ["eventType.type", "dateAndPlace.weddingKind", "dateAndPlace.ceremonyAtVenue"],
+  });
   const eventType = watchedValues[0];
   const weddingKind = watchedValues[1];
+  const ceremonyAtVenue = watchedValues[2];
   return (
     <div className="flex flex-col gap-5">
       <Card>
@@ -103,7 +107,12 @@ export function DateAndPlaceStep() {
                       align="inline-end"
                     />
                   </div>
-                  {weddingKind !== "Outdoor" && (
+                  <ControlledCheckbox
+                    name="dateAndPlace.ceremonyAtVenue"
+                    control={control}
+                    label={t("dateAndPlace.ceremonyAtVenue")}
+                  />
+                  {weddingKind !== "Outdoor" && !ceremonyAtVenue && (
                     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                       <ControlledInput
                         name="dateAndPlace.ceremonyPlace"

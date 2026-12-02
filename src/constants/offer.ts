@@ -69,15 +69,3 @@ export const offerCardsData: OfferCardsDataType[] = [
     ],
   },
 ];
-
-export const offerAddonsData = [
-  "photoBooth",
-  "stageSparks",
-  "liveVocalist",
-  "saxophonist",
-  "loveSign",
-  "lowFog",
-  "confetti",
-  "extraDj",
-  "customNeon",
-];

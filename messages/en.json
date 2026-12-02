@@ -144,18 +144,7 @@
       "mostPopular": "Most popular",
       "btnShowMore": "Show more features",
       "btnShowLess": "Show fewer features",
-      "availableAddons": "Add-ons for any package",
-      "addons": {
-        "photoBooth": "Photo booth",
-        "stageSparks": "Stage sparks",
-        "liveVocalist": "Live vocalist",
-        "saxophonist": "Saxophonist",
-        "loveSign": "Love Sign",
-        "lowFog": "Low Fog",
-        "confetti": "Confetti",
-        "extraDj": "Extra DJ",
-        "customNeon": "Custom Neon"
-      }
+      "availableAddons": "Add-ons"
     },
     "Process": {
       "sectionLabel": "How it works",
@@ -851,8 +840,9 @@
         "afterConfirmation": "Available once the event is confirmed",
         "navItems": {
           "home": "Overview",
-          "event": "Time and Place",
+          "event": "Event details",
           "wedding": "Wedding",
+          "addons": "Add-ons",
           "contracts": "Contract",
           "playlists": "Playlist",
           "notes": "Notes",
@@ -1080,13 +1070,14 @@
         "edit": "Edit",
         "fields": {
           "hours": "event hours",
+          "guests": "number of guests",
           "venueAddress": "venue address"
         },
         "event": {
-          "label": "Time and Place",
-          "title": "Time and Place",
+          "label": "Event details",
+          "title": "Event details",
           "description": "Missing: {fields}",
-          "action": "Add time and place"
+          "action": "Add event details"
         },
         "address": {
           "label": "Your details",
@@ -1094,6 +1085,23 @@
           "description": "It goes on your contract.",
           "action": "Add address"
         }
+      }
+    },
+    "AddonsEdit": {
+      "title": "Add-ons",
+      "cardTitle": "Pick your add-ons",
+      "empty": "There are no add-ons to pick yet.",
+      "free": "Free",
+      "price": "{price} zł",
+      "total": "Add-ons total",
+      "save": "Save add-ons",
+      "saving": "Saving",
+      "saved": "Add-ons are saved",
+      "notSaved": "Add-ons weren't saved",
+      "error": "Something went wrong. Please try again.",
+      "locked": {
+        "title": "Add-ons are fixed",
+        "description": "The contract has been sent, so the add-ons can't be changed. Contact the DJ if you need a change."
       }
     },
     "WeddingEdit": {
@@ -1121,13 +1129,13 @@
       }
     },
     "EventEdit": {
-      "title": "Time and Place",
+      "title": "Event details",
       "eventTitle": "Event",
       "ceremonyTitle": "Ceremony",
-      "save": "Save time and place",
+      "save": "Save event details",
       "saving": "Saving",
-      "saved": "Time and place are saved",
-      "notSaved": "Time and place weren't saved",
+      "saved": "Event details are saved",
+      "notSaved": "Event details weren't saved",
       "invalid": "Check the details and try again.",
       "error": "Something went wrong. Please try again.",
       "fields": {
@@ -1136,9 +1144,18 @@
         "endTime": { "label": "End", "required": "Enter the end time" },
         "place": { "label": "Venue name" },
         "address": { "label": "Venue address", "required": "Enter the venue address" },
+        "guestCount": {
+          "label": "Number of guests",
+          "required": "Enter the number of guests",
+          "validation": "Enter a whole number, e.g. 120"
+        },
         "ceremonyStartTime": { "required": "Enter the ceremony start time" },
         "ceremonyPlace": { "label": "Ceremony place", "required": "Enter the ceremony place" },
-        "ceremonyAddress": { "label": "Ceremony address", "required": "Enter the ceremony address" }
+        "ceremonyAddress": {
+          "label": "Ceremony address",
+          "required": "Enter the ceremony address"
+        },
+        "ceremonyAtVenue": { "label": "The ceremony is at the venue" }
       }
     }
   },
@@ -1462,7 +1479,8 @@
       "tabs": {
         "accountDetails": "Account",
         "businessDetails": "Business details",
-        "contractDetails": "Contract"
+        "contractDetails": "Contract",
+        "addons": "Add-ons"
       },
       "password": {
         "title": "Password",
@@ -1517,6 +1535,17 @@
         "overtimeRate": {
           "required": "Enter the overtime rate",
           "validation": "Enter a whole amount in PLN"
+        },
+        "addonName": {
+          "required": "Enter the add-on name",
+          "tooLong": "The name can have up to 100 characters"
+        },
+        "addonPrice": {
+          "required": "Enter the price",
+          "validation": "Enter a whole amount in PLN"
+        },
+        "addonDescription": {
+          "tooLong": "The description can have up to 300 characters"
         }
       }
     },
@@ -1839,17 +1868,6 @@
         "from": "from {time}",
         "until": "until {time}"
       },
-      "addons": {
-        "PhotoBooth": "Photo booth",
-        "StageSparks": "Stage sparks",
-        "LiveVocalist": "Live vocalist",
-        "Saxophonist": "Saxophonist",
-        "LoveSign": "Love Sign",
-        "LowFog": "Low Fog",
-        "Confetti": "Confetti",
-        "ExtraDj": "Extra DJ",
-        "CustomNeon": "Custom Neon"
-      },
       "Details": {
         "header": {
           "created": "Created",
@@ -2063,7 +2081,8 @@
           },
           "ceremonyAddress": {
             "required": "Provide the ceremony address"
-          }
+          },
+          "ceremonyAtVenue": "The ceremony is at the venue"
         },
         "package": {
           "groups": {
@@ -2087,45 +2106,6 @@
             "Signature": {
               "title": "Signature",
               "description": "Everything in Premium, with the option to choose add-ons such as live music, low fog, a LOVE sign or cold sparks."
-            }
-          },
-          "addonInfo": "More about: {name}",
-          "addons": {
-            "PhotoBooth": {
-              "title": "Photo booth",
-              "description": "Self-service photo booth with props and instant prints — guests take a souvenir home."
-            },
-            "StageSparks": {
-              "title": "Cold sparks",
-              "description": "Spark fountains that are safe indoors — perfect for the first dance or a grand entrance."
-            },
-            "LiveVocalist": {
-              "title": "Live vocalist",
-              "description": "A singer performing live on top of the DJ set."
-            },
-            "Saxophonist": {
-              "title": "Saxophonist",
-              "description": "Live saxophone over the DJ's music — great for the welcome or the peak of the party."
-            },
-            "LoveSign": {
-              "title": "LOVE sign",
-              "description": "Large illuminated LOVE letters — a decoration and a favourite photo spot."
-            },
-            "LowFog": {
-              "title": "Low fog",
-              "description": "Thick fog hugging the floor — a 'dancing on clouds' effect for the first dance."
-            },
-            "Confetti": {
-              "title": "Confetti",
-              "description": "Confetti cannons fired at the key moment of the night."
-            },
-            "ExtraDj": {
-              "title": "Second DJ",
-              "description": "An extra DJ for a different music style or a longer event without breaks."
-            },
-            "CustomNeon": {
-              "title": "Custom neon",
-              "description": "A neon sign made to order, e.g. with the couple's names or a hashtag."
             }
           },
           "message": {

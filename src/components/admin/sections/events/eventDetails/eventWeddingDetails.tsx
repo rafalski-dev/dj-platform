@@ -6,9 +6,11 @@ import { EventDetailRow } from "./eventDetailRow";
 
 type EventWeddingDetailsProps = {
   fetchedData: NonNullable<EventDetails["wedding"]>;
+  // the party venue – the ceremony place when it's at the venue
+  venue: { place: string; address: string | null };
 };
 
-export async function EventWeddingDetails({ fetchedData }: EventWeddingDetailsProps) {
+export async function EventWeddingDetails({ fetchedData, venue }: EventWeddingDetailsProps) {
   const format = await getFormatter();
   const t = await getTranslations("Admin.Events.Form");
   const tDetails = await getTranslations("Admin.Events.Details.wedding");
@@ -25,6 +27,7 @@ export async function EventWeddingDetails({ fetchedData }: EventWeddingDetailsPr
     ceremonyStartsAt,
     ceremonyPlace,
     ceremonyAddress,
+    ceremonyAtVenue,
   } = fetchedData;
 
   const hasCeremony = weddingKind !== "None";
@@ -59,8 +62,14 @@ export async function EventWeddingDetails({ fetchedData }: EventWeddingDetailsPr
                   ceremonyStartsAt &&
                   format.dateTime(ceremonyStartsAt, { dateStyle: "medium", timeStyle: "short" }),
               },
-              { label: t("dateAndPlace.ceremonyPlace.label"), value: ceremonyPlace },
-              { label: t("summary.ceremonyAddress"), value: ceremonyAddress },
+              {
+                label: t("dateAndPlace.ceremonyPlace.label"),
+                value: ceremonyAtVenue ? venue.place : ceremonyPlace,
+              },
+              {
+                label: t("summary.ceremonyAddress"),
+                value: ceremonyAtVenue ? venue.address : ceremonyAddress,
+              },
             ]
           : []),
       ],

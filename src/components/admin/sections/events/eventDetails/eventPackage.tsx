@@ -3,13 +3,14 @@ import { Badge } from "@/components/ui/shadcn/badge";
 import { Card, CardContent } from "@/components/ui/shadcn/card";
 import type { EventDetails } from "@/data/events";
 import { Music2Icon } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getAddonName } from "@/lib/addons";
 
 const headingStyles = "text-accent-foreground mb-2 font-sans text-[13px] font-semibold uppercase";
 
 export async function EventPackage({ fetchedData }: { fetchedData: EventDetails }) {
-  const t = await getTranslations("Admin.Events");
-  const { package: eventPackage, addons, message } = fetchedData;
+  const [t, locale] = await Promise.all([getTranslations("Admin.Events"), getLocale()]);
+  const { package: eventPackage, eventAddons, message } = fetchedData;
 
   return (
     <Card size="md">
@@ -42,14 +43,14 @@ export async function EventPackage({ fetchedData }: { fetchedData: EventDetails 
         </div>
         <div>
           <h3 className={headingStyles}>{t("card.addons")}</h3>
-          {addons.length === 0 ? (
+          {eventAddons.length === 0 ? (
             <p className="text-muted-foreground">{t("card.noAddons")}</p>
           ) : (
             <ul className="flex flex-row flex-wrap gap-2">
-              {addons.map((addon) => (
-                <li key={addon}>
+              {eventAddons.map((row) => (
+                <li key={row.id}>
                   <Badge variant="outline" className="text-muted-foreground border-border-strong">
-                    {t(`addons.${addon}`)}
+                    {getAddonName(row.addon, locale)}
                   </Badge>
                 </li>
               ))}
