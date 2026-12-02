@@ -1636,7 +1636,7 @@
           "serverMessage": {
             "success": "Usunięto wydarzenie {name}.",
             "notFound": "To wydarzenie już nie istnieje.",
-            "inUse": "Nie można usunąć tego wydarzenia, bo zależą od niego inne dane.",
+            "inUse": "Nie można usunąć tego wydarzenia, bo ma umowę. Zamiast tego anuluj wydarzenie.",
             "unknown": "Coś poszło nie tak. Spróbuj ponownie."
           }
         }
@@ -2149,7 +2149,7 @@
           "serverMessage": {
             "success": "Klient {name} został usunięty.",
             "notFound": "Ten klient już nie istnieje.",
-            "inUse": "Nie można usunąć klienta, bo inne dane są z nim nadal powiązane.",
+            "inUse": "Nie można usunąć klienta, bo jedno z jego wydarzeń ma umowę. Zamiast tego anuluj wydarzenie.",
             "unknown": "Coś poszło nie tak. Spróbuj ponownie."
           }
         }

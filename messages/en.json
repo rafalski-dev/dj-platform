@@ -1831,7 +1831,7 @@
           "serverMessage": {
             "success": "{name} has been deleted.",
             "notFound": "This client no longer exists.",
-            "inUse": "This client can't be deleted because other records still depend on it.",
+            "inUse": "This client can't be deleted because one of their events has a contract. Cancel the event instead.",
             "unknown": "Something went wrong. Please try again."
           }
         }
@@ -1927,7 +1927,7 @@
           "serverMessage": {
             "success": "{name} has been deleted.",
             "notFound": "This event no longer exists.",
-            "inUse": "This event can't be deleted because other records still depend on it.",
+            "inUse": "This event can't be deleted because it has a contract. Cancel the event instead.",
             "unknown": "Something went wrong. Please try again."
           }
         }
