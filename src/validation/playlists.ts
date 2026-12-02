@@ -15,3 +15,11 @@ export function createSongSchema() {
 }
 
 export type CreateSongSchema = z.infer<ReturnType<typeof createSongSchema>>;
+
+export function songDedicationSchema() {
+  return z
+    .string()
+    .trim()
+    .max(300)
+    .transform((value) => value || null);
+}

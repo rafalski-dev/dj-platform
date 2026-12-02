@@ -3,6 +3,7 @@
 import { Thumbnail } from "@/components/shared/thumbnail";
 import { useAudioPlayerContext } from "@/hooks/useAudioPlayerContext";
 import { PlayIcon, SquareIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 import type { DeezerSuggestion } from "./searchMethod";
 
 type DeezerSuggestionItemProps = {
@@ -14,6 +15,7 @@ export function DeezerSuggestionItem({
   suggestionDetails,
   addDeezerSuggestion,
 }: DeezerSuggestionItemProps) {
+  const t = useTranslations("Admin.Playlists.Details.list");
   const iconSize = 15;
 
   const { togglePlay, playingId } = useAudioPlayerContext();
@@ -24,7 +26,7 @@ export function DeezerSuggestionItem({
         onClick={() => addDeezerSuggestion(suggestionDetails)}
         className="flex w-full items-center justify-start gap-3 text-left"
       >
-        <Thumbnail src={suggestionDetails.thumbnailURL} alt="Album thumbnail" />
+        <Thumbnail src={suggestionDetails.thumbnailURL} alt={t("albumThumbnail")} />
         <div className="flex flex-col">
           <span className="text-gold-light font-semibold">{suggestionDetails.artist}</span>
           <span className="text-muted-foreground text-[13px]">{suggestionDetails.title}</span>
@@ -32,7 +34,7 @@ export function DeezerSuggestionItem({
       </button>
       <button
         className="bg-card flex size-9 shrink-0 items-center justify-center rounded-full border"
-        aria-label={suggestionDetails.id === playingId ? "Stop preview" : "Play preview"}
+        aria-label={suggestionDetails.id === playingId ? t("stopPreview") : t("playPreview")}
         onClick={() => {
           togglePlay(suggestionDetails.preview, suggestionDetails.id);
         }}

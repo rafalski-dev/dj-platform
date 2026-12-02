@@ -2,9 +2,11 @@
 
 import { toast } from "@/components/ui/shadcn/toast";
 import { AudioPlayerContext } from "@/context/audioPlayerContext";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 export function AudioPlayer({ children }: { children: React.ReactNode }) {
+  const t = useTranslations("Admin.Playlists.Details.toasts");
   const [playingId, setPlayingId] = useState<string | null>(null);
   const audioRef = useRef<HTMLMediaElement | null>(null);
 
@@ -33,8 +35,8 @@ export function AudioPlayer({ children }: { children: React.ReactNode }) {
         setPlayingId(null);
         toast.add({
           type: "error",
-          title: "Preview unavailable",
-          description: "Couldn't play this preview. Try again.",
+          title: t("previewUnavailable"),
+          description: t("previewUnavailableDescription"),
         });
       });
     } else {

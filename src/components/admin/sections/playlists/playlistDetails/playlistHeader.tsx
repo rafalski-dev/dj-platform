@@ -122,19 +122,19 @@ export async function PlaylistHeader({
             rel="noopener noreferrer"
           >
             <ListVideoIcon />
-            Generate playlist
+            {t("Details.header.generatePlaylist")}
           </a>
 
           <DropdownMenu>
             <DropdownMenuTrigger render={<Button variant="outline" size="sm" className="" />}>
               <DownloadIcon />
-              Export
+              {t("Details.header.export")}
               <ChevronDownIcon />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="min-w-40">
               <DownloadCSVItem playlistId={id}>
                 <FileSpreadsheetIcon />
-                Download CSV
+                {t("Details.header.downloadCsv")}
               </DownloadCSVItem>
               {/* the print page lives in the admin panel */}
               {isAdmin && (
@@ -147,7 +147,7 @@ export async function PlaylistHeader({
                       }}
                     >
                       <PrinterIcon />
-                      Print
+                      {t("Details.header.print")}
                     </Link>
                   }
                 />

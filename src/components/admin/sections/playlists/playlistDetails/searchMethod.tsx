@@ -19,8 +19,10 @@ import { toast } from "@/components/ui/shadcn/toast";
 import { DeezerSuggestionItem } from "./deezerSongItem";
 import { songDataType } from "./songsCard";
 import { useAudioPlayerContext } from "@/hooks/useAudioPlayerContext";
+import { useTranslations } from "next-intl";
 
 export function SearchMethod({ addSong }: { addSong: (songData: songDataType) => void }) {
+  const t = useTranslations("Admin.Playlists.Details");
   const popoverElement = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -41,8 +43,8 @@ export function SearchMethod({ addSong }: { addSong: (songData: songDataType) =>
         setIsLoading(true);
         const response = await fetch(`/api/deezer?query=${encodeURIComponent(query)}`);
         if (!response.ok) {
-          const error = await response.json();
-          setError(error.error);
+          const { error } = await response.json();
+          setError(t.has(`apiErrors.${error}`) ? t(`apiErrors.${error}`) : t("apiErrors.unknown"));
           return;
         }
         const data = await response.json();
@@ -50,14 +52,14 @@ export function SearchMethod({ addSong }: { addSong: (songData: songDataType) =>
         setSuggestionsList(data);
       } catch (error) {
         console.error(error);
-        setError("Something went wrong. Please try again.");
+        setError(t("apiErrors.unknown"));
       } finally {
         setIsLoading(false);
       }
     }
 
     getDeezerSuggestions(debouncedValue);
-  }, [debouncedValue]);
+  }, [debouncedValue, t]);
 
   const clear = useCallback(() => {
     setIsOpen(false);
@@ -83,8 +85,8 @@ export function SearchMethod({ addSong }: { addSong: (songData: songDataType) =>
     if (!searchValue.includes(" - ")) {
       toast.add({
         type: "error",
-        title: "Song wasn't added",
-        description: `Please use the "Artist - Title" format.`,
+        title: t("toasts.songNotAdded"),
+        description: t("toasts.manualFormat"),
       });
       return;
     }
@@ -118,7 +120,7 @@ export function SearchMethod({ addSong }: { addSong: (songData: songDataType) =>
       <Field>
         <InputGroup>
           <InputGroupInput
-            placeholder={'Search as "Artist - Title"'}
+            placeholder={t("picker.searchPlaceholder")}
             value={searchValue}
             onChange={(e) => {
               setIsLoading(e.target.value !== debouncedValue);
@@ -156,7 +158,7 @@ export function SearchMethod({ addSong }: { addSong: (songData: songDataType) =>
               <InputGroupButton
                 variant="ghost"
                 size="icon-xs"
-                aria-label="Clear search"
+                aria-label={t("picker.clearSearch")}
                 onClick={() => {
                   clear();
                   setSearchValue("");
@@ -207,27 +209,28 @@ function SuggestionsPopover({
   error,
   addDeezerSuggestion,
 }: SuggestionsPopoverProps) {
+  const t = useTranslations("Admin.Playlists.Details.picker");
+
   return (
     <div className="bg-background absolute top-13 z-10 w-full overflow-hidden rounded-md border">
       <div className="flex flex-col">
         <div className="flex flex-row items-center gap-1.5 px-5 pt-3 pb-3">
-          <span className="text-popover-foreground text-xs">Suggested by</span>
-          <Image src={deezerLogo} width={55} alt="Deezer Logo" />
+          <span className="text-popover-foreground text-xs">{t("suggestedBy")}</span>
+          <Image src={deezerLogo} width={55} alt={t("deezerLogo")} />
         </div>
         {searchValue.length < 3 ? (
           <p className="text-muted-foreground px-5 pt-3 pb-6">
-            Add <span className="">{3 - searchValue.length}</span> more{" "}
-            {3 - searchValue.length === 1 ? "character" : "characters"} to see song suggestions
+            {t("moreCharacters", { count: 3 - searchValue.length })}
           </p>
         ) : isLoading ? (
           <PlaylistsDropdownSkeleton />
         ) : error ? (
-          <EmptyState title="Couldn't load suggestions" description={error} />
+          <EmptyState title={t("suggestionsError")} description={error} />
         ) : suggestionsList.length === 0 ? (
           <EmptyState
             icon={<SearchAlertIcon />}
-            title="No suggestions"
-            description={`There are no suggestions for "${searchValue}"`}
+            title={t("noSuggestions")}
+            description={t("noSuggestionsDescription", { query: searchValue })}
             className="py-5"
           />
         ) : (
@@ -253,6 +256,8 @@ type InsertManualButtonProps = {
 };
 
 function InsertManualButton({ searchValue, addManualSong }: InsertManualButtonProps) {
+  const t = useTranslations("Admin.Playlists.Details.picker");
+
   return (
     <div className="m-2 border-t pt-2">
       <button
@@ -262,9 +267,9 @@ function InsertManualButton({ searchValue, addManualSong }: InsertManualButtonPr
         <PenLineIcon className="border-border-strong text-accent-foreground size-10 rounded-md border p-2.5" />
         <div className="flex flex-col items-start">
           <span className="text-muted-foreground">
-            Add search : <span className="text-foreground">{searchValue}</span>
+            {t("addManual")} <span className="text-foreground">{searchValue}</span>
           </span>
-          <span className="text-popover-foreground text-xs">Please keep format artist - title</span>
+          <span className="text-popover-foreground text-xs">{t("keepFormat")}</span>
         </div>
       </button>
     </div>

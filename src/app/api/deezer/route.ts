@@ -12,16 +12,13 @@ type DeezerTrack = {
 export async function GET(request: NextRequest) {
   const session = await getSession();
   if (!session) {
-    return Response.json({ error: "You have no permission to make request" }, { status: 401 });
+    return Response.json({ error: "unauthorized" }, { status: 401 });
   }
 
   const query = request.nextUrl.searchParams.get("query")?.trim();
 
   if (!query || query.length < 3 || query.length > 100) {
-    return Response.json(
-      { error: "Can't fetch suggestions from deezer. Query is too short or too long" },
-      { status: 400 },
-    );
+    return Response.json({ error: "queryLength" }, { status: 400 });
   }
 
   try {
@@ -31,26 +28,17 @@ export async function GET(request: NextRequest) {
     );
 
     if (!response.ok) {
-      return Response.json(
-        { error: "Deezer is unavailable right now. You can still add the song manually." },
-        { status: 502 },
-      );
+      return Response.json({ error: "deezerUnavailable" }, { status: 502 });
     }
 
     const data = await response.json();
 
     if (data.error?.code === 4) {
-      return Response.json(
-        { error: "Too many searches. Wait a moment and try again." },
-        { status: 429 },
-      );
+      return Response.json({ error: "tooManyRequests" }, { status: 429 });
     }
 
     if (data.error) {
-      return Response.json(
-        { error: "Couldn’t load suggestions. You can still add the song manually." },
-        { status: 502 },
-      );
+      return Response.json({ error: "deezerError" }, { status: 502 });
     }
 
     const formattedData = data.data.map((item: DeezerTrack) => ({
@@ -64,11 +52,8 @@ export async function GET(request: NextRequest) {
     return Response.json(formattedData, { status: 200 });
   } catch (error) {
     if (error instanceof DOMException && error.name === "TimeoutError") {
-      return Response.json(
-        { error: "Deezer is taking too long to respond. You can still add the song manually." },
-        { status: 504 },
-      );
+      return Response.json({ error: "deezerTimeout" }, { status: 504 });
     }
-    return Response.json({ error: "Something went wrong. Please try again." }, { status: 500 });
+    return Response.json({ error: "unknown" }, { status: 500 });
   }
 }

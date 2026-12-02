@@ -2,17 +2,19 @@
 
 import { adminCheck, getSession } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
-import { CreateSongSchema, createSongSchema } from "@/validation/playlists";
+import { CreateSongSchema, createSongSchema, songDedicationSchema } from "@/validation/playlists";
 import { revalidatePath } from "next/cache";
+import { getTranslations } from "next-intl/server";
 import { PlaylistStatus } from "../../generated";
 
 export async function createSongAction(songData: CreateSongSchema) {
+  const t = await getTranslations("Admin.Playlists.Details.serverMessage");
   const session = await getSession();
   if (!session)
     return {
       success: false,
       status: "invalidAuth",
-      message: "You have no permission to add a song",
+      message: t("noPermission"),
     };
 
   const schema = createSongSchema();
@@ -22,7 +24,7 @@ export async function createSongAction(songData: CreateSongSchema) {
     return {
       success: false,
       status: "invalid",
-      message: "Couldn't add this song. Check the song details and try again.",
+      message: t("invalidSong"),
     };
   }
 
@@ -40,7 +42,7 @@ export async function createSongAction(songData: CreateSongSchema) {
         return {
           success: false,
           status: "invalidAuth",
-          message: "You have no permission to add a song",
+          message: t("noPermission"),
         };
     }
 
@@ -50,7 +52,7 @@ export async function createSongAction(songData: CreateSongSchema) {
     });
 
     if (playlistStatus?.status === PlaylistStatus.Locked) {
-      return { success: false, status: "invalid", message: "This playlist is locked." };
+      return { success: false, status: "invalid", message: t("locked") };
     }
 
     await db.song.create({
@@ -58,20 +60,21 @@ export async function createSongAction(songData: CreateSongSchema) {
     });
     revalidatePath("/[locale]/admin/playlists/[playlistId]", "page");
     revalidatePath("/[locale]/dashboard/playlists", "page");
-    return { success: true, status: "success", message: "Song has been added" };
+    return { success: true, status: "success", message: t("songAdded") };
   } catch (error) {
     console.error(error);
-    return { success: false, status: "error", message: "Something went wrong. Please try again." };
+    return { success: false, status: "error", message: t("unknown") };
   }
 }
 
 export async function deleteSongAction(songId: string, playlistId: string) {
+  const t = await getTranslations("Admin.Playlists.Details.serverMessage");
   const session = await getSession();
   if (!session)
     return {
       success: false,
       status: "invalidAuth",
-      message: "You have no permission to delete a song",
+      message: t("noPermission"),
     };
 
   try {
@@ -88,7 +91,7 @@ export async function deleteSongAction(songId: string, playlistId: string) {
         return {
           success: false,
           status: "invalidAuth",
-          message: "You have no permission to delete a song",
+          message: t("noPermission"),
         };
     }
 
@@ -98,25 +101,91 @@ export async function deleteSongAction(songId: string, playlistId: string) {
     });
 
     if (playlistStatus?.status === PlaylistStatus.Locked) {
-      return { success: false, status: "invalid", message: "This playlist is locked." };
+      return { success: false, status: "invalid", message: t("locked") };
     }
 
     const song = await db.song.findFirst({ where: { id: songId, playlistId } });
     if (!song) {
-      return { success: false, status: "error", message: "Song doesn't exist." };
+      return { success: false, status: "error", message: t("songMissing") };
     }
 
     await db.song.delete({ where: { id: songId } });
     revalidatePath("/[locale]/admin/playlists/[playlistId]", "page");
     revalidatePath("/[locale]/dashboard/playlists", "page");
-    return { success: true, status: "success", message: "Song has been removed" };
+    return { success: true, status: "success", message: t("songRemoved") };
   } catch (error) {
     console.error(error);
-    return { success: false, status: "error", message: "Something went wrong. Please try again." };
+    return { success: false, status: "error", message: t("unknown") };
+  }
+}
+
+export async function updateSongDedicationAction(
+  songId: string,
+  playlistId: string,
+  dedication: string,
+) {
+  const t = await getTranslations("Admin.Playlists.Details.serverMessage");
+  const session = await getSession();
+  if (!session)
+    return {
+      success: false,
+      status: "invalidAuth",
+      message: t("noPermission"),
+    };
+
+  const result = songDedicationSchema().safeParse(dedication);
+  if (!result.success) {
+    return {
+      success: false,
+      status: "invalid",
+      message: t("dedicationTooLong"),
+    };
+  }
+
+  try {
+    if (session.user.role !== "Admin") {
+      const playlist = await db.playlist.findFirst({
+        where: {
+          id: playlistId,
+          event: { client: { userId: session.user.id } },
+        },
+        select: { id: true },
+      });
+
+      if (!playlist)
+        return {
+          success: false,
+          status: "invalidAuth",
+          message: t("noPermission"),
+        };
+    }
+
+    const playlistStatus = await db.playlist.findFirst({
+      where: { id: playlistId },
+      select: { status: true },
+    });
+
+    if (playlistStatus?.status === PlaylistStatus.Locked) {
+      return { success: false, status: "invalid", message: t("locked") };
+    }
+
+    const song = await db.song.findFirst({ where: { id: songId, playlistId } });
+    if (!song) {
+      return { success: false, status: "error", message: t("songMissing") };
+    }
+
+    await db.song.update({ where: { id: songId }, data: { dedication: result.data } });
+    revalidatePath("/[locale]/admin/playlists/[playlistId]", "page");
+    revalidatePath("/[locale]/dashboard/playlists", "page");
+    return { success: true, status: "success", message: t("dedicationSaved") };
+  } catch (error) {
+    console.error(error);
+    return { success: false, status: "error", message: t("unknown") };
   }
 }
 
 export async function togglePlaylistAction(playlistId: string) {
+  const t = await getTranslations("Admin.Playlists.Details.serverMessage");
   await adminCheck();
 
   const playlistStatus = await db.playlist.findFirst({
@@ -125,7 +194,7 @@ export async function togglePlaylistAction(playlistId: string) {
   });
 
   if (!playlistStatus) {
-    return { success: false, status: "invalid", message: "Playlist doesn't exist" };
+    return { success: false, status: "invalid", message: t("playlistMissing") };
   }
 
   try {
@@ -137,7 +206,7 @@ export async function togglePlaylistAction(playlistId: string) {
       revalidatePath("/[locale]/admin/playlists/[playlistId]", "page");
       revalidatePath("/[locale]/dashboard/playlists", "page");
 
-      return { success: true, status: "success", message: "Playlist switched to locked" };
+      return { success: true, status: "success", message: t("switchedLocked") };
     }
 
     await db.playlist.update({
@@ -146,12 +215,12 @@ export async function togglePlaylistAction(playlistId: string) {
     });
     revalidatePath("/[locale]/admin/playlists/[playlistId]", "page");
     revalidatePath("/[locale]/dashboard/playlists", "page");
-    return { success: true, status: "success", message: "Playlist switched to open" };
+    return { success: true, status: "success", message: t("switchedOpen") };
   } catch {
     return {
       success: false,
       status: "error",
-      message: "Something went wrong. Please try again later.",
+      message: t("unknown"),
     };
   }
 }

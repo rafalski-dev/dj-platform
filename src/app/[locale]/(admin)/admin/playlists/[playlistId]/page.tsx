@@ -19,6 +19,7 @@ export default async function PlaylistDetails({
   const session = await adminCheck();
   const isAdmin = session.user.role === "Admin";
   const t = await getTranslations("Admin.Playlists.Details.songs");
+  const tHeader = await getTranslations("Admin.Playlists.Details.header");
   const { playlistId } = await params;
   const playlist = await getPlaylistDetails(playlistId);
   if (!playlist) notFound();
@@ -38,7 +39,7 @@ export default async function PlaylistDetails({
         <fieldset disabled={isLocked} className="flex flex-col gap-5">
           <Alert className="border-accent/30 bg-accent/5 text-accent-foreground rounded-xl px-4 py-3">
             {isLocked ? <LockIcon /> : <PencilLine />}
-            {isLocked ? "Playlist is locked" : "Client can still edit playlist"}
+            {tHeader(isLocked ? "locked" : "open")}
           </Alert>
           {playlist.event.type === "Wedding" && (
             <HighlightedMoments songsList={highlightedSongs} playlistId={playlistId} />

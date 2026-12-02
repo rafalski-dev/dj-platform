@@ -13,10 +13,12 @@ import {
 import { useDebounce } from "@/hooks/useDebounce";
 
 import { ClipboardIcon, Link2Icon, XIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { songDataType } from "./songsCard";
 
 export function UrlMethod({ addSong }: { addSong: (songData: songDataType) => void }) {
+  const t = useTranslations("Admin.Playlists.Details");
   const [urlValue, setUrlValue] = useState("");
   const debouncedValue = useDebounce(urlValue, 500);
   const [error, setError] = useState("");
@@ -26,26 +28,28 @@ export function UrlMethod({ addSong }: { addSong: (songData: songDataType) => vo
   useEffect(() => {
     async function getYoutubeLinkData(url: string) {
       if (url === "") return setError("");
-      if (!url.includes("youtu")) return setError("Please enter a valid YouTube URL.");
+      if (!url.includes("youtu")) return setError(t("picker.invalidUrl"));
 
       setIsLoading(true);
       try {
         const response = await fetch(`/api/oembed?url=${encodeURIComponent(url)}`);
         if (!response.ok) {
-          const error = await response.json();
-          return setError(error.error);
+          const { error } = await response.json();
+          return setError(
+            t.has(`apiErrors.${error}`) ? t(`apiErrors.${error}`) : t("apiErrors.unknown"),
+          );
         }
 
         const data = await response.json();
         setURLSongDetails(data);
       } catch {
-        setError("Something went wrong. Please try again.");
+        setError(t("apiErrors.unknown"));
       } finally {
         setIsLoading(false);
       }
     }
     getYoutubeLinkData(debouncedValue);
-  }, [debouncedValue]);
+  }, [debouncedValue, t]);
 
   function clear() {
     setURLSongDetails(null);
@@ -65,7 +69,7 @@ export function UrlMethod({ addSong }: { addSong: (songData: songDataType) => vo
               value={urlValue}
               aria-invalid={!!error}
 
-              placeholder="Paste YouTube URL"
+              placeholder={t("picker.urlPlaceholder")}
               onChange={(e) => {
                 setError("");
                 setUrlValue(e.target.value);
@@ -81,7 +85,7 @@ export function UrlMethod({ addSong }: { addSong: (songData: songDataType) => vo
                 <InputGroupButton
                   key="clear"
                   size="icon-xs"
-                  aria-label="Clear link"
+                  aria-label={t("picker.clearLink")}
                   onClick={() => {
                     setUrlValue("");
                     setError("");
@@ -99,12 +103,12 @@ export function UrlMethod({ addSong }: { addSong: (songData: songDataType) => vo
                       setUrlValue(readText);
                       setError("");
                     } catch {
-                      setError("Clipboard access denied. Paste the link manually.");
+                      setError(t("picker.clipboardDenied"));
                     }
                   }}
                 >
                   <ClipboardIcon />
-                  Paste
+                  {t("picker.paste")}
                 </InputGroupButton>
               )}
             </InputGroupAddon>
@@ -130,17 +134,19 @@ type ConfirmAddingProps = {
 };
 
 export function ConfirmAdding({ URLsongDetails, clear, addSong }: ConfirmAddingProps) {
+  const t = useTranslations("Admin.Playlists.Details");
+
   return (
     <div className="flex flex-col gap-4">
-      <p>Is this your song?</p>
+      <p>{t("picker.confirmQuestion")}</p>
       <div className="bg-accent-foreground/8 flex flex-row items-center justify-between gap-3 rounded-md px-3 py-2">
         <div className="flex flex-row items-center gap-4">
           <a href={URLsongDetails.youtubeURL} target="_blank" rel="noopener noreferrer">
-            <ThumbnailVideo src={URLsongDetails.thumbnailURL} alt={"Video thumbnail"} />
+            <ThumbnailVideo src={URLsongDetails.thumbnailURL} alt={t("list.videoThumbnail")} />
           </a>
           <div className="flex flex-col">
             <span className="text-gold-light text-base font-medium tracking-wide">
-              {URLsongDetails.artist ?? "Unknown artist"}
+              {URLsongDetails.artist ?? t("list.unknownArtist")}
             </span>
             <span className="text-muted-foreground text-[13px]">{URLsongDetails.title}</span>
           </div>
@@ -162,10 +168,10 @@ export function ConfirmAdding({ URLsongDetails, clear, addSong }: ConfirmAddingP
             clear();
           }}
         >
-          Add
+          {t("list.add")}
         </Button>
         <Button onClick={clear} variant="outline" size="sm" className="flex-1">
-          Cancel
+          {t("list.cancel")}
         </Button>
       </div>
     </div>
