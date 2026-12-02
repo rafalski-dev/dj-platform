@@ -34,6 +34,7 @@ export async function createClientAction(formData: CreateClientType) {
       status: "success",
       success: true,
       message: tCreate("success", { name: client.name }),
+      clientId: client.id,
     };
   } catch (error) {
     console.error(error);

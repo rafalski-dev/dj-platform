@@ -50,8 +50,10 @@ export async function createEventAction(formData: CreateEventSchema, allowSameDa
     select: { id: true, price: true },
   });
 
+  let eventId: string;
+
   try {
-    await db.event.create({
+    const event = await db.event.create({
       data: {
         ...eventDataFormatter(result.data),
         eventAddons: {
@@ -59,6 +61,7 @@ export async function createEventAction(formData: CreateEventSchema, allowSameDa
         },
       },
     });
+    eventId = event.id;
   } catch (err) {
     console.error(err);
     return { success: false, status: "error", message: t("serverMessage.unknown") };
@@ -68,6 +71,7 @@ export async function createEventAction(formData: CreateEventSchema, allowSameDa
     success: true,
     status: "success",
     message: t("serverMessage.success"),
+    eventId,
   };
 }
 

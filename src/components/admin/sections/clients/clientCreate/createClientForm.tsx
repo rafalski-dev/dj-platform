@@ -43,13 +43,13 @@ export function CreateClientForm() {
   async function onSubmit(formData: CreateClientType) {
     const response = await createClientAction(formData);
 
-    if (response.success) {
+    if (response.success && response.clientId) {
       toast.add({
         type: "success",
         title: tCreate("toast.successTitle"),
         description: response.message,
       });
-      push("/admin/clients");
+      push({ pathname: "/admin/clients/[clientId]", params: { clientId: response.clientId } });
       return;
     }
 
