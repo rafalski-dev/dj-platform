@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/shadcn/button";
 import { Spinner } from "@/components/ui/shadcn/spinner";
 import { toast } from "@/components/ui/shadcn/toast";
 import { LockIcon, LockOpenIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 export function TogglePlaylist({
@@ -14,13 +15,14 @@ export function TogglePlaylist({
   playlistId: string;
   isLocked: boolean;
 }) {
+  const t = useTranslations("Admin.Playlists.Details.header");
   const [isLoading, setIsLoading] = useState(false);
 
   async function togglePlaylist() {
     setIsLoading(true);
     const response = await togglePlaylistAction(playlistId);
     if (!response.success) {
-      toast.add({ type: "error", title: "Playlist wasn't changed", description: "" });
+      toast.add({ type: "error", title: t("toggleError"), description: response.message });
       setIsLoading(false);
       return;
     }
@@ -31,15 +33,15 @@ export function TogglePlaylist({
     <Button size="sm" onClick={togglePlaylist} disabled={isLoading}>
       {isLoading ? (
         <>
-          <Spinner /> Processing
+          <Spinner /> {t("processing")}
         </>
       ) : isLocked ? (
         <>
-          <LockOpenIcon /> Unlock
+          <LockOpenIcon /> {t("unlock")}
         </>
       ) : (
         <>
-          <LockIcon /> Lock
+          <LockIcon /> {t("lock")}
         </>
       )}
     </Button>

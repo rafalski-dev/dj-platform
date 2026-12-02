@@ -6,10 +6,11 @@ import { BanIcon, Music2Icon } from "lucide-react";
 import { toast } from "@/components/ui/shadcn/toast";
 import { SongsList } from "./songsList";
 import { SongPicker } from "./songPicker";
-import { createSongAction, deleteSongAction } from "@/actions/playlist";
+import { createSongAction, deleteSongAction, updateSongDedicationAction } from "@/actions/playlist";
 import { SongMoment, SongType } from "../../../../../../generated";
 import { startTransition, useOptimistic } from "react";
 import { listSongReducer } from "@/lib/reducers";
+import { useTranslations } from "next-intl";
 
 export type songDataType = {
   artist: string | null;
@@ -28,6 +29,7 @@ export type songListItemType = {
   deezerId: string | null;
   thumbnailURL: string | null;
   youtubeURL: string | null;
+  dedication: string | null;
 };
 
 type PlaylistType = {
@@ -38,6 +40,7 @@ type PlaylistType = {
 };
 
 export function SongsCard({ variant, title, fetchedSongs, playlistId }: PlaylistType) {
+  const t = useTranslations("Admin.Playlists.Details.toasts");
   const [optimisticList, dispatch] = useOptimistic(fetchedSongs, listSongReducer);
 
   function deleteSong(id: string) {
@@ -45,10 +48,26 @@ export function SongsCard({ variant, title, fetchedSongs, playlistId }: Playlist
       dispatch({ type: "delete", data: { id } });
       const response = await deleteSongAction(id, playlistId);
       if (!response.success) {
-        toast.add({ type: "error", title: "Song wasn't removed", description: response.message });
+        toast.add({ type: "error", title: t("songNotRemoved"), description: response.message });
         return;
       }
-      toast.add({ type: "success", title: "Song removed" });
+      toast.add({ type: "success", title: t("songRemoved") });
+    });
+  }
+
+  function saveDedication(id: string, dedication: string) {
+    startTransition(async () => {
+      dispatch({ type: "dedication", data: { id, dedication: dedication.trim() || null } });
+      const response = await updateSongDedicationAction(id, playlistId, dedication);
+      if (!response.success) {
+        toast.add({
+          type: "error",
+          title: t("dedicationNotSaved"),
+          description: response.message,
+        });
+        return;
+      }
+      toast.add({ type: "success", title: t("dedicationSaved") });
     });
   }
 
@@ -61,13 +80,13 @@ export function SongsCard({ variant, title, fetchedSongs, playlistId }: Playlist
     };
 
     startTransition(async () => {
-      dispatch({ type: "add", data: { id: crypto.randomUUID(), ...fullData } });
+      dispatch({ type: "add", data: { id: crypto.randomUUID(), dedication: null, ...fullData } });
       const response = await createSongAction(fullData);
       if (!response.success) {
-        toast.add({ type: "error", title: "Song wasn't added", description: response.message });
+        toast.add({ type: "error", title: t("songNotAdded"), description: response.message });
         return;
       }
-      toast.add({ type: "success", title: "Song added" });
+      toast.add({ type: "success", title: t("songAdded") });
     });
   }
 
@@ -82,7 +101,11 @@ export function SongsCard({ variant, title, fetchedSongs, playlistId }: Playlist
         <SongPicker addSong={addSong} />
       </CardContent>
       <CardFooter className="mx-(--card-spacing) border-t px-0">
-        <SongsList songsList={optimisticList} onDeleteClick={deleteSong} />
+        <SongsList
+          songsList={optimisticList}
+          onDeleteClick={deleteSong}
+          onDedicationSave={saveDedication}
+        />
       </CardFooter>
     </Card>
   );

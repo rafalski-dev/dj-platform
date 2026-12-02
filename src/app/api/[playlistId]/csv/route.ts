@@ -2,6 +2,11 @@ import { getSession } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
 import { NextRequest } from "next/server";
 
+// a quote inside a field is written twice, so commas, quotes and line breaks in a dedication stay in one cell
+function csvField(value: string | null) {
+  return `"${(value ?? "").replaceAll('"', '""')}"`;
+}
+
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ playlistId: string }> },
@@ -26,16 +31,16 @@ export async function GET(
     }
 
     const songs = await db.song.findMany({
-      select: { artist: true, title: true, type: true, moment: true },
+      select: { artist: true, title: true, type: true, moment: true, dedication: true },
       where: { playlistId },
     });
     const csv = songs
       .map((el) => {
-        return `"${el.artist ?? ""}","${el.title}","${el.type}","${el.moment ?? ""}"\n`;
+        return `${[el.artist, el.title, el.type, el.moment, el.dedication].map(csvField).join(",")}\n`;
       })
       .join("");
 
-    const formatedCSV = `ARTIST,TITLE,TYPE,MOMENT\n${csv}`;
+    const formatedCSV = `ARTIST,TITLE,TYPE,MOMENT,DEDICATION\n${csv}`;
 
     return new Response(formatedCSV, {
       headers: {

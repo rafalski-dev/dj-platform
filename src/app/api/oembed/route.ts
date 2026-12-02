@@ -4,12 +4,12 @@ import { NextRequest } from "next/server";
 export async function GET(request: NextRequest) {
   const session = await getSession();
   if (!session) {
-    return Response.json({ error: "You have no permission to make this request" }, { status: 401 });
+    return Response.json({ error: "unauthorized" }, { status: 401 });
   }
   const url = request.nextUrl.searchParams.get("url");
 
   if (!url || !url.includes("youtu")) {
-    return Response.json({ error: "You must provide correct youtube url" }, { status: 400 });
+    return Response.json({ error: "invalidUrl" }, { status: 400 });
   }
 
   try {
@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
     );
 
     if (!response.ok) {
-      return Response.json({ error: "Couldn't fetch Youtube URL data" }, { status: 502 });
+      return Response.json({ error: "youtubeUnavailable" }, { status: 502 });
     }
 
     const data = await response.json();
@@ -34,11 +34,8 @@ export async function GET(request: NextRequest) {
     return Response.json(songData, { status: 200 });
   } catch (error) {
     if (error instanceof DOMException && error.name === "TimeoutError") {
-      return Response.json(
-        { error: "YouTube is taking too long to respond. Try again in a moment." },
-        { status: 504 },
-      );
+      return Response.json({ error: "youtubeTimeout" }, { status: 504 });
     }
-    return Response.json({ error: "Something went wrong. Try again" }, { status: 500 });
+    return Response.json({ error: "unknown" }, { status: 500 });
   }
 }
