@@ -183,7 +183,7 @@ model BusinessDetails {
   @@map("business_details")
 }
 
-// The DJ's terms that are the same in every contract (Settings → Contract)
+
 model ContractSettings {
   id                   String       @id @default(cuid())
   overtimeRate         Int
@@ -291,7 +291,7 @@ model WeddingDetails {
 
   bride                String
   groom                String
-  // witnesses are often chosen late – only the couple is required
+
   brideWitness         String?
   groomWitness         String?
   brideMother          String?
@@ -303,7 +303,7 @@ model WeddingDetails {
   ceremonyStartsAt     DateTime?
   ceremonyPlace        String?
   ceremonyAddress      String?
-  // the ceremony is at the party venue – its place and address are read from the event
+
   ceremonyAtVenue      Boolean      @default(false)
 
   createdAt            DateTime     @default(now())
@@ -312,8 +312,6 @@ model WeddingDetails {
   @@map("wedding_details")
 }
 
-// Shared notes of an event – the couple and the DJ both read and add them.
-// Only the author edits or deletes their own note.
 model Note {
   id                   String       @id @default(cuid())
   content              String       @db.Text
@@ -339,7 +337,7 @@ model Contract {
   status               ContractStatus @default(Draft)
 
   eventId              String       @unique
-  event                Event        @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  event                Event        @relation(fields: [eventId], references: [id], onDelete: Restrict)
 
   createdAt            DateTime     @default(now())
   updatedAt            DateTime     @updatedAt
@@ -347,13 +345,12 @@ model Contract {
   fileKey              String?
   sentAt               DateTime?
 
-  // the signed copy the client sends back (PDF as is, or a compressed JPG photo)
+
   signedFileKey        String?
   signedAt             DateTime?
-  // the DJ confirmed the signed copy – no more changes after this
+
   acceptedAt           DateTime?
 
-  // whole PLN; required in the create form, nullable only for contracts made before it existed
   price                Int?
 
   @@map("contract")
@@ -417,7 +414,7 @@ model Inquiry {
   date                 DateTime       @db.Date
   type                 EventType
   place                String
-  // venue address – the DJ checks the distance before accepting (old inquiries have none)
+
   address              String?
   message              String?
 
@@ -439,7 +436,7 @@ model Inquiry {
 
 model Addon {
   id              String        @id @default(cuid())
-  // the English texts are optional – the Polish ones are shown when they're missing
+
   namePl          String
   nameEn          String?
   descriptionPl   String?
