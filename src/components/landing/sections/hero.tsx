@@ -8,6 +8,7 @@ import { BgGlowOrb } from "../../ui/decorations/glowOrbs";
 import { Section } from "../shared/sections/section";
 import heroImg from "@/assets/images/hero.jpg";
 import { HeroDateCheck } from "./heroDateCheck";
+import { ShinyText } from "../../ui/decorations/shinyText";
 
 export async function Hero() {
   const t = await getTranslations("LandingPage");
@@ -31,10 +32,17 @@ export async function Hero() {
               className="mb-6 max-w-150 text-[44px]/13 md:text-[54px]/13 lg:mt-2 lg:text-[68px]/20"
               style={{ animation: "rise 1s cubic-bezier(.22,.61,.36,1) 0.08s both" }}
             >
-              {t("Hero.titleStart")}{" "}
-              <span className="from-foreground to-primary bg-linear-to-r to-50% bg-clip-text text-[44px] text-transparent md:text-[54px] lg:text-[68px]">
-                {t("Hero.titleHighlighted")}
-              </span>
+              <ShinyText
+                color="var(--foreground)"
+                shineColor="var(--primary)"
+                speed={6}
+                delay={0}
+                shineWidth={80}
+                easing="linear"
+                yoyo
+              >
+                {t("Hero.titleStart")} {t("Hero.titleHighlighted")}
+              </ShinyText>
             </h1>
             <div style={{ animation: "rise 1s cubic-bezier(.22,.61,.36,1) 0.16s both" }}>
               <div className="max-w-140 md:hidden">
