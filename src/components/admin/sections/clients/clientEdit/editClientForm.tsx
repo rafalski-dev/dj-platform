@@ -18,6 +18,7 @@ import { useTranslations } from "next-intl";
 import { editClientAction } from "@/actions/clients";
 import { toast } from "@/components/ui/shadcn/toast";
 import { getClientToEdit } from "@/data/clients";
+import { FormError } from "@/components/shared/form/formError";
 
 type EditClientFormProps = {
   fetchedData: NonNullable<Awaited<ReturnType<typeof getClientToEdit>>>;
@@ -61,7 +62,7 @@ export function EditClientForm({ fetchedData, clientId }: EditClientFormProps) {
   const {
     handleSubmit,
     control,
-    formState: { isSubmitting, isDirty },
+    formState: { isSubmitting, isDirty, errors },
     setError,
   } = methods;
 
@@ -80,16 +81,11 @@ export function EditClientForm({ fetchedData, clientId }: EditClientFormProps) {
       return;
     }
 
-    toast.add({
-      type: "error",
-      title: tEdit("toast.errorTitle"),
-      description: response.message,
-      timeout: 8000,
-    });
+    setError("root.serverError", { message: response.message });
 
     if (response.errors) {
-      Object.entries(response.errors).forEach(([field, message]) => {
-        setError(field as FieldPath<CreateClientType>, { message });
+      Object.entries(response.errors).forEach(([field, message], index) => {
+        setError(field as FieldPath<CreateClientType>, { message }, { shouldFocus: index === 0 });
       });
     }
   }
@@ -108,6 +104,9 @@ export function EditClientForm({ fetchedData, clientId }: EditClientFormProps) {
               </div>
               <div className="flex flex-col gap-5 lg:sticky lg:top-23 lg:w-2/5 lg:self-start">
                 {clientType === "Individual" ? <IndividualSummary /> : <BusinessSummary />}
+                {errors.root?.serverError && (
+                  <FormError error={errors.root.serverError.message} className="mt-0" />
+                )}
                 <Button disabled={isSubmitting || !isDirty} type="submit">
                   {isSubmitting ? (
                     <>

@@ -12,7 +12,7 @@ type StepStatus = "completed" | "active" | "standard";
 
 type Step = { id: number; key: string; value: keyof CreateEventSchema | "summary" };
 
-const steps: Step[] = [
+export const steps: Step[] = [
   { id: 1, key: "eventType", value: "eventType" },
   { id: 2, key: "basics", value: "basics" },
   { id: 3, key: "dateAndPlace", value: "dateAndPlace" },

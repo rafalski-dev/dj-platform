@@ -25,7 +25,8 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/shadcn/alert-dialog";
 import { Client } from "../../../../../../generated";
-import { FormSteps } from "../eventCreate/steps/formSteps";
+import { FormSteps, steps } from "../eventCreate/steps/formSteps";
+import { FormError } from "@/components/shared/form/formError";
 import { EventTypeStep } from "../eventCreate/steps/eventTypeStep";
 import { BasicsStep } from "../eventCreate/steps/basicsStep";
 import { DateAndPlaceStep } from "../eventCreate/steps/dateAndPlaceStep";
@@ -104,7 +105,7 @@ export function EditEventForm({ fetchedData, clientsList, addonsList }: EditEven
   const {
     handleSubmit,
     setError,
-    formState: { isSubmitting },
+    formState: { isSubmitting, errors },
   } = methods;
 
   async function onSubmit(formData: CreateEventSchema, allowSameDay = false) {
@@ -125,13 +126,18 @@ export function EditEventForm({ fetchedData, clientsList, addonsList }: EditEven
       return;
     }
 
-    toast.add({ type: "error", title: tEdit("toast.errorTitle"), description: response.message });
+    setError("root.serverError", { message: response.message });
     setDialogOpen(false);
 
     if (response.errors) {
       Object.entries(response.errors).forEach(([key, message]) =>
         setError(key as FieldPath<CreateEventSchema>, { message }),
       );
+
+      // fields live on their own steps, so go to the step with the first invalid field
+      const [firstKey] = Object.keys(response.errors);
+      const errorStep = steps.find(({ value }) => firstKey?.startsWith(`${value}.`));
+      if (errorStep) setCurrentStep(errorStep.id);
     }
   }
 
@@ -174,6 +180,9 @@ export function EditEventForm({ fetchedData, clientsList, addonsList }: EditEven
             </AlertDialogContent>
           </AlertDialog>
           <FormSteps />
+          {errors.root?.serverError && (
+            <FormError error={errors.root.serverError.message} className="mt-0" />
+          )}
           <form noValidate onSubmit={handleSubmit((data) => onSubmit(data))}>
             {currentStep === 1 && <EventTypeStep />}
             {currentStep === 2 && <BasicsStep clientsList={clientsList} />}
