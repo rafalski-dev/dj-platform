@@ -1656,6 +1656,11 @@
           "title": "Brak wydarzeń",
           "description": "Nie masz jeszcze żadnych wydarzeń. Zacznij od dodania pierwszego."
         },
+        "noResults": {
+          "title": "Nie znaleziono wydarzeń",
+          "descriptionQuery": "Żadne wydarzenie nie pasuje do „{query}”.",
+          "action": "Wyczyść wyszukiwanie"
+        },
         "notFound": {
           "title": "Nie znaleziono strony",
           "description": "Ta strona lub wydarzenie nie istnieje albo zostało usunięte. Sprawdź adres i spróbuj ponownie.",
@@ -2282,6 +2287,11 @@
         "noInquiries": {
           "title": "Brak zapytań",
           "description": "Nie ma tu jeszcze żadnych zapytań. Pojawią się, gdy ktoś wyśle formularz ze strony."
+        },
+        "noResults": {
+          "title": "Nie znaleziono zapytań",
+          "descriptionQuery": "Żadne zapytanie nie pasuje do „{query}”.",
+          "action": "Wyczyść wyszukiwanie"
         },
         "notFound": {
           "title": "Nie znaleziono strony",

@@ -1947,6 +1947,11 @@
           "title": "No events yet",
           "description": "You haven't added any events yet. Get started by adding your first event."
         },
+        "noResults": {
+          "title": "No events found",
+          "descriptionQuery": "No events match “{query}”.",
+          "action": "Clear search"
+        },
         "notFound": {
           "title": "Page not found",
           "description": "This page or event doesn't exist or has been deleted. Check the address and try again.",
@@ -2285,6 +2290,11 @@
         "noInquiries": {
           "title": "No inquiries",
           "description": "There are no inquiries here yet. They show up when someone sends the form on the website."
+        },
+        "noResults": {
+          "title": "No inquiries found",
+          "descriptionQuery": "No inquiries match “{query}”.",
+          "action": "Clear search"
         },
         "notFound": {
           "title": "Page not found",

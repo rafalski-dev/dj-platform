@@ -23,19 +23,25 @@ export async function InquiriesList({
   );
 
   if (fetchedData.length === 0) {
-    return persistedParams.query ? (
-      <EmptyState
-        icon={<SearchXIcon strokeWidth={1.5} />}
-        title={t("EmptyState.noResults.title")}
-        description={t("EmptyState.noResults.descriptionQuery", { query: persistedParams.query })}
-        action={{ label: t("EmptyState.noResults.action"), href: "/admin/inquiries" }}
-      />
-    ) : (
-      <EmptyState
-        icon={<InboxIcon strokeWidth={1.5} />}
-        title={t("Inquiries.empty.noInquiries.title")}
-        description={t("Inquiries.empty.noInquiries.description")}
-      />
+    return (
+      <div className="bg-card rounded-2xl border">
+        {persistedParams.query ? (
+          <EmptyState
+            icon={<SearchXIcon strokeWidth={1.5} />}
+            title={t("Inquiries.empty.noResults.title")}
+            description={t("Inquiries.empty.noResults.descriptionQuery", {
+              query: persistedParams.query,
+            })}
+            action={{ label: t("Inquiries.empty.noResults.action"), href: "/admin/inquiries" }}
+          />
+        ) : (
+          <EmptyState
+            icon={<InboxIcon strokeWidth={1.5} />}
+            title={t("Inquiries.empty.noInquiries.title")}
+            description={t("Inquiries.empty.noInquiries.description")}
+          />
+        )}
+      </div>
     );
   }
 
