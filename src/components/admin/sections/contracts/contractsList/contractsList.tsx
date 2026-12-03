@@ -35,10 +35,14 @@ export async function ContractsList({ persistedParams }: { persistedParams: Pers
 
   const selectEmptyState = persistedParams.query ? noResults : noContracts;
 
+  if (contracts.length === 0) {
+    return <div className="bg-card rounded-2xl border">{selectEmptyState}</div>;
+  }
+
   return (
     <>
-      <ContractsTable contracts={contracts} selectEmptyState={selectEmptyState} />
-      <ContractsCards contracts={contracts} selectEmptyState={selectEmptyState} />
+      <ContractsTable contracts={contracts} />
+      <ContractsCards contracts={contracts} />
     </>
   );
 }

@@ -50,10 +50,14 @@ export async function ClientsList({ persistedParams }: { persistedParams: Persis
   const isFiltered = persistedParams.query || persistedParams.filter ? true : false;
   const selectEmptyState = isFiltered ? noResults : noClients;
 
+  if (clients.length === 0) {
+    return <div className="bg-card rounded-2xl border">{selectEmptyState}</div>;
+  }
+
   return (
     <>
-      <ClientsTable clients={clients} selectEmptyState={selectEmptyState} />
-      <ClientsCards clients={clients} selectEmptyState={selectEmptyState} />
+      <ClientsTable clients={clients} />
+      <ClientsCards clients={clients} />
     </>
   );
 }

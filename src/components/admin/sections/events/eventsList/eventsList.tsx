@@ -33,28 +33,30 @@ export async function EventsList({ persistedParams }: { persistedParams: Persist
   if (fetchedData.length === 0) {
     const isFiltered = persistedParams.query ? true : false;
 
-    return isFiltered ? (
-      <EmptyState
-        icon={<SearchXIcon strokeWidth={1.5} />}
-        title={t("EmptyState.noResults.title")}
-        description={
-          persistedParams.query
-            ? t("EmptyState.noResults.descriptionQuery", { query: persistedParams.query })
-            : t("EmptyState.noResults.descriptionFilter")
-        }
-        action={{ label: t("EmptyState.noResults.action"), href: "/admin/events" }}
-      />
-    ) : (
-      <EmptyState
-        icon={<CalendarIcon strokeWidth={1.5} />}
-        title={t("Events.empty.noEvents.title")}
-        description={t("Events.empty.noEvents.description")}
-        action={{
-          label: t("Events.addingBtn"),
-          href: "/admin/events/create",
-          icon: <PlusIcon className="size-3" strokeWidth={3} />,
-        }}
-      />
+    return (
+      <div className="bg-card rounded-2xl border">
+        {isFiltered ? (
+          <EmptyState
+            icon={<SearchXIcon strokeWidth={1.5} />}
+            title={t("Events.empty.noResults.title")}
+            description={t("Events.empty.noResults.descriptionQuery", {
+              query: persistedParams.query ?? "",
+            })}
+            action={{ label: t("Events.empty.noResults.action"), href: "/admin/events" }}
+          />
+        ) : (
+          <EmptyState
+            icon={<CalendarIcon strokeWidth={1.5} />}
+            title={t("Events.empty.noEvents.title")}
+            description={t("Events.empty.noEvents.description")}
+            action={{
+              label: t("Events.addingBtn"),
+              href: "/admin/events/create",
+              icon: <PlusIcon className="size-3" strokeWidth={3} />,
+            }}
+          />
+        )}
+      </div>
     );
   }
 

@@ -9,10 +9,9 @@ import { Link } from "@/i18n/navigation";
 
 type PlaylistsTableProps = {
   playlists: PlaylistItem[];
-  selectEmptyState: React.ReactNode;
 };
 
-export async function PlaylistsTable({ playlists, selectEmptyState }: PlaylistsTableProps) {
+export async function PlaylistsTable({ playlists }: PlaylistsTableProps) {
   const t = await getTranslations("Admin.Playlists");
   const tEventTypes = await getTranslations("Admin.Clients.list.eventTypes");
   const format = await getFormatter();
@@ -23,71 +22,61 @@ export async function PlaylistsTable({ playlists, selectEmptyState }: PlaylistsT
       <Table className="table-fixed">
         <PlaylistsTableHeader />
         <TableBody>
-          {playlists.length === 0 ? (
-            // results no exists
-            <TableRow className="hover:bg-card">
-              <TableCell colSpan={5} className="whitespace-normal">
-                {selectEmptyState}
-              </TableCell>
-            </TableRow>
-          ) : (
-            // results exists
-            playlists.map(({ id, _count, event }) => {
-              return (
-                <TableRow key={id} className="group">
-                  <TableCell className="text-foreground">
-                    <div className="flex flex-row items-center gap-3">
-                      <div className="border-border bg-accent-foreground/10 text-accent-foreground flex size-9 shrink-0 items-center justify-center rounded-lg border">
-                        <ListMusicIcon size={iconSizes} />
-                      </div>
-                      <div className="flex min-w-0 flex-col gap-0.5">
-                        <span className="truncate text-sm">{event.name}</span>
-                        <span className="text-popover-foreground truncate text-xs">
-                          {t("list.songs", { count: _count.songs })}
-                        </span>
-                      </div>
+          {playlists.map(({ id, _count, event }) => {
+            return (
+              <TableRow key={id} className="group">
+                <TableCell className="text-foreground">
+                  <div className="flex flex-row items-center gap-3">
+                    <div className="border-border bg-accent-foreground/10 text-accent-foreground flex size-9 shrink-0 items-center justify-center rounded-lg border">
+                      <ListMusicIcon size={iconSizes} />
                     </div>
-                  </TableCell>
-                  <TableCell>
-                    <div className="text-foreground/80 truncate">
-                      {event.type === "Other" && event.altType
-                        ? event.altType
-                        : tEventTypes(event.type)}
+                    <div className="flex min-w-0 flex-col gap-0.5">
+                      <span className="truncate text-sm">{event.name}</span>
+                      <span className="text-popover-foreground truncate text-xs">
+                        {t("list.songs", { count: _count.songs })}
+                      </span>
                     </div>
-                    <div className="truncate">
-                      {format.dateTime(event.date, {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric",
-                        weekday: "short",
-                      })}
-                    </div>
-                  </TableCell>
-                  <TableCell>
-                    <div className="flex items-center gap-2">
-                      <UserIcon size={iconSizes} className="text-muted-foreground/50 shrink-0" />
-                      <span className="truncate">{event.client.name}</span>
-                    </div>
-                  </TableCell>
-                  <TableCell className="hidden xl:table-cell">
-                    <StatusBadge status={event.status} />
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <Link
-                      href={{
-                        pathname: "/admin/playlists/[playlistId]",
-                        params: { playlistId: id },
-                      }}
-                      className={buttonVariants({ variant: "secondary", size: "icon" })}
-                      aria-label={t("list.details", { name: event.name })}
-                    >
-                      <ArrowRight className="text-muted-foreground group-hover:text-accent-foreground size-5 transition-colors" />
-                    </Link>
-                  </TableCell>
-                </TableRow>
-              );
-            })
-          )}
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <div className="text-foreground/80 truncate">
+                    {event.type === "Other" && event.altType
+                      ? event.altType
+                      : tEventTypes(event.type)}
+                  </div>
+                  <div className="truncate">
+                    {format.dateTime(event.date, {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                      weekday: "short",
+                    })}
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <div className="flex items-center gap-2">
+                    <UserIcon size={iconSizes} className="text-muted-foreground/50 shrink-0" />
+                    <span className="truncate">{event.client.name}</span>
+                  </div>
+                </TableCell>
+                <TableCell className="hidden xl:table-cell">
+                  <StatusBadge status={event.status} />
+                </TableCell>
+                <TableCell className="text-right">
+                  <Link
+                    href={{
+                      pathname: "/admin/playlists/[playlistId]",
+                      params: { playlistId: id },
+                    }}
+                    className={buttonVariants({ variant: "secondary", size: "icon" })}
+                    aria-label={t("list.details", { name: event.name })}
+                  >
+                    <ArrowRight className="text-muted-foreground group-hover:text-accent-foreground size-5 transition-colors" />
+                  </Link>
+                </TableCell>
+              </TableRow>
+            );
+          })}
         </TableBody>
       </Table>
     </div>

@@ -39,10 +39,14 @@ export async function PlaylistsList({ persistedParams }: { persistedParams: Pers
 
   const selectEmptyState = persistedParams.query ? noResults : noPlaylists;
 
+  if (playlists.length === 0) {
+    return <div className="bg-card rounded-2xl border">{selectEmptyState}</div>;
+  }
+
   return (
     <>
-      <PlaylistsTable playlists={playlists} selectEmptyState={selectEmptyState} />
-      <PlaylistsCards playlists={playlists} selectEmptyState={selectEmptyState} />
+      <PlaylistsTable playlists={playlists} />
+      <PlaylistsCards playlists={playlists} />
     </>
   );
 }
