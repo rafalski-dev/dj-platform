@@ -43,32 +43,39 @@ function FieldsRowSkeleton({ className = "md:flex-row" }: { className?: string }
   );
 }
 
+// The client type choice on its own – the create form shows only this until a type is picked
+export function ClientTypeSkeleton() {
+  return (
+    <FormSectionSkeleton description>
+      <div className="grid w-full gap-3 sm:grid-cols-2">
+        {Array.from({ length: CLIENT_TYPE_OPTIONS }).map((_, index) => (
+          <div key={index} className="bg-background/60 rounded-2xl border p-2">
+            <div className="flex flex-col gap-4 p-3">
+              <div className="flex items-start justify-between gap-3">
+                <Skeleton className="size-11 rounded-lg" />
+                <SubSkeleton className="size-4 rounded-full" />
+              </div>
+              <div className="flex flex-col gap-1">
+                <Skeleton className="h-6 w-28" />
+                <SubSkeleton className="h-4 w-full max-w-60" />
+              </div>
+              <div className="flex flex-row flex-wrap gap-1.5">
+                {Array.from({ length: CLIENT_TYPE_TAGS }).map((_, index) => (
+                  <SubSkeleton key={index} className="h-6.5 w-20 rounded-full" />
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </FormSectionSkeleton>
+  );
+}
+
 export function ClientFormSkeleton() {
   return (
     <div className="flex flex-col gap-5">
-      <FormSectionSkeleton description>
-        <div className="grid w-full gap-3 sm:grid-cols-2">
-          {Array.from({ length: CLIENT_TYPE_OPTIONS }).map((_, index) => (
-            <div key={index} className="bg-background/60 rounded-2xl border p-2">
-              <div className="flex flex-col gap-4 p-3">
-                <div className="flex items-start justify-between gap-3">
-                  <Skeleton className="size-11 rounded-lg" />
-                  <SubSkeleton className="size-4 rounded-full" />
-                </div>
-                <div className="flex flex-col gap-1">
-                  <Skeleton className="h-6 w-28" />
-                  <SubSkeleton className="h-4 w-full max-w-60" />
-                </div>
-                <div className="flex flex-row flex-wrap gap-1.5">
-                  {Array.from({ length: CLIENT_TYPE_TAGS }).map((_, index) => (
-                    <SubSkeleton key={index} className="h-6.5 w-20 rounded-full" />
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </FormSectionSkeleton>
+      <ClientTypeSkeleton />
       <div className="flex flex-col gap-5 lg:flex-row">
         <div className="flex flex-col gap-5 lg:w-3/5">
           <FormSectionSkeleton>
