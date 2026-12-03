@@ -1219,6 +1219,12 @@
       }
     },
     "Home": {
+      "calendar": {
+        "title": "Kalendarz",
+        "noEvents": "Brak wydarzeń tego dnia",
+        "noEventsDescription": "Wybierz inny dzień albo dodaj nowe wydarzenie.",
+        "details": "Szczegóły"
+      },
       "title": "Przegląd sezonu",
       "label": "Cześć, {name}",
       "stats": {

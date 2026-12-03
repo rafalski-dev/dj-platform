@@ -1222,6 +1222,12 @@
       }
     },
     "Home": {
+      "calendar": {
+        "title": "Calendar",
+        "noEvents": "No events on this day",
+        "noEventsDescription": "Pick another day or add a new event.",
+        "details": "Details"
+      },
       "title": "Season overview",
       "label": "Hello, {name}",
       "stats": {
