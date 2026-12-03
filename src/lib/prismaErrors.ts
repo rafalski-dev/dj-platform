@@ -10,8 +10,10 @@ import { Prisma } from "../../generated";
 export type DbErrorKind = "duplicate" | "notFound" | "inUse" | "unknown";
 
 export function getDbErrorKind(error: unknown): DbErrorKind {
-  if (error instanceof Prisma.PrismaClientKnownRequestError) {
-    switch (error.code) {
+  // compare by name, not `instanceof`: Next's server bundle can hold a second copy of the Prisma
+  // class, so `instanceof Prisma.PrismaClientKnownRequestError` returned false for real P2002 errors
+  if (error instanceof Error && error.name === "PrismaClientKnownRequestError") {
+    switch ((error as Prisma.PrismaClientKnownRequestError).code) {
       case "P2002":
         return "duplicate";
       case "P2025":

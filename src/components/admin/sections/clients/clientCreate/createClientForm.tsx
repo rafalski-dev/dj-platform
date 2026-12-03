@@ -17,6 +17,7 @@ import { useMemo } from "react";
 import { createClientAction } from "@/actions/clients";
 import { toast } from "@/components/ui/shadcn/toast";
 import { Spinner } from "@/components/ui/shadcn/spinner";
+import { FormError } from "@/components/shared/form/formError";
 
 const defaultValues = {
   personalDetails: { firstName: "", lastName: "" },
@@ -33,7 +34,7 @@ export function CreateClientForm() {
   const {
     handleSubmit,
     control,
-    formState: { isSubmitting },
+    formState: { isSubmitting, errors },
     setError,
   } = formMethods;
   const clientType = useWatch({ control, name: "clientType" });
@@ -53,16 +54,11 @@ export function CreateClientForm() {
       return;
     }
 
-    toast.add({
-      type: "error",
-      title: tCreate("toast.errorTitle"),
-      description: response.message,
-      timeout: 8000,
-    });
+    setError("root.serverError", { message: response.message });
 
     if (response.errors) {
-      Object.entries(response.errors).forEach(([field, message]) => {
-        setError(field as FieldPath<CreateClientType>, { message });
+      Object.entries(response.errors).forEach(([field, message], index) => {
+        setError(field as FieldPath<CreateClientType>, { message }, { shouldFocus: index === 0 });
       });
     }
   }
@@ -81,6 +77,9 @@ export function CreateClientForm() {
               </div>
               <div className="flex flex-col gap-5 lg:sticky lg:top-23 lg:w-2/5 lg:self-start">
                 {clientType === "Individual" ? <IndividualSummary /> : <BusinessSummary />}
+                {errors.root?.serverError && (
+                  <FormError error={errors.root.serverError.message} className="mt-0" />
+                )}
                 <Button type="submit" disabled={isSubmitting}>
                   {isSubmitting ? (
                     <>

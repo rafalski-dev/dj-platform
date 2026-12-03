@@ -10,6 +10,7 @@ import { Spinner } from "@/components/ui/shadcn/spinner";
 import { toast } from "@/components/ui/shadcn/toast";
 import { ControlledSearchSelect } from "@/components/shared/form/comboxField";
 import { ControlledInput } from "@/components/shared/form/inputFields";
+import { FormError } from "@/components/shared/form/formError";
 import { useRouter } from "@/i18n/navigation";
 import { createContractAction } from "@/actions/contracts";
 import { createContractSchema, CreateContractSchema } from "@/validation/contracts";
@@ -27,7 +28,7 @@ export function ContractCreateForm({ clients }: { clients: ClientWithEvents[] })
     resetField,
     setValue,
     setError,
-    formState: { isSubmitting },
+    formState: { isSubmitting, errors },
   } = useForm<CreateContractSchema>({
     resolver: zodResolver(schema),
     // an empty string keeps the price input controlled from the first render
@@ -64,11 +65,11 @@ export function ContractCreateForm({ clients }: { clients: ClientWithEvents[] })
       return;
     }
 
-    toast.add({ type: "error", title: t("toast.errorTitle"), description: response.message });
+    setError("root.serverError", { message: response.message });
 
     if (response.errors) {
-      Object.entries(response.errors).forEach(([key, message]) =>
-        setError(key as FieldPath<CreateContractSchema>, { message }),
+      Object.entries(response.errors).forEach(([key, message], index) =>
+        setError(key as FieldPath<CreateContractSchema>, { message }, { shouldFocus: index === 0 }),
       );
     }
   }
@@ -98,6 +99,9 @@ export function ContractCreateForm({ clients }: { clients: ClientWithEvents[] })
               align="inline-end"
               required
             />
+            {errors.root?.serverError && (
+              <FormError error={errors.root.serverError.message} className="mt-0" />
+            )}
           </div>
         </form>
       </CardContent>
