@@ -54,7 +54,9 @@ export function ControlledSelect<T extends FieldValues>({
         <SelectTrigger aria-invalid={invalid} id={field.name}>
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
-        <SelectContent>
+        {/* open below the trigger like a dropdown – the default lays the selected option over the
+            trigger, which pushes the list up and cuts options off near the top of the screen */}
+        <SelectContent alignItemWithTrigger={false}>
           <SelectGroup>
             {items.map(({ value, label }) => {
               return (
