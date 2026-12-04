@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: "/og-image.jpg", // 1200x630
           width: 1200,
           height: 630,
-          alt: t("ogAlt"),
+          alt: t("ogAlt", { name: siteConfig.name }),
         },
       ],
     },
