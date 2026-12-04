@@ -1,10 +1,9 @@
 import { buttonVariants } from "@/components/ui/shadcn/button";
 import { OfferCardsDataType } from "@/types/offer";
-
 import { getTranslations } from "next-intl/server";
 import { OfferCardFeatureList } from "./offerCardFeaturesList";
-import clsx from "clsx";
 import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 
 export async function OfferCard({ cardNameKey, mostPopular, featuresList }: OfferCardsDataType) {
   const [t, nav] = await Promise.all([
@@ -14,7 +13,7 @@ export async function OfferCard({ cardNameKey, mostPopular, featuresList }: Offe
 
   return (
     <article
-      className={clsx(
+      className={cn(
         "bg-card relative flex flex-col gap-6 rounded-4xl border px-6 py-8 md:p-6",
         mostPopular ? "border-accent/55 shadow-accent/50 shadow-xl/30" : "border-border",
       )}

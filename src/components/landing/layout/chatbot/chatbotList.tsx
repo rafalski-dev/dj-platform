@@ -75,7 +75,7 @@ export function ChatbotList({ messages, onSubmit, onBookDate, isLoading }: Chatb
           </div>
         )}
       </div>
-      <div className="">
+      <div>
         {messages.length === 1 && (
           <div className="flex flex-col gap-2">
             <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">

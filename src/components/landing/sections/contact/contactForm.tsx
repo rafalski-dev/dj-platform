@@ -125,7 +125,7 @@ export function ContactForm({
   }
 
   const errorMessage = errors.root?.serverError
-    ? errors.root?.serverError.message
+    ? errors.root.serverError.message
     : Object.keys(errors).length > 0 && step === "details"
       ? t("serverMessage.validationError")
       : null;
@@ -174,7 +174,7 @@ export function ContactForm({
                     {t("dateStep.checkingButton")}
                   </>
                 ) : (
-                  <>{t("dateStep.checkButton")}</>
+                  t("dateStep.checkButton")
                 )}
               </Button>
               <FieldDescription className="text-popover-foreground/80 text-xs">
@@ -244,7 +244,7 @@ export function ContactForm({
                 placeholder={t("formInputs.eventType.placeholder")}
                 items={eventTypeKeys.map(({ labelKey, value }) => ({
                   label: t(`formInputs.eventType.options.${labelKey}`),
-                  value: value,
+                  value,
                 }))}
                 required
               />
@@ -311,7 +311,7 @@ export function ContactForm({
                     {t("processButton")}
                   </>
                 ) : (
-                  <>{t("submitButton")}</>
+                  t("submitButton")
                 )}
               </Button>
               <FieldDescription className="text-popover-foreground/80 text-xs">

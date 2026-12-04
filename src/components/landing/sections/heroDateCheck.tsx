@@ -79,7 +79,7 @@ export function HeroDateCheck() {
               {tForm("dateStep.checkingButton")}
             </>
           ) : (
-            <>{tForm("dateStep.checkButton")}</>
+            tForm("dateStep.checkButton")
           )}
         </Button>
       </div>
