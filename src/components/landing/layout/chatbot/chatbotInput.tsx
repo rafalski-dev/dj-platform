@@ -30,7 +30,9 @@ export function ChatbotInput({ onSubmit, isLoading }: ChatbotInputProps) {
   return (
     <form onSubmit={handleSubmit}>
       <InputGroup className="h-12 pr-1">
+        {/* the chat mounts on open, so the cursor lands here right away */}
         <InputGroupInput
+          autoFocus
           placeholder={t("placeholder")}
           value={newMessage}
           onChange={(e) => setNewMessage(e.target.value)}
