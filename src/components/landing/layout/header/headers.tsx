@@ -1,4 +1,4 @@
-import { navItems } from "@/constants/navigations";
+import { getLandingNavItems } from "@/data/landingPage";
 import { Wrapper } from "@/components/shared/wrapper";
 import { NavDesktop, NavMobile } from "./navigations";
 import { Logo } from "@/components/shared/logo";
@@ -8,7 +8,9 @@ import { buttonVariants } from "@/components/ui/shadcn/button";
 import { LanguageToggle } from "./languageToggle";
 import { cn } from "@/lib/utils";
 
-export function HeaderLanding() {
+export async function HeaderLanding() {
+  const navItems = await getLandingNavItems();
+
   return (
     <header className="bg-background/70 border-border fixed top-0 left-0 z-50 w-full border-b backdrop-blur-md">
       <Wrapper>

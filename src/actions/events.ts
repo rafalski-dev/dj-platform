@@ -9,12 +9,6 @@ import { createEventSchema, CreateEventSchema } from "@/validation/events";
 import { getTranslations } from "next-intl/server";
 import { revalidatePath } from "next/cache";
 
-// Add-ons come only with the Signature package – switching the package clears them in the form,
-// this makes sure the server agrees
-function selectedAddonIds(data: CreateEventSchema) {
-  return data.package.eventPackage === "Signature" ? data.package.addons : [];
-}
-
 export async function createEventAction(formData: CreateEventSchema, allowSameDay: boolean) {
   await adminCheck();
   const t = await getTranslations("Admin.Events.Form");
@@ -46,7 +40,7 @@ export async function createEventAction(formData: CreateEventSchema, allowSameDa
 
   // each event keeps the price the add-on had when it was booked
   const addons = await db.addon.findMany({
-    where: { id: { in: selectedAddonIds(result.data) } },
+    where: { id: { in: result.data.package.addons } },
     select: { id: true, price: true },
   });
 
@@ -134,7 +128,7 @@ export async function editEventAction(
   const { wedding, ...eventData } =
     "wedding" in formatted ? formatted : { ...formatted, wedding: undefined };
   const weddingData = wedding?.create;
-  const addonIds = selectedAddonIds(result.data);
+  const addonIds = result.data.package.addons;
 
   try {
     const event = await db.$transaction(async (tx) => {

@@ -1,4 +1,5 @@
-import { clientItems, navItems } from "@/constants/navigations";
+import { clientItems } from "@/constants/navigations";
+import { getLandingNavItems } from "@/data/landingPage";
 import { Logo } from "@/components/shared/logo";
 import { Wrapper } from "@/components/shared/wrapper";
 import { FooterSection } from "./footerSection";
@@ -11,8 +12,11 @@ import { getCurrentYear } from "@/lib/utils";
 // landing – full footer; privacy (terms, privacy policy) – no description and no section links,
 // an empty cell keeps the client and social columns where they are on the landing
 export async function Footer({ variant = "landing" }: { variant?: "landing" | "privacy" }) {
-  const t = await getTranslations("LandingPage.Footer");
   const isLanding = variant === "landing";
+  const [t, navItems] = await Promise.all([
+    getTranslations("LandingPage.Footer"),
+    isLanding ? getLandingNavItems() : [],
+  ]);
 
   return (
     <footer className="border-border border-t pt-15 pb-8">

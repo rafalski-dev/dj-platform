@@ -8,6 +8,7 @@ import type { Pathname } from "@/types/navigation";
 import { TZDate } from "@date-fns/tz";
 import { format } from "date-fns";
 import { CalendarIcon, HeartIcon, Music2Icon, PencilIcon, UserIcon } from "lucide-react";
+import { getPackageTexts } from "@/lib/packages";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getAddonName } from "@/lib/addons";
 import type { ReactNode } from "react";
@@ -17,9 +18,8 @@ const formatDate = (date: Date) => format(new TZDate(date, "Europe/Warsaw"), "dd
 
 // Read-only summary of what goes into the contract – each card links to the form that changes it
 export async function ContractDetails({ details }: { details: ContractDetailsType }) {
-  const [t, tEvents, locale] = await Promise.all([
+  const [t, locale] = await Promise.all([
     getTranslations("Dashboard.Contract.details"),
-    getTranslations("Admin.Events"),
     getLocale(),
   ]);
   const { client, wedding } = details;
@@ -103,7 +103,7 @@ export async function ContractDetails({ details }: { details: ContractDetailsTyp
         rows={[
           {
             label: t("package.package"),
-            value: details.package && tEvents(`Form.package.packages.${details.package}.title`),
+            value: details.package && getPackageTexts(details.package, locale).name,
           },
           {
             label: t("package.addons"),

@@ -9,7 +9,7 @@ type SeedAddon = {
   price: number;
 };
 
-// The add-ons shown on the landing page (offerAddonsData in src/constants/offer.ts)
+// The add-ons shown on the landing page
 const addonsData: SeedAddon[] = [
   {
     namePl: "Fotobudka",

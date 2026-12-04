@@ -37,15 +37,12 @@ type NavigationClientProps = {
   hasEvent: boolean;
   // the selected event is a wedding – shows the Wedding page
   isWedding: boolean;
-  // the selected event has the Signature package – shows the Add-ons page
-  isSignature: boolean;
 };
 
 export function NavigationClientContent({
   eventSelector,
   hasEvent,
   isWedding,
-  isSignature,
 }: NavigationClientProps) {
   return (
     <div className="mt-6 print:hidden">
@@ -53,7 +50,6 @@ export function NavigationClientContent({
         eventSelector={eventSelector}
         hasEvent={hasEvent}
         isWedding={isWedding}
-        isSignature={isSignature}
         isSheet
       />
     </div>
@@ -64,16 +60,10 @@ export function NavigationClientDesktop({
   eventSelector,
   hasEvent,
   isWedding,
-  isSignature,
 }: NavigationClientProps) {
   return (
     <div className="print:hidden">
-      <NavigationGroups
-        eventSelector={eventSelector}
-        hasEvent={hasEvent}
-        isWedding={isWedding}
-        isSignature={isSignature}
-      />
+      <NavigationGroups eventSelector={eventSelector} hasEvent={hasEvent} isWedding={isWedding} />
     </div>
   );
 }
@@ -82,7 +72,6 @@ function NavigationGroups({
   eventSelector,
   hasEvent,
   isWedding,
-  isSignature,
   isSheet = false,
 }: NavigationClientProps & { isSheet?: boolean }) {
   const t = useTranslations("Dashboard.Header");
@@ -93,10 +82,7 @@ function NavigationGroups({
         <GroupTitle>{t("nav.eventTitle")}</GroupTitle>
         {eventSelector && <div className="mt-3">{eventSelector}</div>}
         <NavigationList
-          items={dashboardEventItems.filter(
-            (item) =>
-              (!item.requiresWedding || isWedding) && (!item.requiresSignature || isSignature),
-          )}
+          items={dashboardEventItems.filter((item) => !item.requiresWedding || isWedding)}
           hasEvent={hasEvent}
           isSheet={isSheet}
         />

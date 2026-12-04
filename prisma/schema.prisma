@@ -43,12 +43,6 @@ enum Gender {
   Other
 }
 
-enum Package {
-  Classic
-  Premium
-  Signature
-}
-
 // The old fixed add-ons – kept until events use the Addon table (EventAddons).
 // @@map keeps the database name "Addon", so existing data stays untouched.
 enum WeddingKind {
@@ -251,7 +245,9 @@ model Event {
   guestCount           Int?
   message              String?
 
-  package              Package?
+  // no package – none picked yet (e.g. an event from an accepted inquiry)
+  packageId            String?
+  package              Package?     @relation(fields: [packageId], references: [id], onDelete: Restrict)
   eventAddons          EventAddons[]
 
   clientId             String
@@ -435,6 +431,28 @@ model Inquiry {
   @@index([date])
   @@index([status])
   @@map("inquiry")
+}
+
+// The DJ's packages (Settings → Packages) – the landing page shows one card per package
+model Package {
+  id              String        @id @default(cuid())
+
+  namePl          String
+  nameEn          String?
+  descriptionPl   String?
+  descriptionEn   String?
+  // what's included, one item per line in the form
+  featuresPl      String[]
+  featuresEn      String[]
+  // the "most popular" badge on the landing page
+  isFeatured      Boolean       @default(false)
+
+  events          Event[]
+
+  updatedAt       DateTime      @updatedAt
+  createdAt       DateTime      @default(now())
+
+  @@map("packages")
 }
 
 model Addon {

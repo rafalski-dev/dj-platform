@@ -115,6 +115,10 @@ export const routing = defineRouting({
       pl: "/administrator/ustawienia/umowa",
       en: "/admin/settings/contract-details",
     },
+    "/admin/settings/packages": {
+      pl: "/administrator/ustawienia/pakiety",
+      en: "/admin/settings/packages",
+    },
     "/admin/settings/addons": {
       pl: "/administrator/ustawienia/dodatki",
       en: "/admin/settings/addons",

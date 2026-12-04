@@ -84,7 +84,7 @@ export function eventDataFormatter(formData: CreateEventSchema) {
       address: formData.dateAndPlace.eventAddress,
       guestCount: Number(formData.basics.guestCount),
       message: formData.package.message || null,
-      package: formData.package.eventPackage,
+      packageId: formData.package.packageId || null,
       clientId: formData.basics.client.value,
 
       wedding: {
@@ -122,7 +122,7 @@ export function eventDataFormatter(formData: CreateEventSchema) {
     address: formData.dateAndPlace.eventAddress,
     guestCount: Number(formData.basics.guestCount),
     message: formData.package.message || null,
-    package: formData.package.eventPackage,
+    packageId: formData.package.packageId || null,
     clientId: formData.basics.client.value,
     playlist: {
       create: {},

@@ -12,9 +12,16 @@ import { useFormContext, useFormState } from "react-hook-form";
 import { SummaryItem } from "@/components/admin/shared/summaryRow";
 import { CreateEventSchema } from "@/validation/events";
 import type { AddonItem } from "@/data/addons";
+import type { PackageItem } from "@/data/packages";
 import { getAddonName } from "@/lib/addons";
+import { getPackageTexts } from "@/lib/packages";
 
-export function SummaryStep({ addonsList }: { addonsList: AddonItem[] }) {
+type SummaryStepProps = {
+  addonsList: AddonItem[];
+  packagesList: PackageItem[];
+};
+
+export function SummaryStep({ addonsList, packagesList }: SummaryStepProps) {
   const t = useTranslations("Admin.Events.Form");
   const tHeader = useTranslations("Admin.GeneralCardHeader");
   const { setCurrentStep, submitLabel } = useCreateEventContext();
@@ -23,6 +30,7 @@ export function SummaryStep({ addonsList }: { addonsList: AddonItem[] }) {
   const summaryValues = getValues();
   const format = useFormatter();
   const locale = useLocale();
+  const selectedPackage = packagesList.find((item) => item.id === summaryValues.package.packageId);
 
   return (
     <div className="flex flex-col gap-5">
@@ -203,17 +211,15 @@ export function SummaryStep({ addonsList }: { addonsList: AddonItem[] }) {
         <CardContent className="flex flex-col gap-3">
           <SummaryItem
             label={t("package.groups.package")}
-            value={t(`package.packages.${summaryValues.package.eventPackage}.title`)}
+            value={selectedPackage && getPackageTexts(selectedPackage, locale).name}
           />
-          {summaryValues.package.eventPackage === "Signature" && (
-            <SummaryItem
-              label={t("package.groups.addons")}
-              value={addonsList
-                .filter((addon) => summaryValues.package.addons.includes(addon.id))
-                .map((addon) => getAddonName(addon, locale))
-                .join(", ")}
-            />
-          )}
+          <SummaryItem
+            label={t("package.groups.addons")}
+            value={addonsList
+              .filter((addon) => summaryValues.package.addons.includes(addon.id))
+              .map((addon) => getAddonName(addon, locale))
+              .join(", ")}
+          />
           <Separator />
           <SummaryItem label={t("package.message.label")} value={summaryValues.package.message} />
         </CardContent>

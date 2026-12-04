@@ -3,15 +3,17 @@ import { StatusBadge } from "@/components/admin/shared/statusBadge";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 import { CalendarIcon, MinusIcon, PlusIcon, SearchXIcon } from "lucide-react";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { EmptyState } from "@/components/admin/shared/emptyState";
 import { getPaginatedEvents } from "@/data/events";
+import { getPackageTexts } from "@/lib/packages";
 import { PersistedParams } from "@/lib/searchParams";
 import { EventDateTile } from "../../../shared/eventDateTile";
 
 export async function EventsList({ persistedParams }: { persistedParams: PersistedParams }) {
   const t = await getTranslations("Admin");
   const format = await getFormatter();
+  const locale = await getLocale();
   const fetchedData = await getPaginatedEvents(
     persistedParams.limit,
     persistedParams.page,
@@ -105,7 +107,7 @@ export async function EventsList({ persistedParams }: { persistedParams: Persist
                         emptyLabel={t("Events.card.notSet")}
                         className="items-center text-center"
                       >
-                        {eventPackage}
+                        {eventPackage && getPackageTexts(eventPackage, locale).name}
                       </Detail>
                       <Detail
                         label={t("Events.card.guests")}

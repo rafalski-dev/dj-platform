@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import { EventStatus, EventType, Package, Prisma, WeddingKind } from "../../generated";
+import { EventStatus, EventType, Prisma, WeddingKind } from "../../generated";
 import { dateFormatter } from "@/lib/utils";
 
 type SeedWedding = {
@@ -26,7 +26,8 @@ type SeedEvent = {
   wedding?: SeedWedding;
   type: EventType;
   status?: EventStatus;
-  package: Package;
+  // Polish name from seed-packages.ts – run that seed first
+  packageName: string;
   // Polish names from seed-addons.ts – run that seed first
   addons: string[];
 };
@@ -52,7 +53,7 @@ const eventsData: SeedEvent[] = [
       ceremonyAddress: "ul. Kościelna 1, Wieliczka",
     },
     type: EventType.Wedding,
-    package: Package.Premium,
+    packageName: "Premium",
     addons: ["Fotobudka", "Ciężki dym"],
   },
   {
@@ -77,7 +78,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Completed,
-    package: Package.Signature,
+    packageName: "Signature",
     addons: ["Ciężki dym", "Fontanny iskier", "Napis LOVE"],
   },
   {
@@ -99,7 +100,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Completed,
-    package: Package.Premium,
+    packageName: "Premium",
     addons: ["Fotobudka"],
   },
   {
@@ -112,7 +113,7 @@ const eventsData: SeedEvent[] = [
     name: "25. rocznica ślubu Góreckich",
     type: EventType.Anniversary,
     status: EventStatus.Completed,
-    package: Package.Classic,
+    packageName: "Classic",
     addons: ["Saksofonista"],
   },
   {
@@ -127,7 +128,7 @@ const eventsData: SeedEvent[] = [
     message: "Bez disco polo. Dużo muzyki z lat 2000.",
     type: EventType.Birthday_18,
     status: EventStatus.Completed,
-    package: Package.Classic,
+    packageName: "Classic",
     addons: ["Fotobudka", "Konfetti"],
   },
   {
@@ -141,7 +142,7 @@ const eventsData: SeedEvent[] = [
     message: "Odwołane przez organizatora z powodu pogody.",
     type: EventType.Festival,
     status: EventStatus.Cancelled,
-    package: Package.Classic,
+    packageName: "Classic",
     addons: [],
   },
   {
@@ -155,7 +156,7 @@ const eventsData: SeedEvent[] = [
     guestCount: 80,
     type: EventType.Corporate_Event,
     status: EventStatus.Completed,
-    package: Package.Premium,
+    packageName: "Premium",
     addons: ["Neon na zamówienie", "Saksofonista"],
   },
   {
@@ -169,7 +170,7 @@ const eventsData: SeedEvent[] = [
     message: "Potrzebne 2 mikrofony bezprzewodowe i nagłośnienie sali.",
     type: EventType.Conference,
     status: EventStatus.Active,
-    package: Package.Classic,
+    packageName: "Classic",
     addons: [],
   },
   {
@@ -183,7 +184,7 @@ const eventsData: SeedEvent[] = [
     guestCount: 60,
     type: EventType.Other,
     status: EventStatus.Active,
-    package: Package.Classic,
+    packageName: "Classic",
     addons: ["Konfetti"],
   },
   {
@@ -198,7 +199,7 @@ const eventsData: SeedEvent[] = [
     message: "Pierwsza godzina tylko kolędy i muzyka w tle.",
     type: EventType.Corporate_Event,
     status: EventStatus.Active,
-    package: Package.Premium,
+    packageName: "Premium",
     addons: ["Wokalista na żywo"],
   },
   {
@@ -213,7 +214,7 @@ const eventsData: SeedEvent[] = [
     message: "Polonez o 19:30 - własne nagranie od szkoły.",
     type: EventType.Prom,
     status: EventStatus.Active,
-    package: Package.Premium,
+    packageName: "Premium",
     addons: ["Fontanny iskier", "Konfetti"],
   },
   {
@@ -226,7 +227,7 @@ const eventsData: SeedEvent[] = [
     name: "18. urodziny Aleksandry",
     guestCount: 30,
     type: EventType.Birthday_18,
-    package: Package.Classic,
+    packageName: "Classic",
     addons: ["Fotobudka"],
   },
   {
@@ -250,7 +251,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Active,
-    package: Package.Signature,
+    packageName: "Signature",
     addons: ["Ciężki dym", "Fontanny iskier", "Fotobudka", "Wokalista na żywo"],
   },
   {
@@ -269,7 +270,7 @@ const eventsData: SeedEvent[] = [
       weddingKind: WeddingKind.None,
     },
     type: EventType.Wedding,
-    package: Package.Premium,
+    packageName: "Premium",
     addons: [],
   },
   {
@@ -291,7 +292,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Active,
-    package: Package.Premium,
+    packageName: "Premium",
     addons: ["Ciężki dym", "Napis LOVE"],
   },
   {
@@ -315,7 +316,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Completed,
-    package: Package.Premium,
+    packageName: "Premium",
     addons: ["Fotobudka", "Ciężki dym"],
   },
   {
@@ -329,7 +330,7 @@ const eventsData: SeedEvent[] = [
     guestCount: 50,
     type: EventType.Birthday_18,
     status: EventStatus.Completed,
-    package: Package.Classic,
+    packageName: "Classic",
     addons: ["Konfetti"],
   },
   {
@@ -351,7 +352,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Completed,
-    package: Package.Signature,
+    packageName: "Signature",
     addons: ["Fontanny iskier", "Ciężki dym", "Saksofonista", "Neon na zamówienie"],
   },
   {
@@ -365,7 +366,7 @@ const eventsData: SeedEvent[] = [
     message: "Set 120-128 BPM, house i nu-disco.",
     type: EventType.Festival,
     status: EventStatus.Completed,
-    package: Package.Classic,
+    packageName: "Classic",
     addons: ["Dodatkowy DJ"],
   },
   {
@@ -390,7 +391,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Cancelled,
     message: "Para przełożyła ślub na kolejny rok.",
-    package: Package.Premium,
+    packageName: "Premium",
     addons: ["Fotobudka"],
   },
   {
@@ -404,7 +405,7 @@ const eventsData: SeedEvent[] = [
     guestCount: 70,
     type: EventType.Other,
     status: EventStatus.Active,
-    package: Package.Premium,
+    packageName: "Premium",
     addons: ["Fotobudka", "Neon na zamówienie"],
   },
   {
@@ -418,7 +419,7 @@ const eventsData: SeedEvent[] = [
     message: "Muzyka w przerwach + intro prelegentów.",
     type: EventType.Conference,
     status: EventStatus.Active,
-    package: Package.Classic,
+    packageName: "Classic",
     addons: [],
   },
   {
@@ -432,7 +433,7 @@ const eventsData: SeedEvent[] = [
     guestCount: 85,
     type: EventType.Corporate_Event,
     status: EventStatus.Active,
-    package: Package.Premium,
+    packageName: "Premium",
     addons: ["Fotobudka", "Dodatkowy DJ"],
   },
   {
@@ -446,7 +447,7 @@ const eventsData: SeedEvent[] = [
     guestCount: 180,
     type: EventType.Prom,
     status: EventStatus.Active,
-    package: Package.Premium,
+    packageName: "Premium",
     addons: ["Fontanny iskier", "Konfetti", "Dodatkowy DJ"],
   },
   {
@@ -459,7 +460,7 @@ const eventsData: SeedEvent[] = [
     name: "1. rocznica ślubu Magdaleny & Piotra",
     guestCount: 40,
     type: EventType.Anniversary,
-    package: Package.Classic,
+    packageName: "Classic",
     addons: ["Saksofonista"],
   },
   {
@@ -478,7 +479,7 @@ const eventsData: SeedEvent[] = [
       weddingKind: WeddingKind.None,
     },
     type: EventType.Wedding,
-    package: Package.Signature,
+    packageName: "Signature",
     addons: [],
   },
   {
@@ -500,7 +501,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Active,
-    package: Package.Premium,
+    packageName: "Premium",
     addons: ["Ciężki dym", "Fotobudka"],
   },
   {
@@ -513,7 +514,7 @@ const eventsData: SeedEvent[] = [
     name: "18. urodziny Patrycji",
     guestCount: 40,
     type: EventType.Birthday_18,
-    package: Package.Classic,
+    packageName: "Classic",
     addons: ["Konfetti"],
   },
   {
@@ -537,7 +538,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Active,
-    package: Package.Signature,
+    packageName: "Signature",
     addons: ["Ciężki dym", "Fontanny iskier", "Napis LOVE", "Fotobudka"],
   },
   {
@@ -549,7 +550,7 @@ const eventsData: SeedEvent[] = [
     address: "Skawina",
     name: "30. rocznica ślubu Nowaków",
     type: EventType.Anniversary,
-    package: Package.Classic,
+    packageName: "Classic",
     addons: [],
   },
   {
@@ -574,7 +575,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Cancelled,
-    package: Package.Premium,
+    packageName: "Premium",
     addons: ["Ciężki dym"],
   },
   {
@@ -598,7 +599,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Active,
-    package: Package.Premium,
+    packageName: "Premium",
     addons: ["Ciężki dym"],
   },
 ];
@@ -621,13 +622,29 @@ async function seedingEventsData() {
 
   const clients = await db.client.findMany({ select: { id: true, name: true } });
   const addons = await db.addon.findMany({ select: { id: true, namePl: true, price: true } });
+  const packages = await db.package.findMany({ select: { id: true, namePl: true } });
 
   const eventsDataWithClientId: Prisma.EventUncheckedCreateInput[] = eventsData.map(
-    ({ clientName, date, startTime, endTime, wedding, addons: addonNames, ...event }) => {
+    ({
+      clientName,
+      date,
+      startTime,
+      endTime,
+      wedding,
+      packageName,
+      addons: addonNames,
+      ...event
+    }) => {
       const client = clients.find((el) => el.name === clientName);
 
       if (!client) {
         throw new Error(`Client "${clientName}" not found`);
+      }
+
+      const eventPackage = packages.find((el) => el.namePl === packageName);
+
+      if (!eventPackage) {
+        throw new Error(`Package "${packageName}" not found – run seed-packages.ts first`);
       }
 
       const eventAddons = addonNames.map((name) => {
@@ -652,6 +669,7 @@ async function seedingEventsData() {
         startsAt: eventStartTime,
         endsAt: eventEndTime,
         clientId: client.id,
+        packageId: eventPackage.id,
         wedding: wedding && toWeddingCreate(date, wedding),
         playlist: { create: {} },
         eventAddons: { create: eventAddons },
