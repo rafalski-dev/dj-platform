@@ -17,8 +17,10 @@ import { ThemeToggle } from "./themeToggle";
 import { LanguageToggle } from "./languageToggle";
 
 export async function NavMobile({ navItems }: { navItems: NavItem[] }) {
-  const t = await getTranslations("LandingPage.Header");
-  const nav = await getTranslations("LandingPage.Navigation");
+  const [t, nav] = await Promise.all([
+    getTranslations("LandingPage.Header"),
+    getTranslations("LandingPage.Navigation"),
+  ]);
 
   return (
     <Sheet>
@@ -107,8 +109,10 @@ export async function NavMobile({ navItems }: { navItems: NavItem[] }) {
 }
 
 export async function NavDesktop({ navItems }: { navItems: NavItem[] }) {
-  const t = await getTranslations("LandingPage.Header");
-  const nav = await getTranslations("LandingPage.Navigation");
+  const [t, nav] = await Promise.all([
+    getTranslations("LandingPage.Header"),
+    getTranslations("LandingPage.Navigation"),
+  ]);
   return (
     <div className="flex w-full items-center justify-between gap-5">
       <nav className="flex flex-row items-center gap-3">

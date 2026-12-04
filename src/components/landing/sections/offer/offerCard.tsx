@@ -7,8 +7,10 @@ import clsx from "clsx";
 import { Link } from "@/i18n/navigation";
 
 export async function OfferCard({ cardNameKey, mostPopular, featuresList }: OfferCardsDataType) {
-  const t = await getTranslations("LandingPage.Offer");
-  const nav = await getTranslations("LandingPage.Navigation");
+  const [t, nav] = await Promise.all([
+    getTranslations("LandingPage.Offer"),
+    getTranslations("LandingPage.Navigation"),
+  ]);
 
   return (
     <article

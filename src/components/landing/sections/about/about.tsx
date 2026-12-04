@@ -23,7 +23,6 @@ export async function About() {
                 alt={t("imageAlt")}
                 ratio="aspect-3/2"
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                loading="eager"
                 contrast="contrast-105"
                 hue="hue-rotate-8"
               />

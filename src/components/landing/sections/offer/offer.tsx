@@ -10,9 +10,11 @@ import { getAddonName } from "@/lib/addons";
 import { getAddonList } from "@/data/landingPage";
 
 export async function Offer() {
-  const locale = await getLocale();
-  const t = await getTranslations("LandingPage.Offer");
-  const addonsList = await getAddonList();
+  const [locale, t, addonsList] = await Promise.all([
+    getLocale(),
+    getTranslations("LandingPage.Offer"),
+    getAddonList(),
+  ]);
 
   return (
     <Section anchorLink={t("id")}>
