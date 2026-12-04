@@ -506,6 +506,12 @@
             "description": "An account with this email address already exists. Log in with your email and password and we will send you a link to verify your email."
           }
         }
+      },
+      "demo": {
+        "description": "Demo version – explore the app without creating an account.",
+        "adminBtn": "Sign in as admin",
+        "clientBtn": "Sign in as client",
+        "error": "Couldn't sign in to the demo. Please try again."
       }
     },
     "Register": {
@@ -553,7 +559,8 @@
           },
           "success": {
             "title": "Account Created",
-            "description": "Verify your email address to continue."
+            "description": "Verify your email address to continue.",
+            "demoDescription": "The demo sends no emails – you can sign in right away."
           }
         }
       }
@@ -1585,7 +1592,8 @@
         "submit": "Change password",
         "submitting": "Changing",
         "success": "Password has been changed",
-        "error": "Something went wrong. Please try again."
+        "error": "Something went wrong. Please try again.",
+        "demoLocked": "A demo account can't change its password."
       },
       "fields": {
         "currentPassword": {

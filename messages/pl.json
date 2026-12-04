@@ -506,6 +506,12 @@
             "description": "Konto z tym adresem email już istnieje. Zaloguj się emailem i hasłem, a wyślemy Ci link weryfikacyjny."
           }
         }
+      },
+      "demo": {
+        "description": "Wersja demo – zobacz aplikację bez zakładania konta.",
+        "adminBtn": "Zaloguj jako admin",
+        "clientBtn": "Zaloguj jako klient",
+        "error": "Nie udało się zalogować do wersji demo. Spróbuj ponownie."
       }
     },
     "Register": {
@@ -553,7 +559,8 @@
           },
           "success": {
             "title": "Konto zostało utworzone",
-            "description": "Zweryfikuj swój adres email, aby kontynuować."
+            "description": "Zweryfikuj swój adres email, aby kontynuować.",
+            "demoDescription": "Wersja demo nie wysyła maili – możesz od razu się zalogować."
           }
         }
       }
@@ -1582,7 +1589,8 @@
         "submit": "Zmień hasło",
         "submitting": "Zmieniam",
         "success": "Hasło zostało zmienione",
-        "error": "Coś poszło nie tak. Spróbuj ponownie."
+        "error": "Coś poszło nie tak. Spróbuj ponownie.",
+        "demoLocked": "Konto demo nie może zmienić hasła."
       },
       "fields": {
         "currentPassword": {

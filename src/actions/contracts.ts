@@ -12,7 +12,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { siteConfig } from "@/config/site";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { resend } from "@/lib/resend";
+import { sendEmail } from "@/lib/resend";
 import { ForeignUserTemplate } from "@/templates/emails/foreignUserTemplate";
 import { render } from "@react-email/render";
 
@@ -185,7 +185,7 @@ async function sendContractReadyEmail(contract: {
       footnote: t("footnote"),
     });
 
-    const { error } = await resend.emails.send({
+    const { error } = await sendEmail({
       from: `${siteConfig.name} <contact@rafalski.dev>`,
       to: client.email,
       subject: t("subject", { number: contract.contractNumber ?? "" }),

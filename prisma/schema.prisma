@@ -97,6 +97,8 @@ model User {
   emailVerified     Boolean   @default(false)
   image             String?
   role              Role      @default(User)
+  // shared demo accounts (seeded) – their password and email can't be changed
+  isDemo            Boolean   @default(false)
   
   businessDetails   BusinessDetails?
   contractSettings  ContractSettings?

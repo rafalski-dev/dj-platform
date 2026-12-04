@@ -29,7 +29,7 @@ import { getTranslations } from "next-intl/server";
 import { cookies } from "next/headers";
 import { siteConfig } from "@/config/site";
 import { getPathname } from "@/i18n/navigation";
-import { resend } from "@/lib/resend";
+import { sendEmail } from "@/lib/resend";
 import { ForeignUserTemplate } from "@/templates/emails/foreignUserTemplate";
 import { render } from "@react-email/render";
 
@@ -356,7 +356,7 @@ async function sendSignedContractEmail(contract: UploadableContract) {
       button: { label: "Review contract", url: contractUrl },
     });
 
-    const { error } = await resend.emails.send({
+    const { error } = await sendEmail({
       from: `${siteConfig.name} <contact@rafalski.dev>`,
       to: ["contact@rafalski.dev"],
       subject: `Signed contract ${contract.contractNumber ?? ""} – ${contract.event.client.name}`,

@@ -1,6 +1,7 @@
 "use client";
 
 import { GoogleIcon } from "@/components/ui/icons/googleIcon";
+import { DemoLoginButtons } from "@/components/auth/demoLoginButtons";
 import { ControlledCheckbox } from "@/components/shared/form/checkboxField";
 import { ControlledInput, ControlledPasswordInput } from "@/components/shared/form/inputFields";
 import { Button } from "@/components/ui/shadcn/button";
@@ -15,6 +16,7 @@ import { Separator } from "@/components/ui/shadcn/separator";
 import { Spinner } from "@/components/ui/shadcn/spinner";
 import { toast } from "@/components/ui/shadcn/toast";
 import { getPathname, Link, useRouter } from "@/i18n/navigation";
+import { IS_DEMO_MODE } from "@/constants/demo";
 import { authClient } from "@/lib/auth-client";
 import { getErrorTranslation } from "@/lib/utils";
 import { createLoginSchema } from "@/validation/auth";
@@ -136,6 +138,8 @@ function LoginCard() {
           {t("Login.title")}
         </h1>
         <CardDescription>{t("Login.description")}</CardDescription>
+
+        {IS_DEMO_MODE && <DemoLoginButtons disabled={isGoogleSubmitting || isSubmitting} />}
 
         <Button
           className="my-5 w-full gap-3 text-[15px]"

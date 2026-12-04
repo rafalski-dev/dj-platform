@@ -5,7 +5,7 @@ import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { adminCheck } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
-import { resend } from "@/lib/resend";
+import { sendEmail } from "@/lib/resend";
 import { ForeignUserTemplate } from "@/templates/emails/foreignUserTemplate";
 import { render } from "@react-email/render";
 import { hasLocale } from "next-intl";
@@ -147,7 +147,7 @@ async function sendInquiryAcceptedEmail(inquiry: Inquiry, hasAccount: boolean) {
       footnote: t("footnote"),
     });
 
-    const { error } = await resend.emails.send({
+    const { error } = await sendEmail({
       from: `${siteConfig.name} <contact@rafalski.dev>`,
       to: inquiry.email,
       subject: t("subject", { date }),
