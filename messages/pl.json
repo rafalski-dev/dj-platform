@@ -766,10 +766,10 @@
     "action": "Wróć na stronę główną"
   },
   "Metadata": {
-    "title": "{name} | Zaplanuj swoje wydarzenie",
-    "description": "{name} — DJ i wodzirej na wesela i imprezy w całej Polsce. Muzyka, światło oraz największe hity przez całą noc — 12 lat i ponad 380 zagranych imprez.",
-    "keywords": "dj,wodzirej,wesele,konferansjer,impreza",
-    "ogAlt": "DJ Maven — DJ i wodzirej na wesela i imprezy w całej Polsce",
+    "title": "DJ i wodzirej na wesele Lublin | {name}",
+    "description": "{name} — DJ i wodzirej na wesela i imprezy w Lublinie i całym Lubelskiem. Muzyka, światło oraz największe hity przez całą noc — 12 lat i ponad 380 zagranych imprez.",
+    "keywords": "dj na wesele lublin,wodzirej lublin,dj lubelskie,dj,wodzirej,wesele,konferansjer,impreza",
+    "ogAlt": "{name} — DJ i wodzirej na wesela i imprezy w Lublinie i całym Lubelskiem",
     "terms": {
       "title": "Regulamin",
       "description": "Regulamin korzystania z serwisu {name} — zasady, zakres usług, własność intelektualna i kontakt."

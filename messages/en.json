@@ -766,10 +766,10 @@
     "action": "Back to homepage"
   },
   "Metadata": {
-    "title": "{name} | Plan your event",
-    "description": "{name} — wedding & event DJ and host across Poland. Music, lighting and hosting of the highest class, backed by 12 years and 380+ events.",
-    "keywords": "wedding dj,event dj,master of ceremonies,mc,party dj,wedding host,dj poland",
-    "ogAlt": "DJ Maven — wedding and event DJ and host across Poland",
+    "title": "Wedding DJ and MC in Lublin | {name}",
+    "description": "{name} — wedding & event DJ and host in Lublin and the surrounding region. Music, lighting and hosting of the highest class, backed by 12 years and 380+ events.",
+    "keywords": "wedding dj lublin,dj lublin,mc lublin,wedding dj,event dj,master of ceremonies,party dj,wedding host",
+    "ogAlt": "{name} — wedding and event DJ and host in Lublin and the surrounding region",
     "terms": {
       "title": "Terms & Conditions",
       "description": "Terms and conditions for using the {name} website — rules, scope of services, intellectual property and contact."
