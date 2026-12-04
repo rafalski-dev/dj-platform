@@ -53,49 +53,11 @@
   --animate-rise: rise 1s cubic-bezier(0.22, 0.61, 0.36, 1) var(--tw-animation-delay, 0s) both;
 }
 
+/* The app has one theme (dark). The tokens sit on :root, the "dark" class on <html>
+   still turns on the dark: variants used by the shadcn components */
 :root {
-  --radius: 0.75rem;
+  color-scheme: dark;
 
-  --background: rgb(245, 240, 230);
-  --foreground: rgb(28, 23, 16);
-
-  --card: rgb(252, 249, 244);
-  --card-foreground: rgb(28, 23, 16);
-
-  --popover: rgb(250, 246, 239);
-  --popover-foreground: rgb(92, 82, 66);
-
-  --primary: rgb(152, 112, 50);
-  --primary-foreground: rgb(28, 23, 16);
-
-  --secondary: rgba(28, 23, 16, 0.04);
-  --secondary-foreground: rgb(28, 23, 16);
-
-  --muted: rgb(236, 230, 219);
-  --muted-foreground: rgb(112, 100, 82);
-
-  --accent: rgb(150, 110, 48);
-  --accent-foreground: rgb(140, 102, 44);
-
-  --destructive: rgb(167, 31, 38);
-
-  /* Borders */
-  --border: rgba(60, 50, 38, 0.12);
-  --border-strong: rgba(60, 50, 38, 0.2);
-  --input: rgb(60, 50, 38);
-  --ring: rgb(168, 124, 56);
-
-  --gold-light: rgb(214, 170, 100);
-  --gold-dark: rgb(182, 135, 64);
-
-  /* Decorative glows */
-  --glow-orb: rgba(180, 140, 80, 0.9);
-  --glow-core: rgba(175, 128, 60, 0.55);
-  --glow-mid: rgba(150, 110, 50, 0.4);
-  --glow-edge: rgba(150, 110, 50, 0);
-}
-
-.dark {
   --radius: 0.75rem;
 
   --background: rgb(14, 12, 10);

@@ -5,7 +5,6 @@ import { Logo } from "@/components/shared/logo";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/shadcn/button";
-import { ThemeToggle } from "./themeToggle";
 import { LanguageToggle } from "./languageToggle";
 import { cn } from "@/lib/utils";
 
@@ -59,7 +58,6 @@ export async function HeaderSimple({ variant }: { variant: "privacy" | "auth" })
             >
               {t("mainPageBtn")}
             </Link>
-            <ThemeToggle ariaLabel={t("changeTheme")} />
             <LanguageToggle ariaLabel={t("changeLanguage")} />
           </div>
         </div>
