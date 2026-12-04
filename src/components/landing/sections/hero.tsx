@@ -36,7 +36,7 @@ export async function Hero() {
                 easing="linear"
                 yoyo
               >
-                {t("Hero.titleStart")} {t("Hero.titleHighlighted")}
+                {t("Hero.title")}
               </ShinyText>
             </h1>
             <div className="animate-rise delay-160">
