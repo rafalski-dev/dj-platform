@@ -6,10 +6,9 @@ import { SectionTitle } from "@/components/landing/shared/sections/sectionTitle"
 import { Wrapper } from "@/components/shared/wrapper";
 import { getTranslations } from "next-intl/server";
 import { AboutCardsList } from "./aboutCardsList";
+import { aboutCardsData } from "@/constants/about";
 import { CustomImage } from "@/components/landing/shared/customImage";
 import aboutImg from "@/assets/images/about.jpg";
-
-const aboutCardsData: string[] = ["experience", "events", "feedback", "reliability"];
 
 export async function About() {
   const t = await getTranslations("LandingPage.About");
@@ -50,7 +49,7 @@ export async function About() {
               </SectionLabel>
             </div>
           </div>
-          <AboutCardsList itemsList={aboutCardsData} t={t} />
+          <AboutCardsList itemsList={aboutCardsData} />
         </div>
       </Wrapper>
     </Section>

@@ -1,4 +1,4 @@
-import { HeaderAuth } from "@/components/landing/layout/header/headers";
+import { HeaderSimple } from "@/components/landing/layout/header/headers";
 import { Wrapper } from "@/components/shared/wrapper";
 import Image from "next/image";
 import authImg from "../../../assets/images/gallery/crowd-dancing-with-dj.jpg";
@@ -13,7 +13,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
         <div className="bg-background/40 absolute inset-0 h-full w-full" />
       </div>
       <div className="relative flex w-full pt-18">
-        <HeaderAuth />
+        <HeaderSimple variant="auth" />
         <Wrapper className="flex items-center justify-center">{children}</Wrapper>
       </div>
     </main>

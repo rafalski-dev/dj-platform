@@ -1,12 +1,12 @@
-import { PrivacyFooter } from "@/components/landing/layout/footer/footer";
-import { HeaderPrivacy } from "@/components/landing/layout/header/headers";
+import { Footer } from "@/components/landing/layout/footer/footer";
+import { HeaderSimple } from "@/components/landing/layout/header/headers";
 
 export default function LandingLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <HeaderPrivacy />
+      <HeaderSimple variant="privacy" />
       {children}
-      <PrivacyFooter />
+      <Footer variant="privacy" />
     </>
   );
 }
