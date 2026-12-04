@@ -1,18 +1,20 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { Section } from "../../shared/sections/section";
-import { SectionDescription } from "../../shared/sections/sectionDescription";
-import { SectionLabel } from "../../shared/sections/sectionLabel";
-import { SectionTitle } from "../../shared/sections/sectionTitle";
-import { Wrapper } from "../../../shared/wrapper";
+import { Section } from "@/components/landing/shared/sections/section";
+import { SectionDescription } from "@/components/landing/shared/sections/sectionDescription";
+import { SectionLabel } from "@/components/landing/shared/sections/sectionLabel";
+import { SectionTitle } from "@/components/landing/shared/sections/sectionTitle";
+import { Wrapper } from "@/components/shared/wrapper";
 import { OfferCardsList } from "./offerCardsList";
 import { offerCardsData } from "@/constants/offer";
 import { getAddonName } from "@/lib/addons";
 import { getAddonList } from "@/data/landingPage";
 
 export async function Offer() {
-  const locale = await getLocale();
-  const t = await getTranslations("LandingPage.Offer");
-  const addonsList = await getAddonList();
+  const [locale, t, addonsList] = await Promise.all([
+    getLocale(),
+    getTranslations("LandingPage.Offer"),
+    getAddonList(),
+  ]);
 
   return (
     <Section anchorLink={t("id")}>

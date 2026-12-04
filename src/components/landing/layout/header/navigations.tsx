@@ -12,13 +12,14 @@ import { Button, buttonVariants } from "@/components/ui/shadcn/button";
 import { Link } from "@/i18n/navigation";
 import { NavItem } from "@/types/navigation";
 import { getTranslations } from "next-intl/server";
-import { Logo } from "../../../shared/logo";
-import { ThemeToggle } from "./themeToggle";
+import { Logo } from "@/components/shared/logo";
 import { LanguageToggle } from "./languageToggle";
 
 export async function NavMobile({ navItems }: { navItems: NavItem[] }) {
-  const t = await getTranslations("LandingPage.Header");
-  const nav = await getTranslations("LandingPage.Navigation");
+  const [t, nav] = await Promise.all([
+    getTranslations("LandingPage.Header"),
+    getTranslations("LandingPage.Navigation"),
+  ]);
 
   return (
     <Sheet>
@@ -48,10 +49,7 @@ export async function NavMobile({ navItems }: { navItems: NavItem[] }) {
             }
           ></SheetClose>
           <div className="flex items-center gap-2">
-            <div className="flex items-center gap-3">
-              <ThemeToggle ariaLabel={t("changeTheme")} />
-              <LanguageToggle ariaLabel={t("changeLanguage")} />
-            </div>
+            <LanguageToggle ariaLabel={t("changeLanguage")} />
             <SheetClose
               render={
                 <Button
@@ -107,8 +105,10 @@ export async function NavMobile({ navItems }: { navItems: NavItem[] }) {
 }
 
 export async function NavDesktop({ navItems }: { navItems: NavItem[] }) {
-  const t = await getTranslations("LandingPage.Header");
-  const nav = await getTranslations("LandingPage.Navigation");
+  const [t, nav] = await Promise.all([
+    getTranslations("LandingPage.Header"),
+    getTranslations("LandingPage.Navigation"),
+  ]);
   return (
     <div className="flex w-full items-center justify-between gap-5">
       <nav className="flex flex-row items-center gap-3">
@@ -135,10 +135,7 @@ export async function NavDesktop({ navItems }: { navItems: NavItem[] }) {
         >
           {t("primaryCTA")}
         </Link>
-        <div className="flex items-center gap-3">
-          <ThemeToggle ariaLabel={t("changeTheme")} />
-          <LanguageToggle ariaLabel={t("changeLanguage")} />
-        </div>
+        <LanguageToggle ariaLabel={t("changeLanguage")} />
       </div>
     </div>
   );

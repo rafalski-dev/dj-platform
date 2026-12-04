@@ -1,6 +1,11 @@
-import { FooterSectionProps } from "@/types/footer";
+import { NavItem } from "@/types/navigation";
 import { FooterLink } from "./footerLink";
 import { getTranslations } from "next-intl/server";
+
+type FooterSectionProps = {
+  title: string;
+  linksList: NavItem[];
+};
 
 export async function FooterSection({ title, linksList }: FooterSectionProps) {
   const t = await getTranslations("LandingPage.Navigation");
@@ -11,7 +16,7 @@ export async function FooterSection({ title, linksList }: FooterSectionProps) {
         {linksList.map(({ navKey, path }) => (
           <li key={navKey}>
             <FooterLink
-              navKey={t(`navItems.${navKey}`)}
+              label={t(`navItems.${navKey}`)}
               path={path.startsWith("/") ? path : t(`navPaths.${path}`)}
             />
           </li>

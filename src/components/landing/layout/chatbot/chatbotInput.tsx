@@ -9,28 +9,30 @@ import { SendIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FormEvent, useState } from "react";
 
-type ChatBotInputProps = {
-  handleSubmit: (message: string) => void;
+type ChatbotInputProps = {
+  onSubmit: (message: string) => void;
   isLoading: boolean;
 };
 
-export function ChatBotInput({ handleSubmit, isLoading }: ChatBotInputProps) {
+export function ChatbotInput({ onSubmit, isLoading }: ChatbotInputProps) {
   const t = useTranslations("LandingPage.Chatbot");
   const [newMessage, setNewMessage] = useState("");
 
   // A <form> gives us Enter-to-send for free
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!newMessage.trim() || isLoading) return;
 
-    handleSubmit(newMessage.trim());
+    onSubmit(newMessage.trim());
     setNewMessage("");
   }
 
   return (
-    <form onSubmit={onSubmit}>
+    <form onSubmit={handleSubmit}>
       <InputGroup className="h-12 pr-1">
+        {/* the chat mounts on open, so the cursor lands here right away */}
         <InputGroupInput
+          autoFocus
           placeholder={t("placeholder")}
           value={newMessage}
           onChange={(e) => setNewMessage(e.target.value)}

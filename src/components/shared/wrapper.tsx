@@ -1,5 +1,9 @@
 import { cn } from "@/lib/utils";
-import { WrapperProps } from "@/types/sharedComponents";
+
+type WrapperProps = {
+  children: React.ReactNode;
+  className?: string;
+};
 
 export function Wrapper({ children, className }: WrapperProps) {
   return (

@@ -24,16 +24,13 @@
       "menuLabel": "Navigation menu",
       "openMenu": "Open menu",
       "closeMenu": "Close menu",
-      "changeTheme": "Change theme",
       "changeLanguage": "Change language"
     },
     "Hero": {
       "sectionLabel": "Dj & Master of ceremonies",
-      "titleStart": "Wedding DJ and MC – Lublin",
-      "titleHighlighted": "and the surrounding region",
+      "title": "Wedding DJ and MC – Lublin and the surrounding region",
       "sectionDescriptionNarrow": "A wedding your guests will remember for years. Every entrance, dance, and tear of joy happens at exactly the right moment.",
       "sectionDescriptionWide": "A wedding your guests will remember for years. With years of experience reading the room, I make sure every entrance, dance, and tear of joy happens at exactly the right moment.",
-      "SecondaryCTA": "See offer",
       "rating": "Rated",
       "and": "and",
       "events": "events performed",

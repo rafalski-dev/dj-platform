@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { isDateAvailable } from "@/data/events";
 import { siteConfig } from "@/config/site";
 import { CHATBOT_HISTORY_LIMIT } from "@/constants/chatbot";
+import { FAQData } from "@/constants/faq";
 import { anthropic } from "@/lib/anthropic";
 import { rateLimit } from "@/lib/rateLimit";
 import { chatbotRequestSchema, isoDateSchema } from "@/validation/chatbot";
@@ -10,8 +11,7 @@ import { NextRequest } from "next/server";
 
 const checkAvailabilityTool: Anthropic.Tool = {
   name: "check_availability",
-  description:
-    "Checks if DJ MAVEN is free on a given date. Use it whenever the user asks about a specific date.",
+  description: `Checks if ${siteConfig.name} is free on a given date. Use it whenever the user asks about a specific date.`,
   input_schema: {
     type: "object",
     properties: {
@@ -20,16 +20,6 @@ const checkAvailabilityTool: Anthropic.Tool = {
     required: ["date"],
   },
 };
-
-const initialArray = [
-  "availability",
-  "travel",
-  "music",
-  "songs",
-  "ceremony",
-  "equipment",
-  "booking",
-];
 
 // "sv-SE" formats as YYYY-MM-DD – today in Poland, not in UTC
 function getTodayInWarsaw() {
@@ -73,14 +63,15 @@ export async function POST(request: NextRequest) {
 
   const t = await getTranslations({ locale, namespace: "LandingPage.FAQ.items" });
 
-  const faqText = initialArray
-    .map((el) => ["Question:", t(`${el}.question`), "Answer:", t(`${el}.answer`)].join(" "))
-    .join(" ");
+  // the same questions as the FAQ section, so the chatbot knows every answer on the page
+  const faqText = FAQData.map((questionKey) =>
+    ["Question:", t(`${questionKey}.question`), "Answer:", t(`${questionKey}.answer`)].join(" "),
+  ).join(" ");
 
   const today = getTodayInWarsaw();
 
-  const system = `You are the AI assistant on the website of DJ MAVEN, a wedding and event DJ from Poland.
-      Your job is to answer visitors' questions about DJ MAVEN's services.
+  const system = `You are the AI assistant on the website of ${siteConfig.name}, a wedding and event DJ from Poland.
+      Your job is to answer visitors' questions about ${siteConfig.name}'s services.
       Today is ${today}.
 
       <faq>
@@ -92,7 +83,7 @@ export async function POST(request: NextRequest) {
       - If the answer isn't in <faq>, say you don't know and suggest the contact form on this page or phone number ${siteConfig.contact.number}.
       - Reply in the same language the user writes in (Polish or English).
       - Keep answers short: 2–4 sentences, friendly and natural.
-      - Talk about DJ MAVEN in the third person.
+      - Talk about ${siteConfig.name} in the third person.
       - If the user asks about a specific date, use the check_availability tool.
       - If the user asks about availability without a specific date, ask them which date they have in mind.
       - If the date is busy, say so politely and invite them to ask about another date or use the contact form.

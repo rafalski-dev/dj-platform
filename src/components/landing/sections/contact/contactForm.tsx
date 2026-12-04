@@ -18,14 +18,14 @@ import { CalendarCheck } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-import { FormError } from "../../../shared/form/formError";
+import { FormError } from "@/components/shared/form/formError";
 import { checkDateAction, sendContactFormAction } from "@/actions/landing";
 import { ContactFormSuccess } from "./contactFormSuccess";
 import { ContactFormBusy } from "./contactFormBusy";
 
 type ContactFormProps = {
   className?: string;
-  // date already checked in the hero – the form starts at details (free) or busy
+  // date already checked in the hero or the chatbot – the form starts at details (free) or busy
   initialDate?: Date;
   initialStep?: ContactFormStep;
   // client panel: filled in from the logged-in account
@@ -125,7 +125,7 @@ export function ContactForm({
   }
 
   const errorMessage = errors.root?.serverError
-    ? errors.root?.serverError.message
+    ? errors.root.serverError.message
     : Object.keys(errors).length > 0 && step === "details"
       ? t("serverMessage.validationError")
       : null;
@@ -137,7 +137,7 @@ export function ContactForm({
         title={t("acknowledgement")}
         btnMessage={t("btnAgain")}
         ref={successForm}
-        handleReset={onSendAgainClick}
+        onReset={onSendAgainClick}
       />
     );
 
@@ -148,7 +148,7 @@ export function ContactForm({
         description={t("busy.description")}
         callBtnMessage={t("busy.callButton")}
         otherDateBtnMessage={t("busy.otherDateButton")}
-        handleOtherDate={() => setStep("date")}
+        onOtherDate={() => setStep("date")}
       />
     );
 
@@ -174,7 +174,7 @@ export function ContactForm({
                     {t("dateStep.checkingButton")}
                   </>
                 ) : (
-                  <>{t("dateStep.checkButton")}</>
+                  t("dateStep.checkButton")
                 )}
               </Button>
               <FieldDescription className="text-popover-foreground/80 text-xs">
@@ -183,8 +183,8 @@ export function ContactForm({
             </>
           ) : (
             <>
-              <div className="border-success-border bg-success-bg flex items-center justify-between gap-3 rounded-lg border px-4 py-3">
-                <p className="text-success-text flex items-center gap-2 text-sm">
+              <div className="border-success/15 bg-success/5 flex items-center justify-between gap-3 rounded-lg border px-4 py-3">
+                <p className="text-success/80 flex items-center gap-2 text-sm">
                   <CalendarCheck size={18} className="shrink-0" />
                   {t("dateStep.free", {
                     // short, numbers only (12.09.2026)
@@ -244,7 +244,7 @@ export function ContactForm({
                 placeholder={t("formInputs.eventType.placeholder")}
                 items={eventTypeKeys.map(({ labelKey, value }) => ({
                   label: t(`formInputs.eventType.options.${labelKey}`),
-                  value: value,
+                  value,
                 }))}
                 required
               />
@@ -311,7 +311,7 @@ export function ContactForm({
                     {t("processButton")}
                   </>
                 ) : (
-                  <>{t("submitButton")}</>
+                  t("submitButton")
                 )}
               </Button>
               <FieldDescription className="text-popover-foreground/80 text-xs">

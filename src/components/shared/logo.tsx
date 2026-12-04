@@ -1,8 +1,13 @@
 import { cn } from "@/lib/utils";
-import { LogoProps } from "@/types/sharedComponents";
 import { Link } from "@/i18n/navigation";
-import { Href } from "@/types/navigation";
+import { Href, Pathname } from "@/types/navigation";
 import { AudioLines } from "lucide-react";
+
+type LogoProps = {
+  iconSize: number;
+  className: string;
+  href: Pathname;
+};
 
 export function Logo({ iconSize, className, href, ...rest }: LogoProps) {
   return (

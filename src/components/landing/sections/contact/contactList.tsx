@@ -1,4 +1,4 @@
-import { contactDataItemType } from "@/types/contact";
+import { ContactDataItemType } from "@/types/contact";
 import { Mail, Phone } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
@@ -7,7 +7,7 @@ const iconList: Record<string, React.ReactElement> = {
   phone: <Phone size={18} strokeWidth={1.3} />,
 };
 
-export async function ContactList({ listData }: { listData: contactDataItemType[] }) {
+export async function ContactList({ listData }: { listData: ContactDataItemType[] }) {
   const t = await getTranslations("LandingPage.Contact");
   return (
     <ul className="grid gap-3 sm:grid-cols-2">

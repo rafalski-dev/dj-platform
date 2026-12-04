@@ -1,14 +1,14 @@
-import { Wrapper } from "../../shared/wrapper";
-import { SectionLabel } from "../shared/sections/sectionLabel";
-import { SectionDescription } from "../shared/sections/sectionDescription";
-import { StarIcon } from "../../ui/icons/starIcon";
+import { Wrapper } from "@/components/shared/wrapper";
+import { SectionLabel } from "@/components/landing/shared/sections/sectionLabel";
+import { SectionDescription } from "@/components/landing/shared/sections/sectionDescription";
+import { StarIcon } from "@/components/ui/icons/starIcon";
 import { getTranslations } from "next-intl/server";
-import { CustomImage } from "../shared/customImage";
-import { BgGlowOrb } from "../../ui/decorations/glowOrbs";
-import { Section } from "../shared/sections/section";
+import { CustomImage } from "@/components/landing/shared/customImage";
+import { BgGlowOrb } from "@/components/ui/decorations/glowOrbs";
+import { Section } from "@/components/landing/shared/sections/section";
 import heroImg from "@/assets/images/hero.jpg";
 import { HeroDateCheck } from "./heroDateCheck";
-import { ShinyText } from "../../ui/decorations/shinyText";
+import { ShinyText } from "@/components/ui/decorations/shinyText";
 
 export async function Hero() {
   const t = await getTranslations("LandingPage");
@@ -25,13 +25,8 @@ export async function Hero() {
       <Wrapper>
         <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-12">
           <div className="flex w-full flex-col lg:w-1/2">
-            <SectionLabel animation="rise 1s cubic-bezier(.22,.61,.36,1) both">
-              {t("Hero.sectionLabel")}
-            </SectionLabel>
-            <h1
-              className="mb-6 max-w-150 text-[44px]/13 md:text-[54px]/13 lg:mt-2 lg:text-[68px]/20"
-              style={{ animation: "rise 1s cubic-bezier(.22,.61,.36,1) 0.08s both" }}
-            >
+            <SectionLabel animation="animate-rise">{t("Hero.sectionLabel")}</SectionLabel>
+            <h1 className="animate-rise mb-6 max-w-150 text-[44px]/13 delay-80 md:text-[54px]/13 lg:mt-2 lg:text-[68px]/20">
               <ShinyText
                 color="var(--foreground)"
                 shineColor="var(--primary)"
@@ -41,10 +36,10 @@ export async function Hero() {
                 easing="linear"
                 yoyo
               >
-                {t("Hero.titleStart")} {t("Hero.titleHighlighted")}
+                {t("Hero.title")}
               </ShinyText>
             </h1>
-            <div style={{ animation: "rise 1s cubic-bezier(.22,.61,.36,1) 0.16s both" }}>
+            <div className="animate-rise delay-160">
               <div className="max-w-140 md:hidden">
                 <SectionDescription className="mb-8 text-[18px]/8 md:text-[19px]">
                   {t("Hero.sectionDescriptionNarrow")}
@@ -56,34 +51,27 @@ export async function Hero() {
                 </SectionDescription>
               </div>
             </div>
-            <div
-              className="lg:mt-2"
-              style={{ animation: "rise 1s cubic-bezier(.22,.61,.36,1) 0.24s both" }}
-            >
+            <div className="animate-rise delay-240 lg:mt-2">
               <HeroDateCheck />
             </div>
-            <div
-              className="mt-6 flex items-center md:gap-2"
-              style={{ animation: "rise 1s cubic-bezier(.22,.61,.36,1) 0.32s both" }}
-            >
+            <div className="animate-rise mt-6 flex items-center delay-320 md:gap-2">
               <div className="mr-2 flex gap-0.75">
                 {Array(5)
                   .fill(null)
                   .map((_, index) => {
-                    return <StarIcon color="#ebd3a0" size={15} key={index} />;
+                    return <StarIcon className="text-gold-light" size={15} key={index} />;
                   })}
               </div>
               <div className="text-popover-foreground flex gap-1">
-                {t("Hero.rating")} 4.8/5 <span className="hidden md:inline">{t("Hero.and")}</span>
-                <span className="text-foreground/85 ml-1">380+</span>
+                {/* same numbers as the About stats – changed in one place */}
+                {t("Hero.rating")} {t("About.stats.feedback.number")}{" "}
+                <span className="hidden md:inline">{t("Hero.and")}</span>
+                <span className="text-foreground/85 ml-1">{t("About.stats.events.number")}</span>
                 {t("Hero.events")}
               </div>
             </div>
           </div>
-          <div
-            className="w-full lg:w-1/2"
-            style={{ animation: "rise 1s cubic-bezier(.22,.61,.36,1) 0.2s both" }}
-          >
+          <div className="animate-rise w-full delay-200 lg:w-1/2">
             <CustomImage
               src={heroImg}
               alt={t("Hero.imageAlt")}

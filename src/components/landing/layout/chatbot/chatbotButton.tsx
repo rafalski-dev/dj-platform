@@ -5,19 +5,19 @@ import { Button } from "@/components/ui/shadcn/button";
 import { CONTACT_FORM_ID } from "@/constants/contact";
 import { useInquiryContext } from "@/hooks/useInquiryContext";
 import { cn } from "@/lib/utils";
+import { ChatMessage } from "@/types/chatbot";
 import { BotIcon, ChevronDownIcon } from "lucide-react";
-import { useEffect, useState } from "react";
-import { ChatBotInput } from "./chatbotInput";
-import { ChatBotList } from "./app";
-
-export type ChatMessage = {
-  id: string;
-  role: "user" | "assistant";
-  content: string;
-  freeDate?: string;
-};
+import { useEffect, useId, useRef, useState } from "react";
+import { ChatbotInput } from "./chatbotInput";
+import { ChatbotList } from "./chatbotList";
 
 const MOBILE_QUERY = "(max-width: 767px)";
+
+// Focus goes back to the "Ask" button after closing. A frame later, because on mobile the button
+// is hidden while the chat is open and a hidden element can't take focus
+function focusLater(element: HTMLElement | null) {
+  requestAnimationFrame(() => element?.focus());
+}
 
 export function Chatbot() {
   const locale = useLocale();
@@ -25,6 +25,8 @@ export function Chatbot() {
   const { setCheckedDate } = useInquiryContext();
 
   const [isOpen, setIsOpen] = useState(false);
+  const toggleButtonRef = useRef<HTMLButtonElement>(null);
+  const titleId = useId();
   const [isLoading, setIsLoading] = useState(false);
   // The welcome message is UI only – slice(1) below keeps it out of the API request
   const [messages, setMessages] = useState<ChatMessage[]>(() => [
@@ -37,7 +39,9 @@ export function Chatbot() {
     if (lockScroll) document.body.style.overflow = "hidden";
 
     function closePopup(e: KeyboardEvent) {
-      if (e.key === "Escape") setIsOpen(false);
+      if (e.key !== "Escape") return;
+      setIsOpen(false);
+      focusLater(toggleButtonRef.current);
     }
 
     window.addEventListener("keydown", closePopup);
@@ -88,6 +92,11 @@ export function Chatbot() {
     setIsLoading(false);
   }
 
+  function closeChat() {
+    setIsOpen(false);
+    focusLater(toggleButtonRef.current);
+  }
+
   // Same flow as the hero date check: the contact form opens on the details step with this date
   function handleBookDate(isoDate: string) {
     const [year, month, day] = isoDate.split("-").map(Number);
@@ -108,15 +117,22 @@ export function Chatbot() {
   return (
     <>
       {isOpen && (
-        <div className="bg-background fixed inset-0 z-50 flex max-h-dvh flex-col px-5 py-4 md:inset-auto md:right-5 md:bottom-18 md:h-150 md:max-h-[calc(100dvh-6rem)] md:w-100 md:rounded-2xl md:border md:shadow-2xl">
+        <div
+          role="dialog"
+          aria-labelledby={titleId}
+          className="bg-background fixed inset-0 z-50 flex max-h-dvh flex-col px-5 py-4 md:inset-auto md:right-5 md:bottom-18 md:h-150 md:max-h-[calc(100dvh-6rem)] md:w-100 md:rounded-2xl md:border md:shadow-2xl"
+        >
           <div className="border-border mb-3 flex items-center justify-between border-b pb-3">
-            <span className="text-muted-foreground text-sm font-semibold tracking-wide uppercase">
+            <span
+              id={titleId}
+              className="text-muted-foreground text-sm font-semibold tracking-wide uppercase"
+            >
               {t("title")}
             </span>
             <Button
               size="icon-lg"
               variant="outline"
-              onClick={() => setIsOpen(false)}
+              onClick={closeChat}
               className="text-accent-foreground"
               aria-label={t("close")}
             >
@@ -124,19 +140,23 @@ export function Chatbot() {
             </Button>
           </div>
           <div className="flex min-h-0 flex-1 flex-col">
-            <ChatBotList
+            <ChatbotList
               messages={messages}
-              handleSubmit={handleSubmit}
-              handleBookDate={handleBookDate}
+              onSubmit={handleSubmit}
+              onBookDate={handleBookDate}
               isLoading={isLoading}
             />
-            <ChatBotInput handleSubmit={handleSubmit} isLoading={isLoading} />
+            <ChatbotInput onSubmit={handleSubmit} isLoading={isLoading} />
           </div>
         </div>
       )}
       {/* On desktop the button stays under the panel and toggles it; on mobile the full-screen chat covers it */}
       <div className={cn("fixed right-5 bottom-4 z-50", isOpen && "max-md:hidden")}>
-        <Button onClick={() => setIsOpen((prev) => !prev)} aria-expanded={isOpen}>
+        <Button
+          ref={toggleButtonRef}
+          onClick={() => (isOpen ? closeChat() : setIsOpen(true))}
+          aria-expanded={isOpen}
+        >
           {isOpen ? (
             <>
               {t("hideButton")} <ChevronDownIcon className="size-5" />

@@ -1,6 +1,17 @@
 import { cn } from "@/lib/utils";
-import { CustomImageProps } from "@/types/sharedComponents";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
+
+type CustomImageProps = {
+  src: StaticImageData;
+  alt: string;
+  ratio: string;
+  preload?: boolean;
+  sizes?: string;
+  loading?: "eager" | "lazy";
+  contrast?: string;
+  hue?: string;
+  width?: string;
+};
 
 export function CustomImage({
   src,

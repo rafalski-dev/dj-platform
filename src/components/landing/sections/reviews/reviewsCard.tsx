@@ -23,20 +23,15 @@ export function ReviewsCard({
       <header>
         <div className="flex flex-col gap-4 pb-5">
           <div className="flex gap-0.5" role="img" aria-label={t("rating", { rate })}>
-            {Array(rate)
-              .fill(null)
-              .map((_, index) => {
-                return <StarIcon key={index} size={15} color="#ebd3a0" aria-hidden="true" />;
-              })}
-            {Array(5 - rate)
+            {Array(5)
               .fill(null)
               .map((_, index) => {
                 return (
                   <StarIcon
                     key={index}
                     size={15}
-                    color="#ebd3a0"
-                    variant="empty"
+                    className="text-gold-light"
+                    variant={index < rate ? "filled" : "empty"}
                     aria-hidden="true"
                   />
                 );

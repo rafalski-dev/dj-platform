@@ -4,7 +4,6 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { getMessages, getTranslations } from "next-intl/server";
-import { ThemeProvider } from "@/components/shared/themeProvider";
 import { siteConfig } from "@/config/site";
 import { Metadata } from "next";
 import { Background } from "@/components/ui/decorations/background";
@@ -65,22 +64,14 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html
       lang={locale}
-      className={`${cormorant.variable} ${manrope.variable}`}
+      className={`dark ${cormorant.variable} ${manrope.variable}`}
       data-scroll-behavior="smooth"
-      suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
         <Background />
         <NextIntlClientProvider messages={messages}>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <Toaster />
-            {children}
-          </ThemeProvider>
+          <Toaster />
+          {children}
         </NextIntlClientProvider>
       </body>
     </html>

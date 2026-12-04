@@ -1,5 +1,9 @@
 import { cn } from "@/lib/utils";
-import { SectionDescriptionProps } from "@/types/sharedComponents";
+
+type SectionDescriptionProps = {
+  children: React.ReactNode;
+  className?: string;
+};
 
 export function SectionDescription({ children, className }: SectionDescriptionProps) {
   return (
