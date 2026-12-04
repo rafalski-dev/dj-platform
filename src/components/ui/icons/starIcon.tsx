@@ -1,6 +1,7 @@
 export function StarIcon({
   size = 33,
-  color = "#FFFFFF",
+  // takes the text color, like the lucide icons – set it with a text-* class
+  color = "currentColor",
   variant = "filled",
   className = "",
   ...props

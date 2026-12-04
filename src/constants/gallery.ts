@@ -1,8 +1,8 @@
-import crowdImg from "../assets/images/gallery/crowd-dancing-with-dj.jpg";
-import weedingVenue from "../assets/images/gallery/wedding-venue.jpg";
-import outdoorWedding from "../assets/images/gallery/outdoor-wedding.jpg";
-import newlyweds from "../assets/images/gallery/newlyweds-dance.jpg";
-import djStand from "../assets/images/gallery/dj-stand.jpg";
+import crowdImg from "@/assets/images/gallery/crowd-dancing-with-dj.jpg";
+import weddingVenue from "@/assets/images/gallery/wedding-venue.jpg";
+import outdoorWedding from "@/assets/images/gallery/outdoor-wedding.jpg";
+import newlyweds from "@/assets/images/gallery/newlyweds-dance.jpg";
+import djStand from "@/assets/images/gallery/dj-stand.jpg";
 import { GalleryImageType } from "@/types/gallery";
 
 export const galleryData: GalleryImageType[] = [
@@ -17,7 +17,7 @@ export const galleryData: GalleryImageType[] = [
   },
   {
     id: 2,
-    imgSrc: weedingVenue,
+    imgSrc: weddingVenue,
     altKey: "weddingVenue",
     ratio: "aspect-4/3",
     contrast: "contrast-108",

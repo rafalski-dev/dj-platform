@@ -1,8 +1,8 @@
 import { getTranslations } from "next-intl/server";
-import { Section } from "../../shared/sections/section";
-import { Wrapper } from "../../../shared/wrapper";
-import { SectionLabel } from "../../shared/sections/sectionLabel";
-import { SectionTitle } from "../../shared/sections/sectionTitle";
+import { Section } from "@/components/landing/shared/sections/section";
+import { Wrapper } from "@/components/shared/wrapper";
+import { SectionLabel } from "@/components/landing/shared/sections/sectionLabel";
+import { SectionTitle } from "@/components/landing/shared/sections/sectionTitle";
 import { FAQAccordion } from "./faqAccordion";
 import { FAQData } from "@/constants/faq";
 
@@ -19,7 +19,7 @@ export async function FAQ() {
               {t("sectionTitle")}
             </SectionTitle>
           </div>
-          <FAQAccordion FAQData={FAQData} />
+          <FAQAccordion faqData={FAQData} />
         </div>
       </Wrapper>
     </Section>

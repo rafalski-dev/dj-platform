@@ -5,17 +5,11 @@ import { Button } from "@/components/ui/shadcn/button";
 import { CONTACT_FORM_ID } from "@/constants/contact";
 import { useInquiryContext } from "@/hooks/useInquiryContext";
 import { cn } from "@/lib/utils";
+import { ChatMessage } from "@/types/chatbot";
 import { BotIcon, ChevronDownIcon } from "lucide-react";
 import { useEffect, useState } from "react";
-import { ChatBotInput } from "./chatbotInput";
-import { ChatBotList } from "./app";
-
-export type ChatMessage = {
-  id: string;
-  role: "user" | "assistant";
-  content: string;
-  freeDate?: string;
-};
+import { ChatbotInput } from "./chatbotInput";
+import { ChatbotList } from "./chatbotList";
 
 const MOBILE_QUERY = "(max-width: 767px)";
 
@@ -124,13 +118,13 @@ export function Chatbot() {
             </Button>
           </div>
           <div className="flex min-h-0 flex-1 flex-col">
-            <ChatBotList
+            <ChatbotList
               messages={messages}
-              handleSubmit={handleSubmit}
-              handleBookDate={handleBookDate}
+              onSubmit={handleSubmit}
+              onBookDate={handleBookDate}
               isLoading={isLoading}
             />
-            <ChatBotInput handleSubmit={handleSubmit} isLoading={isLoading} />
+            <ChatbotInput onSubmit={handleSubmit} isLoading={isLoading} />
           </div>
         </div>
       )}

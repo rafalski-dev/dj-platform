@@ -30,7 +30,7 @@ export function ReviewsCard({
                   <StarIcon
                     key={index}
                     size={15}
-                    color="#ebd3a0"
+                    className="text-gold-light"
                     variant={index < rate ? "filled" : "empty"}
                     aria-hidden="true"
                   />

@@ -4,12 +4,7 @@ export type OfferCardsDataType = {
   featuresList: FeatureItem[];
 };
 
-export type OfferCardFeatureListProps = {
-  cardNameKey: string;
-  featuresList: FeatureItem[];
-};
-
-type FeatureItem = {
+export type FeatureItem = {
   featureNameKey: string;
   active: boolean;
 };

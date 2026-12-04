@@ -1,14 +1,19 @@
 "use client";
 
 import { Button } from "@/components/ui/shadcn/button";
-import { iconSize, initialNumber } from "@/constants/offer";
-import { OfferCardFeatureListProps } from "@/types/offer";
+import { FEATURE_ICON_SIZE, VISIBLE_FEATURES_COUNT } from "@/constants/offer";
 import { CheckIcon, ChevronDown, ChevronUp, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { FeatureItem } from "@/types/offer";
+
+type OfferCardFeatureListProps = {
+  cardNameKey: string;
+  featuresList: FeatureItem[];
+};
 
 export function OfferCardFeatureList({ cardNameKey, featuresList }: OfferCardFeatureListProps) {
-  const [numberOfItems, setNumberOfItems] = useState(initialNumber);
+  const [numberOfItems, setNumberOfItems] = useState(VISIBLE_FEATURES_COUNT);
   const t = useTranslations("LandingPage.Offer");
 
   return (
@@ -23,7 +28,7 @@ export function OfferCardFeatureList({ cardNameKey, featuresList }: OfferCardFea
               >
                 <span className="sr-only">{t("notIncluded")}</span>
                 <span className="text-accent-foreground/30 bg-popover-foreground/15 rounded-full p-1">
-                  <X size={iconSize} />
+                  <X size={FEATURE_ICON_SIZE} />
                 </span>
                 <span className="text-accent/40 text-[14px] font-extralight tracking-wide">
                   {t(`cards.${cardNameKey}.features.${featureNameKey}`)}
@@ -38,7 +43,7 @@ export function OfferCardFeatureList({ cardNameKey, featuresList }: OfferCardFea
             >
               <span className="sr-only">{t("included")}</span>
               <span className="text-accent-foreground bg-popover-foreground/30 rounded-full p-1">
-                <CheckIcon size={iconSize} />
+                <CheckIcon size={FEATURE_ICON_SIZE} />
               </span>
               <span className="text-foreground/90 text-[14px] font-extralight tracking-wide">
                 {t(`cards.${cardNameKey}.features.${featureNameKey}`)}
@@ -51,17 +56,17 @@ export function OfferCardFeatureList({ cardNameKey, featuresList }: OfferCardFea
       <Button
         onClick={() =>
           setNumberOfItems((prev) => {
-            if (prev === initialNumber) {
+            if (prev === VISIBLE_FEATURES_COUNT) {
               return featuresList.length;
             }
-            return initialNumber;
+            return VISIBLE_FEATURES_COUNT;
           })
         }
         variant="ghost"
         size="xs"
         className="text-accent-foreground hover:text-accent-foreground/85 w-fit"
       >
-        {numberOfItems === initialNumber ? (
+        {numberOfItems === VISIBLE_FEATURES_COUNT ? (
           <>
             {t("btnShowMore")}
             <ChevronDown />

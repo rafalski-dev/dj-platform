@@ -4,19 +4,19 @@ import { SectionDescription } from "@/components/landing/shared/sections/section
 import { Button } from "@/components/ui/shadcn/button";
 import { Check } from "lucide-react";
 
-export type ContactFormSuccessProps = {
+type ContactFormSuccessProps = {
   message: string | null;
   title: string;
   ref?: React.Ref<HTMLDivElement>;
   btnMessage: string;
-  handleReset: () => void;
+  onReset: () => void;
 };
 
 export function ContactFormSuccess({
   message,
   title,
   ref,
-  handleReset,
+  onReset,
   btnMessage,
 }: ContactFormSuccessProps) {
   return (
@@ -32,7 +32,7 @@ export function ContactFormSuccess({
         {title}
       </p>
       <SectionDescription className="text-center text-[16px]">{message}</SectionDescription>
-      <Button className="mt-5" onClick={handleReset}>
+      <Button className="mt-5" onClick={onReset}>
         {btnMessage}
       </Button>
     </div>

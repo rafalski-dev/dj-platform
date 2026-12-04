@@ -1,6 +1,6 @@
 import { clientItems, navItems } from "@/constants/navigations";
-import { Logo } from "../../../shared/logo";
-import { Wrapper } from "../../../shared/wrapper";
+import { Logo } from "@/components/shared/logo";
+import { Wrapper } from "@/components/shared/wrapper";
 import { FooterSection } from "./footerSection";
 import { socialMedia } from "@/constants/socialMedia";
 import { getTranslations } from "next-intl/server";

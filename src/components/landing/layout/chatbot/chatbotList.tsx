@@ -4,23 +4,18 @@ import { Button } from "@/components/ui/shadcn/button";
 import { ArrowRight } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
-import { ChatMessage } from "./chatbotButton";
+import { ChatMessage } from "@/types/chatbot";
 
 const suggestedMessages = ["dates", "music", "area"] as const;
 
-type ChatBotListProps = {
+type ChatbotListProps = {
   messages: ChatMessage[];
-  handleSubmit: (message: string) => void;
-  handleBookDate: (isoDate: string) => void;
+  onSubmit: (message: string) => void;
+  onBookDate: (isoDate: string) => void;
   isLoading: boolean;
 };
 
-export function ChatBotList({
-  messages,
-  handleSubmit,
-  handleBookDate,
-  isLoading,
-}: ChatBotListProps) {
+export function ChatbotList({ messages, onSubmit, onBookDate, isLoading }: ChatbotListProps) {
   const t = useTranslations("LandingPage.Chatbot");
   const format = useFormatter();
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -33,32 +28,34 @@ export function ChatBotList({
   return (
     <div className="scroll-bar-edited mb-5 flex w-full flex-1 flex-col gap-3 overflow-y-auto pr-3">
       <div className="mt-auto flex flex-col gap-4">
-        {messages.map((el) => {
-          if (el.role === "user") {
+        {messages.map((message) => {
+          if (message.role === "user") {
             return (
-              <div key={el.id} className="flex flex-col items-end gap-1.5">
+              <div key={message.id} className="flex flex-col items-end gap-1.5">
                 <span className="text-subtle-foreground text-xs font-semibold tracking-wide uppercase">
                   {t("userLabel")}
                 </span>
                 <p className="bg-primary/12 border-primary/30 text-foreground max-w-[85%] rounded-2xl border px-4 py-3 text-sm leading-relaxed whitespace-pre-line">
-                  {el.content}
+                  {message.content}
                 </p>
               </div>
             );
           }
 
           return (
-            <div key={el.id} className="flex flex-col items-start gap-1.5">
+            <div key={message.id} className="flex flex-col items-start gap-1.5">
               <span className="text-primary text-xs font-semibold tracking-wide uppercase">
                 {t("assistantLabel")}
               </span>
               <p className="bg-card text-muted-foreground max-w-[85%] rounded-2xl border px-4 py-3 text-sm leading-relaxed whitespace-pre-line">
-                {el.content}
+                {message.content}
               </p>
-              {el.freeDate && (
-                <Button size="sm" onClick={() => handleBookDate(el.freeDate!)}>
+              {message.freeDate && (
+                <Button size="sm" onClick={() => onBookDate(message.freeDate!)}>
                   {t("bookDate", {
-                    date: format.dateTime(new Date(`${el.freeDate}T12:00`), { dateStyle: "long" }),
+                    date: format.dateTime(new Date(`${message.freeDate}T12:00`), {
+                      dateStyle: "long",
+                    }),
                   })}
                   <ArrowRight />
                 </Button>
@@ -89,7 +86,7 @@ export function ChatBotList({
                 <li key={key}>
                   <button
                     className="hover:bg-accent hover:border-border-strong w-full cursor-pointer rounded-lg border px-4 py-2.5 text-left text-sm transition-colors disabled:pointer-events-none disabled:opacity-50"
-                    onClick={() => handleSubmit(t(`suggested.${key}`))}
+                    onClick={() => onSubmit(t(`suggested.${key}`))}
                     disabled={isLoading}
                   >
                     {t(`suggested.${key}`)}

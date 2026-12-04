@@ -1,9 +1,9 @@
 import { GlowOrb } from "@/components/ui/decorations/glowOrbs";
-import { Section } from "../../shared/sections/section";
-import { SectionDescription } from "../../shared/sections/sectionDescription";
-import { SectionLabel } from "../../shared/sections/sectionLabel";
-import { SectionTitle } from "../../shared/sections/sectionTitle";
-import { Wrapper } from "../../../shared/wrapper";
+import { Section } from "@/components/landing/shared/sections/section";
+import { SectionDescription } from "@/components/landing/shared/sections/sectionDescription";
+import { SectionLabel } from "@/components/landing/shared/sections/sectionLabel";
+import { SectionTitle } from "@/components/landing/shared/sections/sectionTitle";
+import { Wrapper } from "@/components/shared/wrapper";
 import { NewsletterForm } from "./newsletterForm";
 import { getTranslations } from "next-intl/server";
 

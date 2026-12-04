@@ -1,5 +1,10 @@
 import { cn } from "@/lib/utils";
-import { SectionProps } from "@/types/sharedComponents";
+
+type SectionProps = {
+  children: React.ReactNode;
+  anchorLink?: string;
+  className?: string;
+};
 
 export function Section({ children, className, anchorLink, ...props }: SectionProps) {
   return (

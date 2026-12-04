@@ -1,4 +1,6 @@
-import { NewsletterSuccessProps } from "@/types/newsletter";
+type NewsletterSuccessProps = {
+  message: string;
+};
 
 export function NewsletterSuccess({ message }: NewsletterSuccessProps) {
   return (

@@ -12,7 +12,7 @@ import { Button, buttonVariants } from "@/components/ui/shadcn/button";
 import { Link } from "@/i18n/navigation";
 import { NavItem } from "@/types/navigation";
 import { getTranslations } from "next-intl/server";
-import { Logo } from "../../../shared/logo";
+import { Logo } from "@/components/shared/logo";
 import { ThemeToggle } from "./themeToggle";
 import { LanguageToggle } from "./languageToggle";
 

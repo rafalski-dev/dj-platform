@@ -5,12 +5,12 @@ import { Button } from "@/components/ui/shadcn/button";
 import { siteConfig } from "@/config/site";
 import { CalendarX, PhoneIcon } from "lucide-react";
 
-export type ContactFormBusyProps = {
+type ContactFormBusyProps = {
   title: string;
   description: string;
   callBtnMessage: string;
   otherDateBtnMessage: string;
-  handleOtherDate: () => void;
+  onOtherDate: () => void;
 };
 
 export function ContactFormBusy({
@@ -18,7 +18,7 @@ export function ContactFormBusy({
   description,
   callBtnMessage,
   otherDateBtnMessage,
-  handleOtherDate,
+  onOtherDate,
 }: ContactFormBusyProps) {
   return (
     <div
@@ -37,7 +37,7 @@ export function ContactFormBusy({
           <PhoneIcon />
           {callBtnMessage}
         </Button>
-        <Button variant="outline" onClick={handleOtherDate}>
+        <Button variant="outline" onClick={onOtherDate}>
           {otherDateBtnMessage}
         </Button>
       </div>

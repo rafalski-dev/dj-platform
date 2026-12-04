@@ -1,7 +1,12 @@
+import { SocialItem } from "@/types/socialMedia";
 import { FacebookIcon } from "@/components/ui/icons/facebookIcon";
 import { InstagramIcon } from "@/components/ui/icons/instagramIcon";
 import { YoutubeIcon } from "@/components/ui/icons/youtubeIcon";
-import { FooterSocialSectionProps } from "@/types/footer";
+
+type FooterSocialSectionProps = {
+  title: string;
+  linksList: SocialItem[];
+};
 
 const mapIcon = {
   instagram: <InstagramIcon className="w-4.5" />,

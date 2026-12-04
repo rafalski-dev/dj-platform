@@ -3,13 +3,19 @@ import type { useTranslations } from "next-intl";
 import { EventType } from "../../generated";
 import { dateFormatter } from "@/lib/utils";
 
-export function createNewsletterSchema(emptyEmail: string, invalidEmail: string) {
+type Translator = ReturnType<typeof useTranslations>;
+
+export function createNewsletterSchema(t: Translator) {
   return z.object({
-    email: z.string().nonempty({ error: emptyEmail }).email({ error: invalidEmail }),
+    email: z
+      .string()
+      .trim()
+      .min(1, { error: t("errors.emptyEmail") })
+      .email({ error: t("errors.invalidEmail") }),
   });
 }
 
-type Translator = ReturnType<typeof useTranslations>;
+export type NewsletterSchema = z.infer<ReturnType<typeof createNewsletterSchema>>;
 
 export function createContactSchema(t: Translator) {
   return z.object({

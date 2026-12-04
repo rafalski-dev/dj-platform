@@ -1,7 +1,7 @@
 import { navItems } from "@/constants/navigations";
-import { Wrapper } from "../../../shared/wrapper";
+import { Wrapper } from "@/components/shared/wrapper";
 import { NavDesktop, NavMobile } from "./navigations";
-import { Logo } from "../../../shared/logo";
+import { Logo } from "@/components/shared/logo";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { buttonVariants } from "@/components/ui/shadcn/button";

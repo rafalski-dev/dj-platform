@@ -1,7 +1,7 @@
 import { Section } from "@/components/landing/shared/sections/section";
 import { SectionLabel } from "@/components/landing/shared/sections/sectionLabel";
 import { Wrapper } from "@/components/shared/wrapper";
-import { CustomImage } from "../shared/customImage";
+import { CustomImage } from "@/components/landing/shared/customImage";
 import { getTranslations } from "next-intl/server";
 import { galleryData } from "@/constants/gallery";
 

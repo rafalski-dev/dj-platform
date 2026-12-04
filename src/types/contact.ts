@@ -1,6 +1,6 @@
 import type { ContactSchema } from "@/validation/landing";
 
-export type contactDataItemType = {
+export type ContactDataItemType = {
   nameKey: string;
   content: string;
   href: string;

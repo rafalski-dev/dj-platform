@@ -51,6 +51,9 @@
 
   /* Breakpoints */
   --breakpoint-3xl: 120rem;
+
+  /* Animations – keyframes in animations.css; the delay comes from a delay-* class (tw-animate-css) */
+  --animate-rise: rise 1s cubic-bezier(0.22, 0.61, 0.36, 1) var(--tw-animation-delay, 0s) both;
 }
 
 :root {

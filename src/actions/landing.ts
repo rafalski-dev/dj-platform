@@ -11,7 +11,7 @@ import { db } from "@/lib/db";
 import { rateLimit } from "@/lib/rateLimit";
 import { dateFormatter } from "@/lib/utils";
 import { CheckDateResult, ContactFormResult } from "@/types/contact";
-import { State } from "@/types/newsletter";
+import { NewsletterResult } from "@/types/newsletter";
 import {
   ContactSchema,
   createContactSchema,
@@ -148,71 +148,37 @@ export async function sendContactFormAction(formData: ContactSchema): Promise<Co
   return { success: true, status: "success", message: t("serverMessage.success") };
 }
 
-export async function subscribeNewsletterAction(
-  prevState: State,
-  formData: FormData,
-): Promise<State> {
+export async function subscribeNewsletterAction(email: string): Promise<NewsletterResult> {
   const t = await getTranslations("LandingPage.Newsletter");
-  const schema = createNewsletterSchema(t("errors.emptyEmail"), t("errors.invalidEmail"));
-  const email = formData.get("email")?.toString().trim() ?? "";
 
+  // Before validation – every call counts, bots included (same as the contact form)
   const limit = await rateLimit("newsletter");
   if (!limit.allowed)
     return {
-      ...prevState,
-      providedEmail: email,
-      errors: null,
-      status: "error",
-      serverError: t("tooManyRequests", { minutes: limit.retryAfterMinutes }),
+      success: false,
+      status: "rateLimited",
+      message: t("tooManyRequests", { minutes: limit.retryAfterMinutes }),
     };
 
-  const result = schema.safeParse({
-    email,
-  });
+  const result = createNewsletterSchema(t).safeParse({ email });
 
-  if (!result.success) {
-    return {
-      ...prevState,
-      status: "error",
-      providedEmail: email,
-      errors: z.flattenError(result.error).fieldErrors,
-      serverError: undefined,
-    };
-  }
+  if (!result.success)
+    return { success: false, status: "invalid", message: result.error.issues[0]?.message };
 
   try {
-    const resendData = {
+    const { error } = await resend.contacts.create({
       email: result.data.email,
       unsubscribed: false,
-    };
-
-    const { error } = await resend.contacts.create(resendData);
+    });
 
     if (error) {
-      return {
-        ...prevState,
-        providedEmail: email,
-        errors: null,
-        status: "error",
-        serverError: t("fetchingError"),
-      };
+      console.error("Newsletter subscribe failed", error);
+      return { success: false, status: "error", message: t("fetchingError") };
     }
 
-    return {
-      ...prevState,
-      providedEmail: undefined,
-      errors: null,
-      status: "success",
-      serverError: undefined,
-    };
+    return { success: true, status: "success" };
   } catch (err) {
     console.error("Newsletter subscribe failed", err);
-    return {
-      ...prevState,
-      providedEmail: email,
-      errors: null,
-      status: "error",
-      serverError: t("serverError"),
-    };
+    return { success: false, status: "error", message: t("serverError") };
   }
 }

@@ -18,7 +18,7 @@ import { CalendarCheck } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-import { FormError } from "../../../shared/form/formError";
+import { FormError } from "@/components/shared/form/formError";
 import { checkDateAction, sendContactFormAction } from "@/actions/landing";
 import { ContactFormSuccess } from "./contactFormSuccess";
 import { ContactFormBusy } from "./contactFormBusy";
@@ -137,7 +137,7 @@ export function ContactForm({
         title={t("acknowledgement")}
         btnMessage={t("btnAgain")}
         ref={successForm}
-        handleReset={onSendAgainClick}
+        onReset={onSendAgainClick}
       />
     );
 
@@ -148,7 +148,7 @@ export function ContactForm({
         description={t("busy.description")}
         callBtnMessage={t("busy.callButton")}
         otherDateBtnMessage={t("busy.otherDateButton")}
-        handleOtherDate={() => setStep("date")}
+        onOtherDate={() => setStep("date")}
       />
     );
 

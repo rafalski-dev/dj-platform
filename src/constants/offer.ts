@@ -1,8 +1,9 @@
 import { OfferCardsDataType } from "@/types/offer";
 
-export const initialNumber = 6;
+// features shown before "show more"
+export const VISIBLE_FEATURES_COUNT = 6;
 
-export const iconSize: number = 13;
+export const FEATURE_ICON_SIZE = 13;
 
 export const offerCardsData: OfferCardsDataType[] = [
   {
