@@ -1,6 +1,7 @@
 import { createContext, SetStateAction } from "react";
 
-// A date checked in the hero; checkId grows on every check, so the contact form can remount
+// A date checked in the hero or booked from the chatbot; checkId grows on every check,
+// so the contact form can remount
 export type CheckedDate = { date: Date; status: "free" | "busy"; checkId: number };
 
 export type InquiryContext = {

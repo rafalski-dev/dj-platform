@@ -25,7 +25,7 @@ import { ContactFormBusy } from "./contactFormBusy";
 
 type ContactFormProps = {
   className?: string;
-  // date already checked in the hero – the form starts at details (free) or busy
+  // date already checked in the hero or the chatbot – the form starts at details (free) or busy
   initialDate?: Date;
   initialStep?: ContactFormStep;
   // client panel: filled in from the logged-in account

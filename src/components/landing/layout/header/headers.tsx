@@ -8,7 +8,7 @@ import { buttonVariants } from "@/components/ui/shadcn/button";
 import { LanguageToggle } from "./languageToggle";
 import { cn } from "@/lib/utils";
 
-export function HeaderLandingpage() {
+export function HeaderLanding() {
   return (
     <header className="bg-background/70 border-border fixed top-0 left-0 z-50 w-full border-b backdrop-blur-md">
       <Wrapper>
@@ -28,7 +28,7 @@ export function HeaderLandingpage() {
   );
 }
 
-// The short header of the side pages: logo, back to the main page and the toggles.
+// The short header of the side pages: logo, back to the main page and the language toggle.
 // privacy – fixed with a blurred background (long pages scroll under it);
 // auth – transparent over the login / register background
 export async function HeaderSimple({ variant }: { variant: "privacy" | "auth" }) {

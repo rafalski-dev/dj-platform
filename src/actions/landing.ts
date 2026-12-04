@@ -124,7 +124,7 @@ export async function sendContactFormAction(formData: ContactSchema): Promise<Co
       locale: routing.defaultLocale,
     });
 
-    // Sent from the landing page and from the client panel – so no "website" in it
+    // Sent from the landing page and from the client panel – so the email doesn't say where it came from
     const { error } = await resend.emails.send({
       from: `${siteConfig.name} <contact@rafalski.dev>`,
       to: ["contact@rafalski.dev"],
