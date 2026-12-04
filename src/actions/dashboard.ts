@@ -219,7 +219,7 @@ export async function weddingDetailsAction(eventId: string, formData: WeddingDet
   }
 }
 
-// The client picks add-ons for their own Signature event – until the DJ sends the contract,
+// The client picks add-ons for their own event – until the DJ sends the contract,
 // then the price list on it is fixed. The same rules as the admin form.
 export async function eventAddonsAction(eventId: string, formData: EventAddonsType) {
   const session = await getSession();
@@ -231,7 +231,7 @@ export async function eventAddonsAction(eventId: string, formData: EventAddonsTy
 
   try {
     const event = await db.event.findFirst({
-      where: { id: eventId, package: "Signature", client: { userId: session.user.id } },
+      where: { id: eventId, client: { userId: session.user.id } },
       select: { id: true, contract: { select: { status: true } } },
     });
     if (!event) return { success: false, status: "notFound", message: t("error") };

@@ -5,7 +5,7 @@ import { getEventAddonsToEdit, getSelectedEventOption } from "@/data/dashboard";
 import { redirect } from "@/i18n/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 
-// The add-ons of the Signature event picked in the nav selector
+// The add-ons of the event picked in the nav selector
 export default async function AddonsEdit() {
   const [t, locale, selected] = await Promise.all([
     getTranslations("Dashboard.AddonsEdit"),
@@ -14,7 +14,7 @@ export default async function AddonsEdit() {
   ]);
 
   const data = selected?.kind === "event" ? await getEventAddonsToEdit(selected.id) : null;
-  // not a Signature event (or no event selected) – the page doesn't apply
+  // no event selected (or not the client's) – the page doesn't apply
   if (!data) return redirect({ href: "/dashboard", locale });
 
   const { event, addons } = data;

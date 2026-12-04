@@ -5,12 +5,14 @@ import type { EventDetails } from "@/data/events";
 import { Music2Icon } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getAddonName } from "@/lib/addons";
+import { getPackageTexts } from "@/lib/packages";
 
 const headingStyles = "text-accent-foreground mb-2 font-sans text-[13px] font-semibold uppercase";
 
 export async function EventPackage({ fetchedData }: { fetchedData: EventDetails }) {
   const [t, locale] = await Promise.all([getTranslations("Admin.Events"), getLocale()]);
   const { package: eventPackage, eventAddons, message } = fetchedData;
+  const packageTexts = eventPackage && getPackageTexts(eventPackage, locale);
 
   return (
     <Card size="md">
@@ -25,14 +27,14 @@ export async function EventPackage({ fetchedData }: { fetchedData: EventDetails 
               {t("card.package")}
             </p>
             {/* no package yet on an event created from an inquiry */}
-            {eventPackage ? (
+            {packageTexts ? (
               <>
-                <p className="font-serif text-2xl leading-none">
-                  {t(`Form.package.packages.${eventPackage}.title`)}
-                </p>
-                <p className="text-muted-foreground mt-1 text-[13.5px]">
-                  {t(`Form.package.packages.${eventPackage}.description`)}
-                </p>
+                <p className="font-serif text-2xl leading-none">{packageTexts.name}</p>
+                {packageTexts.description && (
+                  <p className="text-muted-foreground mt-1 text-[13.5px]">
+                    {packageTexts.description}
+                  </p>
+                )}
               </>
             ) : (
               <p className="text-muted-foreground font-serif text-2xl leading-none">

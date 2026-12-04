@@ -68,75 +68,9 @@
     "Offer": {
       "id": "oferta",
       "sectionLabel": "Oferta",
-      "sectionTitle": "Trzy pakiety. Jeden cel — niezapomniana atmosfera.",
+      "sectionTitle": "Pakiety dopasowane do Waszego przyjęcia.",
       "sectionDescription": "Wesela, studniówki, urodziny i wydarzenia firmowe — każda realizacja wygląda inaczej. Dobiorę zakres oprawy do Waszych potrzeb, miejsca i liczby gości.",
-      "cards": {
-        "classic": {
-          "title": "Classic",
-          "description": "Dla kameralnych przyjęć, na których liczą się dobra muzyka, swobodna atmosfera i parkiet pełen gości.",
-          "features": {
-            "sound": "Profesjonalne nagłośnienie sali",
-            "lighting": "Oświetlenie parkietu",
-            "music": "DJ i pełna oprawa muzyczna",
-            "hosting": "Prowadzenie imprezy",
-            "consultation": "Panel do planowania przyjęcia",
-            "welcoming": "Oprawa wejścia Pary Młodej",
-            "entertainment": "Szeroki wachlarz atrakcji",
-            "effects": "Efekty dźwiękowe, świetlne i dymne",
-            "wishes": "Spersonalizowane życzenia i dedykacje",
-            "personalization": "Pełna personalizacja imprezy",
-            "live": "Muzyka oraz śpiew na żywo",
-            "visuals": "Napis LED",
-            "lowFog": "Ciężki dym do pierwszego tańca",
-            "language": "Obsługa imprezy w wielu językach",
-            "djs": "Dwa sety DJ-skie — różne style"
-          }
-        },
-        "premium": {
-          "title": "Premium",
-          "description": "Kompleksowa oprawa przyjęcia — od pierwszego powitania aż po ostatni utwór na parkiecie.",
-          "features": {
-            "sound": "Profesjonalne nagłośnienie sali",
-            "lighting": "Oświetlenie parkietu",
-            "music": "DJ i pełna oprawa muzyczna",
-            "hosting": "Prowadzenie imprezy",
-            "consultation": "Panel do planowania przyjęcia",
-            "welcoming": "Oprawa wejścia Pary Młodej",
-            "entertainment": "Szeroki wachlarz zabaw i atrakcji",
-            "effects": "Efekty dźwiękowe, świetlne i dymne",
-            "wishes": "Spersonalizowane życzenia i dedykacje",
-            "personalization": "Pełna personalizacja imprezy",
-            "live": "Muzyka oraz śpiew na żywo",
-            "visuals": "Napis LED",
-            "lowFog": "Ciężki dym do pierwszego tańca",
-            "language": "Obsługa imprezy w wielu językach",
-            "djs": "Dwa sety DJ-skie — różne style"
-          }
-        },
-        "signature": {
-          "title": "Signature",
-          "description": "Indywidualna oprawa dopracowana do potrzeb klienta — z muzyką na żywo i scenografią świetlną.",
-          "features": {
-            "sound": "Profesjonalne nagłośnienie sali",
-            "lighting": "Oświetlenie parkietu",
-            "music": "DJ i pełna oprawa muzyczna",
-            "hosting": "Prowadzenie imprezy",
-            "consultation": "Panel do planowania przyjęcia",
-            "welcoming": "Oprawa wejścia Pary Młodej",
-            "entertainment": "Szeroki wachlarz zabaw i atrakcji",
-            "effects": "Efekty dźwiękowe, świetlne i dymne",
-            "wishes": "Spersonalizowane życzenia i dedykacje",
-            "personalization": "Pełna personalizacja imprezy",
-            "live": "Muzyka oraz śpiew na żywo",
-            "visuals": "Napis LED",
-            "lowFog": "Ciężki dym do pierwszego tańca",
-            "language": "Obsługa imprezy w wielu językach",
-            "djs": "Dwa sety DJ-skie — różne style"
-          }
-        }
-      },
       "included": "W pakiecie:",
-      "notIncluded": "Poza pakietem:",
       "primaryButton": "Zapytaj o wycenę",
       "mostPopular": "Najpopularniejszy",
       "btnShowMore": "Pokaż więcej",
@@ -1582,6 +1516,7 @@
         "accountDetails": "Konto",
         "businessDetails": "Dane firmy",
         "contractDetails": "Umowa",
+        "packages": "Pakiety",
         "addons": "Dodatki"
       },
       "password": {
@@ -1638,6 +1573,16 @@
         "overtimeRate": {
           "required": "Podaj stawkę za nadgodzinę",
           "validation": "Podaj pełną kwotę w złotych"
+        },
+        "packageName": {
+          "required": "Podaj nazwę pakietu",
+          "tooLong": "Nazwa może mieć maksymalnie 100 znaków"
+        },
+        "packageDescription": {
+          "tooLong": "Opis może mieć maksymalnie 300 znaków"
+        },
+        "packageFeatures": {
+          "tooLong": "Lista może mieć maksymalnie 2000 znaków"
         },
         "addonName": {
           "required": "Podaj nazwę dodatku",
@@ -1909,24 +1854,6 @@
             "package": "Pakiet",
             "addons": "Dodatki",
             "additional": "Dodatkowe informacje"
-          },
-          "required": {
-            "package": "Wybierz pakiet",
-            "addons": "Wybierz co najmniej jeden dodatek do pakietu Signature"
-          },
-          "packages": {
-            "Classic": {
-              "title": "Classic",
-              "description": "Sama usługa DJ-a — nagłośnienie i oświetlenie zapewnia sala."
-            },
-            "Premium": {
-              "title": "Premium",
-              "description": "Kompleksowa oprawa od początku do końca — DJ z pełnym wyposażeniem, profesjonalnym nagłośnieniem i oświetleniem parkietu."
-            },
-            "Signature": {
-              "title": "Signature",
-              "description": "Wszystko z Premium z możliwością wyboru dodatków, np. muzyki na żywo, ciężkiego dymu, napisu LOVE czy zimnych ogni."
-            }
           },
           "message": {
             "label": "Wiadomość",

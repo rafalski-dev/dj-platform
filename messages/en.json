@@ -68,75 +68,9 @@
     "Offer": {
       "id": "offer",
       "sectionLabel": "Offer",
-      "sectionTitle": "Three packages. One goal - your perfect evening.",
+      "sectionTitle": "Packages tailored to your celebration.",
       "sectionDescription": "Weddings, proms, birthdays, corporate events — every celebration. Each package is tailored to your venue and guest count. Write to me for a made-to-measure quote.",
-      "cards": {
-        "classic": {
-          "title": "Classic",
-          "description": "Intimate events where great music and an easy atmosphere matter most.",
-          "features": {
-            "sound": "Professional venue sound",
-            "lighting": "Dancefloor lighting",
-            "music": "Dj & full music coverage",
-            "hosting": "Hosting the event",
-            "consultation": "Online planning panel",
-            "welcoming": "Grand entrance fanfare",
-            "entertainment": "Wide range of entertainment",
-            "effects": "Special sound, lighting and fog effects",
-            "wishes": "Custom wishes and dedications",
-            "personalization": "Full event personalization",
-            "live": "Live music or vocals",
-            "visuals": "LED sign or venue mapping",
-            "lowFog": "Low fog for the first dance",
-            "language": "Multilingual event support",
-            "djs": "Dual DJ sets — different styles"
-          }
-        },
-        "premium": {
-          "title": "Premium",
-          "description": "Complete coverage of the event — from the welcome to the last dance.",
-          "features": {
-            "sound": "Professional venue sound",
-            "lighting": "Dancefloor lighting",
-            "music": "Dj & full music coverage",
-            "hosting": "Hosting the event",
-            "consultation": "Online planning panel",
-            "welcoming": "Grand entrance fanfare",
-            "entertainment": "Wide range of games and entertainment",
-            "effects": "Special sound, lighting and fog effects",
-            "wishes": "Custom wishes and dedications",
-            "personalization": "Full event personalization",
-            "live": "Live music or vocals",
-            "visuals": "LED sign or venue mapping",
-            "lowFog": "Low fog for the first dance",
-            "language": "Multilingual event support",
-            "djs": "Dual DJ sets — different styles"
-          }
-        },
-        "signature": {
-          "title": "Signature",
-          "description": "A full production perfected in every detail — with live musicians and a light-stage design.",
-          "features": {
-            "sound": "Professional venue sound",
-            "lighting": "Dancefloor lighting",
-            "music": "Dj & full music coverage",
-            "hosting": "Hosting the event",
-            "consultation": "Online planning panel",
-            "welcoming": "Grand entrance fanfare",
-            "entertainment": "Wide range of games and entertainment",
-            "effects": "Special sound, lighting and fog effects",
-            "wishes": "Custom wishes and dedications",
-            "personalization": "Full event personalization",
-            "live": "Live music or vocals",
-            "visuals": "LED sign or venue mapping",
-            "lowFog": "Low fog for the first dance",
-            "language": "Multilingual event support",
-            "djs": "Dual DJ sets — different styles"
-          }
-        }
-      },
       "included": "Included:",
-      "notIncluded": "Not included:",
       "primaryButton": "Ask for a quote",
       "mostPopular": "Most popular",
       "btnShowMore": "Show more features",
@@ -1585,6 +1519,7 @@
         "accountDetails": "Account",
         "businessDetails": "Business details",
         "contractDetails": "Contract",
+        "packages": "Packages",
         "addons": "Add-ons"
       },
       "password": {
@@ -1641,6 +1576,16 @@
         "overtimeRate": {
           "required": "Enter the overtime rate",
           "validation": "Enter a whole amount in PLN"
+        },
+        "packageName": {
+          "required": "Enter the package name",
+          "tooLong": "The name can have up to 100 characters"
+        },
+        "packageDescription": {
+          "tooLong": "The description can have up to 300 characters"
+        },
+        "packageFeatures": {
+          "tooLong": "The list can have up to 2000 characters"
         },
         "addonName": {
           "required": "Enter the add-on name",
@@ -2200,24 +2145,6 @@
             "package": "Package",
             "addons": "Add-ons",
             "additional": "Additional information"
-          },
-          "required": {
-            "package": "Select a package",
-            "addons": "Select at least one add-on for the Signature package"
-          },
-          "packages": {
-            "Classic": {
-              "title": "Classic",
-              "description": "DJ service only — the venue provides its own sound system and lighting."
-            },
-            "Premium": {
-              "title": "Premium",
-              "description": "Comprehensive coverage from start to finish — DJ with full equipment, professional sound and dancefloor lighting."
-            },
-            "Signature": {
-              "title": "Signature",
-              "description": "Everything in Premium, with the option to choose add-ons such as live music, low fog, a LOVE sign or cold sparks."
-            }
           },
           "message": {
             "label": "Message",

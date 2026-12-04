@@ -25,7 +25,6 @@ export const getClientEventOptions = cache(async () => {
         date: true,
         status: true,
         place: true,
-        package: true,
       },
       orderBy: { date: "asc" },
     }),
@@ -126,15 +125,15 @@ export async function getWeddingDetailsToEdit(eventId: string) {
   });
 }
 
-// The selected Signature event's add-ons for the client's Add-ons page – checked against the user.
-// null for another package (add-ons come only with Signature).
+// The selected event's add-ons for the client's Add-ons page – checked against the user.
+// null when the event isn't the client's.
 export async function getEventAddonsToEdit(eventId: string) {
   const session = await getSession();
   if (!session) return null;
 
   const [event, addons] = await Promise.all([
     db.event.findFirst({
-      where: { id: eventId, package: "Signature", client: { userId: session.user.id } },
+      where: { id: eventId, client: { userId: session.user.id } },
       select: {
         id: true,
         contract: { select: { status: true } },
@@ -172,7 +171,7 @@ export async function getContractDetails(eventId: string) {
       endsAt: true,
       place: true,
       address: true,
-      package: true,
+      package: { select: { namePl: true, nameEn: true } },
       eventAddons: {
         select: { id: true, addon: { select: { namePl: true, nameEn: true } } },
         orderBy: { addon: { createdAt: "asc" } },

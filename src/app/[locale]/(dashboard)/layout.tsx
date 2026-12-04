@@ -19,7 +19,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const selected = await getSelectedEventOption();
   const hasEvent = selected?.kind === "event";
   const isWedding = hasEvent && selected.type === "Wedding";
-  const isSignature = hasEvent && selected.package === "Signature";
 
   return (
     <>
@@ -31,7 +30,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
               eventSelector={<EventSelector />}
               hasEvent={hasEvent}
               isWedding={isWedding}
-              isSignature={isSignature}
             />
             <LogoutButton />
           </aside>

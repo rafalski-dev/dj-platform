@@ -2,79 +2,62 @@
 
 import { Button } from "@/components/ui/shadcn/button";
 import { FEATURE_ICON_SIZE, VISIBLE_FEATURES_COUNT } from "@/constants/offer";
-import { CheckIcon, ChevronDown, ChevronUp, X } from "lucide-react";
+import { CheckIcon, ChevronDown, ChevronUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { FeatureItem } from "@/types/offer";
 
 type OfferCardFeatureListProps = {
-  cardNameKey: string;
-  featuresList: FeatureItem[];
+  features: string[];
+  // the wide card (only package) – two columns from lg
+  isWide?: boolean;
 };
 
-export function OfferCardFeatureList({ cardNameKey, featuresList }: OfferCardFeatureListProps) {
-  const [numberOfItems, setNumberOfItems] = useState(VISIBLE_FEATURES_COUNT);
+export function OfferCardFeatureList({ features, isWide = false }: OfferCardFeatureListProps) {
+  const [isExpanded, setIsExpanded] = useState(false);
   const t = useTranslations("LandingPage.Offer");
+  const hasMore = features.length > VISIBLE_FEATURES_COUNT;
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <ul className="flex w-full flex-col">
-        {featuresList.slice(0, numberOfItems).map(({ featureNameKey, active }) => {
-          return (
-            <li
-              key={featureNameKey}
-              className="border-border flex items-center gap-3 border-t py-3"
-            >
-              <span className="sr-only">{t(active ? "included" : "notIncluded")}</span>
-              <span
-                className={cn(
-                  "rounded-full p-1",
-                  active
-                    ? "text-accent-foreground bg-popover-foreground/30"
-                    : "text-accent-foreground/30 bg-popover-foreground/15",
-                )}
-              >
-                {active ? <CheckIcon size={FEATURE_ICON_SIZE} /> : <X size={FEATURE_ICON_SIZE} />}
+      <ul
+        aria-label={t("included")}
+        className={cn("flex w-full flex-col", isWide && "lg:grid lg:grid-cols-2 lg:gap-x-8")}
+      >
+        {(isExpanded ? features : features.slice(0, VISIBLE_FEATURES_COUNT)).map(
+          (feature, index) => (
+            <li key={index} className="border-border flex items-center gap-3 border-t py-3">
+              <span className="text-accent-foreground bg-popover-foreground/30 rounded-full p-1">
+                <CheckIcon size={FEATURE_ICON_SIZE} />
               </span>
-              <span
-                className={cn(
-                  "text-[14px] font-extralight tracking-wide",
-                  active ? "text-foreground/90" : "text-accent/40",
-                )}
-              >
-                {t(`cards.${cardNameKey}.features.${featureNameKey}`)}
+              <span className="text-foreground/90 text-[14px] font-extralight tracking-wide">
+                {feature}
               </span>
             </li>
-          );
-        })}
+          ),
+        )}
       </ul>
 
-      <Button
-        onClick={() =>
-          setNumberOfItems((prev) => {
-            if (prev === VISIBLE_FEATURES_COUNT) {
-              return featuresList.length;
-            }
-            return VISIBLE_FEATURES_COUNT;
-          })
-        }
-        variant="ghost"
-        size="xs"
-        className="text-accent-foreground hover:text-accent-foreground/85 w-fit"
-      >
-        {numberOfItems === VISIBLE_FEATURES_COUNT ? (
-          <>
-            {t("btnShowMore")}
-            <ChevronDown />
-          </>
-        ) : (
-          <>
-            {t("btnShowLess")}
-            <ChevronUp />
-          </>
-        )}
-      </Button>
+      {hasMore && (
+        <Button
+          onClick={() => setIsExpanded((prev) => !prev)}
+          variant="ghost"
+          size="xs"
+          className="text-accent-foreground hover:text-accent-foreground/85 w-fit"
+        >
+          {isExpanded ? (
+            <>
+              {t("btnShowLess")}
+              <ChevronUp />
+            </>
+          ) : (
+            <>
+              {t("btnShowMore")}
+              <ChevronDown />
+            </>
+          )}
+        </Button>
+      )}
     </div>
   );
 }

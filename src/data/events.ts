@@ -25,7 +25,10 @@ export async function getPaginatedEvents(limit: number, page: number, query?: st
 
   const events = await db.event.findMany({
     where: checkEventsWhere(query),
-    include: { client: { select: { name: true } } },
+    include: {
+      client: { select: { name: true } },
+      package: { select: { namePl: true, nameEn: true } },
+    },
     omit: {
       message: true,
       updatedAt: true,
@@ -52,6 +55,7 @@ export async function getEventDetails(eventId: string) {
     include: {
       client: { select: { id: true, name: true, clientType: true, email: true, phone: true } },
       wedding: true,
+      package: { select: { namePl: true, nameEn: true, descriptionPl: true, descriptionEn: true } },
       contract: { select: { id: true, number: true, contractNumber: true, createdAt: true } },
       playlist: { select: { id: true, _count: { select: { songs: true } } } },
       eventAddons: {

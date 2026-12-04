@@ -29,13 +29,15 @@ import {
 } from "@/components/ui/shadcn/alert-dialog";
 import { useRouter } from "@/i18n/navigation";
 import type { AddonItem } from "@/data/addons";
+import type { PackageItem } from "@/data/packages";
 
 type CreateEventFormProps = {
   clientsList: Pick<Client, "id" | "name">[];
   addonsList: AddonItem[];
+  packagesList: PackageItem[];
 };
 
-export function CreateEventForm({ clientsList, addonsList }: CreateEventFormProps) {
+export function CreateEventForm({ clientsList, addonsList, packagesList }: CreateEventFormProps) {
   const t = useTranslations("Admin.Events.Form");
 
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -72,7 +74,12 @@ export function CreateEventForm({ clientsList, addonsList }: CreateEventFormProp
         ceremonyAddress: "",
         ceremonyAtVenue: false,
       },
-      package: { addons: [], message: "" },
+      // the only package is picked up front – with more the DJ chooses
+      package: {
+        packageId: packagesList.length === 1 ? packagesList[0].id : "",
+        addons: [],
+        message: "",
+      },
     },
   });
   const {
@@ -150,8 +157,12 @@ export function CreateEventForm({ clientsList, addonsList }: CreateEventFormProp
             {currentStep === 1 && <EventTypeStep />}
             {currentStep === 2 && <BasicsStep clientsList={clientsList} />}
             {currentStep === 3 && <DateAndPlaceStep />}
-            {currentStep === 4 && <PackageStep addonsList={addonsList} />}
-            {currentStep === 5 && <SummaryStep addonsList={addonsList} />}
+            {currentStep === 4 && (
+              <PackageStep addonsList={addonsList} packagesList={packagesList} />
+            )}
+            {currentStep === 5 && (
+              <SummaryStep addonsList={addonsList} packagesList={packagesList} />
+            )}
           </form>
         </div>
       </FormProvider>

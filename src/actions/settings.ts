@@ -5,6 +5,8 @@ import { db } from "@/lib/db";
 import { formatZodErrors } from "@/lib/utils";
 import {
   addonSchema,
+  packageSchema,
+  PackageDetailsType,
   AddonDetailsType,
   accountDetailsSchema,
   AccountDetailsType,
@@ -237,6 +239,137 @@ export async function deleteAddonAction(addonId: string) {
     revalidatePath("/[locale]/admin/settings/addons", "page");
 
     return { success: true, status: "success", message: "Add-on deleted" };
+  } catch (error) {
+    console.error(error);
+    return {
+      success: false,
+      status: "error",
+      message: "Something went wrong. Please try again.",
+    };
+  }
+}
+
+// The form's strings → the database row: one feature per line, empty texts as null
+function toPackageData(data: PackageDetailsType) {
+  const toList = (text: string) =>
+    text
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
+
+  return {
+    namePl: data.namePl,
+    nameEn: data.nameEn || null,
+    descriptionPl: data.descriptionPl || null,
+    descriptionEn: data.descriptionEn || null,
+    featuresPl: toList(data.featuresPl),
+    featuresEn: toList(data.featuresEn),
+    isFeatured: data.isFeatured,
+  };
+}
+
+export async function createPackageAction(formData: PackageDetailsType) {
+  await adminCheck();
+  const t = await getTranslations("Admin.Settings");
+
+  const schema = packageSchema(t);
+  const result = schema.safeParse(formData);
+
+  if (!result.success) {
+    return {
+      success: false,
+      status: "invalid",
+      message: "Check the package details and try again.",
+      errors: formatZodErrors(result.error),
+    };
+  }
+
+  try {
+    const data = toPackageData(result.data);
+
+    await db.$transaction(async (tx) => {
+      // only one package has the "most popular" badge
+      if (data.isFeatured) await tx.package.updateMany({ data: { isFeatured: false } });
+      await tx.package.create({ data });
+    });
+    revalidatePath("/[locale]/admin/settings/packages", "page");
+
+    return { success: true, status: "success", message: "Package added" };
+  } catch (error) {
+    console.error(error);
+    return {
+      success: false,
+      status: "error",
+      message: "Something went wrong. Please try again.",
+    };
+  }
+}
+
+// Events point at this row, so a change shows in every event and on the landing page
+export async function updatePackageAction(packageId: string, formData: PackageDetailsType) {
+  await adminCheck();
+  const t = await getTranslations("Admin.Settings");
+
+  const schema = packageSchema(t);
+  const result = schema.safeParse(formData);
+
+  if (!result.success) {
+    return {
+      success: false,
+      status: "invalid",
+      message: "Check the package details and try again.",
+      errors: formatZodErrors(result.error),
+    };
+  }
+
+  try {
+    const data = toPackageData(result.data);
+
+    const count = await db.$transaction(async (tx) => {
+      if (data.isFeatured) {
+        await tx.package.updateMany({
+          where: { id: { not: packageId } },
+          data: { isFeatured: false },
+        });
+      }
+      return (await tx.package.updateMany({ where: { id: packageId }, data })).count;
+    });
+    if (count === 0)
+      return { success: false, status: "notFound", message: "This package no longer exists." };
+
+    revalidatePath("/[locale]/admin/settings/packages", "page");
+
+    return { success: true, status: "success", message: "Package saved" };
+  } catch (error) {
+    console.error(error);
+    return {
+      success: false,
+      status: "error",
+      message: "Something went wrong. Please try again.",
+    };
+  }
+}
+
+export async function deletePackageAction(packageId: string) {
+  await adminCheck();
+
+  try {
+    // events keep their package (onDelete: Restrict), so a used package can't be deleted
+    const usedIn = await db.event.count({ where: { packageId } });
+    if (usedIn > 0)
+      return {
+        success: false,
+        status: "inUse",
+        message: `This package is used in ${usedIn} ${usedIn === 1 ? "event" : "events"}, so it can't be deleted.`,
+      };
+
+    const { count } = await db.package.deleteMany({ where: { id: packageId } });
+    if (count === 0)
+      return { success: false, status: "notFound", message: "This package no longer exists." };
+
+    revalidatePath("/[locale]/admin/settings/packages", "page");
+
+    return { success: true, status: "success", message: "Package deleted" };
   } catch (error) {
     console.error(error);
     return {

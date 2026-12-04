@@ -145,3 +145,32 @@ export function addonSchema(t: SettingsTranslator) {
 }
 
 export type AddonDetailsType = z.infer<ReturnType<typeof addonSchema>>;
+
+export function packageSchema(t: SettingsTranslator) {
+  return z.object({
+    namePl: z
+      .string()
+      .trim()
+      .min(1, { error: t("fields.packageName.required") })
+      .max(100, { error: t("fields.packageName.tooLong") }),
+    // optional – the Polish texts are shown on the English site when these are empty
+    nameEn: z
+      .string()
+      .trim()
+      .max(100, { error: t("fields.packageName.tooLong") }),
+    descriptionPl: z
+      .string()
+      .trim()
+      .max(300, { error: t("fields.packageDescription.tooLong") }),
+    descriptionEn: z
+      .string()
+      .trim()
+      .max(300, { error: t("fields.packageDescription.tooLong") }),
+    // one item per line – the action splits them into a list
+    featuresPl: z.string().max(2000, { error: t("fields.packageFeatures.tooLong") }),
+    featuresEn: z.string().max(2000, { error: t("fields.packageFeatures.tooLong") }),
+    isFeatured: z.boolean(),
+  });
+}
+
+export type PackageDetailsType = z.infer<ReturnType<typeof packageSchema>>;

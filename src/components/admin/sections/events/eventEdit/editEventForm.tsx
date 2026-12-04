@@ -11,6 +11,7 @@ import { editEventAction } from "@/actions/events";
 import type { EventToEdit } from "@/data/events";
 import { useRouter } from "@/i18n/navigation";
 import type { AddonItem } from "@/data/addons";
+import type { PackageItem } from "@/data/packages";
 import { toWarsawTime } from "@/lib/utils";
 import { Spinner } from "@/components/ui/shadcn/spinner";
 import { toast } from "@/components/ui/shadcn/toast";
@@ -37,6 +38,7 @@ type EditEventFormProps = {
   fetchedData: EventToEdit;
   clientsList: Pick<Client, "id" | "name">[];
   addonsList: AddonItem[];
+  packagesList: PackageItem[];
 };
 
 // The event date is stored as a calendar day (UTC midnight) – turn it into a local Date for the picker.
@@ -49,7 +51,12 @@ function toWarsawDay(date: Date) {
   return new Date(warsaw.getFullYear(), warsaw.getMonth(), warsaw.getDate());
 }
 
-export function EditEventForm({ fetchedData, clientsList, addonsList }: EditEventFormProps) {
+export function EditEventForm({
+  fetchedData,
+  clientsList,
+  addonsList,
+  packagesList,
+}: EditEventFormProps) {
   const t = useTranslations("Admin.Events.Form");
   const tEdit = useTranslations("Admin.Events.Edit");
 
@@ -96,7 +103,7 @@ export function EditEventForm({ fetchedData, clientsList, addonsList }: EditEven
         ceremonyAtVenue: wedding?.ceremonyAtVenue ?? false,
       },
       package: {
-        eventPackage: fetchedData.package ?? undefined,
+        packageId: fetchedData.packageId ?? "",
         addons: fetchedData.eventAddons.map((row) => row.addonId),
         message: fetchedData.message ?? "",
       },
@@ -187,8 +194,12 @@ export function EditEventForm({ fetchedData, clientsList, addonsList }: EditEven
             {currentStep === 1 && <EventTypeStep />}
             {currentStep === 2 && <BasicsStep clientsList={clientsList} />}
             {currentStep === 3 && <DateAndPlaceStep />}
-            {currentStep === 4 && <PackageStep addonsList={addonsList} />}
-            {currentStep === 5 && <SummaryStep addonsList={addonsList} />}
+            {currentStep === 4 && (
+              <PackageStep addonsList={addonsList} packagesList={packagesList} />
+            )}
+            {currentStep === 5 && (
+              <SummaryStep addonsList={addonsList} packagesList={packagesList} />
+            )}
           </form>
         </div>
       </FormProvider>

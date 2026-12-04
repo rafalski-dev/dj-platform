@@ -1,12 +1,11 @@
 import type { useTranslations } from "next-intl";
 import z from "zod";
-import { EventType, Package, WeddingKind } from "../../generated";
+import { EventType, WeddingKind } from "../../generated";
 
 type CreateEventTranslator = ReturnType<typeof useTranslations<"Admin.Events.Form">>;
 
 export function createEventSchema(t: CreateEventTranslator) {
   const type = Object.values(EventType);
-  const eventPackage = Object.values(Package);
   const weddingKind = Object.values(WeddingKind);
 
   return z
@@ -97,22 +96,13 @@ export function createEventSchema(t: CreateEventTranslator) {
           },
           { when: () => true },
         ),
-      package: z
-        .object({
-          eventPackage: z.enum(eventPackage, t("package.required.package")),
-          // ids from the addons table (Settings → Add-ons)
-          addons: z.array(z.string()),
-          message: z.string().max(2000, t("package.message.max")),
-        })
-        .superRefine((data, ctx) => {
-          if (data.eventPackage === "Signature" && data.addons.length === 0) {
-            ctx.addIssue({
-              code: "custom",
-              path: ["addons"],
-              message: t("package.required.addons"),
-            });
-          }
-        }),
+      package: z.object({
+        // a package from Settings → Packages, "" – none picked (yet)
+        packageId: z.string(),
+        // ids from the addons table (Settings → Add-ons)
+        addons: z.array(z.string()),
+        message: z.string().max(2000, t("package.message.max")),
+      }),
     })
     .superRefine(
       (data, ctx) => {
