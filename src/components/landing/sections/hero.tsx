@@ -74,8 +74,10 @@ export async function Hero() {
                   })}
               </div>
               <div className="text-popover-foreground flex gap-1">
-                {t("Hero.rating")} 4.8/5 <span className="hidden md:inline">{t("Hero.and")}</span>
-                <span className="text-foreground/85 ml-1">380+</span>
+                {/* same numbers as the About stats – changed in one place */}
+                {t("Hero.rating")} {t("About.stats.feedback.number")}{" "}
+                <span className="hidden md:inline">{t("Hero.and")}</span>
+                <span className="text-foreground/85 ml-1">{t("About.stats.events.number")}</span>
                 {t("Hero.events")}
               </div>
             </div>
