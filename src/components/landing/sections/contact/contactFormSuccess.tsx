@@ -23,7 +23,7 @@ export function ContactFormSuccess({
     <ContactFormStatus
       ref={ref}
       icon={<Check size={30} />}
-      iconClassName="border-success-border bg-success-bg text-success-text"
+      iconClassName="border-success/15 bg-success/5 text-success/80"
       title={title}
       description={message}
     >

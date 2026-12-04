@@ -183,8 +183,8 @@ export function ContactForm({
             </>
           ) : (
             <>
-              <div className="border-success-border bg-success-bg flex items-center justify-between gap-3 rounded-lg border px-4 py-3">
-                <p className="text-success-text flex items-center gap-2 text-sm">
+              <div className="border-success/15 bg-success/5 flex items-center justify-between gap-3 rounded-lg border px-4 py-3">
+                <p className="text-success/80 flex items-center gap-2 text-sm">
                   <CalendarCheck size={18} className="shrink-0" />
                   {t("dateStep.free", {
                     // short, numbers only (12.09.2026)
