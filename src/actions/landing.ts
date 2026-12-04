@@ -1,7 +1,7 @@
 "use server";
 
 import { EmailTemplate } from "@/templates/emails/emailTemplate";
-import { resend } from "@/lib/resend";
+import { resend, sendEmail } from "@/lib/resend";
 import { eventTypeKeys } from "@/constants/contact";
 import { isDateAvailable } from "@/data/events";
 import { siteConfig } from "@/config/site";
@@ -125,7 +125,7 @@ export async function sendContactFormAction(formData: ContactSchema): Promise<Co
     });
 
     // Sent from the landing page and from the client panel – so the email doesn't say where it came from
-    const { error } = await resend.emails.send({
+    const { error } = await sendEmail({
       from: `${siteConfig.name} <contact@rafalski.dev>`,
       to: ["contact@rafalski.dev"],
       replyTo: validatedFormData.email,

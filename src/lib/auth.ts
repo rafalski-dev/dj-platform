@@ -1,9 +1,12 @@
 import { betterAuth } from "better-auth";
+import { APIError, createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
+import { nextCookies } from "better-auth/next-js";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { db } from "./db";
-import { resend } from "./resend";
+import { sendEmail } from "./resend";
 import { linkClientAccount } from "./linkClientAccount";
 import { siteConfig } from "@/config/site";
+import { IS_DEMO_MODE } from "@/constants/demo";
 import { ForeignUserTemplate } from "@/templates/emails/foreignUserTemplate";
 import { ResetPasswordTemplate } from "@/templates/emails/resetPasswordTemplate";
 import { VerifyEmailTemplate } from "@/templates/emails/verifyEmailTemplate";
@@ -13,6 +16,9 @@ import { routing } from "@/i18n/routing";
 import { render } from "@react-email/render";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
+
+// Demo accounts are shared by everyone who opens the demo – one visitor can't lock the others out
+const DEMO_LOCKED_PATHS = ["/change-password", "/change-email"];
 
 function getLocaleFromRequest(request?: Request) {
   const referer = request?.headers.get("referer");
@@ -41,6 +47,20 @@ export const auth = betterAuth({
   database: prismaAdapter(db, {
     provider: "postgresql",
   }),
+
+  hooks: {
+    before: createAuthMiddleware(async (ctx) => {
+      if (!DEMO_LOCKED_PATHS.includes(ctx.path)) return;
+
+      const session = await getSessionFromCtx<{ isDemo?: boolean }>(ctx);
+      if (session?.user.isDemo) {
+        throw new APIError("FORBIDDEN", {
+          code: "DEMO_ACCOUNT_LOCKED",
+          message: "Demo accounts can't change their password or email",
+        });
+      }
+    }),
+  },
 
   // Link the account with the client record of the same, verified email:
   // create → Google sign-up (email already verified), update → email just verified
@@ -73,7 +93,7 @@ export const auth = betterAuth({
           },
         });
 
-        const { error } = await resend.emails.send({
+        const { error } = await sendEmail({
           from: `${siteConfig.name} <contact@rafalski.dev>`,
           to: user.email,
           subject: t("subject"),
@@ -93,13 +113,20 @@ export const auth = betterAuth({
         defaultValue: "User",
         input: false,
       },
+      isDemo: {
+        type: "boolean",
+        required: false,
+        defaultValue: false,
+        input: false,
+      },
     },
   },
 
   emailAndPassword: {
     enabled: true,
     autoSignIn: false,
-    requireEmailVerification: true,
+    // the demo sends no emails, so a new account there can sign in without the link
+    requireEmailVerification: !IS_DEMO_MODE,
     revokeSessionsOnPasswordReset: true,
     onExistingUserSignUp: async ({ user }, request) => {
       const locale = getLocaleFromRequest(request);
@@ -121,7 +148,7 @@ export const auth = betterAuth({
         footnote: t("ignore"),
       });
 
-      const { error } = await resend.emails.send({
+      const { error } = await sendEmail({
         from: `${siteConfig.name} <contact@rafalski.dev>`,
         to: user.email,
         subject: t("subject"),
@@ -152,7 +179,7 @@ export const auth = betterAuth({
         },
       });
 
-      const { error } = await resend.emails.send({
+      const { error } = await sendEmail({
         from: `${siteConfig.name} <contact@rafalski.dev>`,
         to: user.email,
         subject: t("subject"),
@@ -182,7 +209,7 @@ export const auth = betterAuth({
         },
       });
 
-      const { error } = await resend.emails.send({
+      const { error } = await sendEmail({
         from: `${siteConfig.name} <contact@rafalski.dev>`,
         to: user.email,
         subject: t("subject"),
@@ -220,7 +247,7 @@ export const auth = betterAuth({
         },
       });
 
-      const { error } = await resend.emails.send({
+      const { error } = await sendEmail({
         from: `${siteConfig.name} <contact@rafalski.dev>`,
         to: user.email,
         subject: t("subject"),
@@ -233,4 +260,7 @@ export const auth = betterAuth({
       }
     },
   },
+
+  // lets a server action set the session cookie (demo sign-in) – must be the last plugin
+  plugins: [nextCookies()],
 });

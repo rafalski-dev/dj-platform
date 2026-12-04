@@ -41,6 +41,11 @@ export function AccountPasswordDetails() {
       return;
     }
 
+    if (error?.code === "DEMO_ACCOUNT_LOCKED") {
+      toast.add({ type: "error", title: t("password.demoLocked") });
+      return;
+    }
+
     if (error) {
       toast.add({ type: "error", title: t("password.error") });
       return;
