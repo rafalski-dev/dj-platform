@@ -1,6 +1,7 @@
 "use server";
 
 import { siteConfig } from "@/config/site";
+import { IS_DEMO_MODE } from "@/constants/demo";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { adminCheck } from "@/lib/auth-helpers";
@@ -83,6 +84,7 @@ export async function acceptInquiryAction(inquiryId: string) {
 
       // The client may already have an account (signed up before the inquiry).
       // Verified → link now; not verified → linked by the auth hook after verification.
+      // The demo has no verification emails, so there it links right away.
       const user = client.userId
         ? null
         : await tx.user.findUnique({
@@ -90,7 +92,7 @@ export async function acceptInquiryAction(inquiryId: string) {
             select: { id: true, emailVerified: true, role: true, client: { select: { id: true } } },
           });
 
-      if (user?.emailVerified && user.role !== "Admin" && !user.client)
+      if (user && (user.emailVerified || IS_DEMO_MODE) && user.role !== "Admin" && !user.client)
         await tx.client.update({ where: { id: client.id }, data: { userId: user.id } });
 
       return { eventId: event.id, inquiry, hasAccount: Boolean(client.userId || user) };
