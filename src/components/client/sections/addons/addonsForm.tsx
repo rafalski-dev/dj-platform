@@ -2,7 +2,6 @@
 
 import { eventAddonsAction } from "@/actions/dashboard";
 import { GeneralCardHeader } from "@/components/admin/shared/generalCardHeader";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/shadcn/alert";
 import { Button } from "@/components/ui/shadcn/button";
 import { Card, CardContent } from "@/components/ui/shadcn/card";
 import { Checkbox } from "@/components/ui/shadcn/checkbox";
@@ -13,7 +12,7 @@ import type { AddonItem } from "@/data/addons";
 import { useRouter } from "@/i18n/navigation";
 import { getAddonName } from "@/lib/addons";
 import { EventAddonsType } from "@/validation/dashboard";
-import { LockIcon, SparklesIcon } from "lucide-react";
+import { SparklesIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useController, useForm, useWatch } from "react-hook-form";
 
@@ -21,13 +20,11 @@ type AddonsFormProps = {
   eventId: string;
   // price – the booked one for a booked add-on, today's for the rest
   addonsList: AddonItem[];
-  // the contract is sent – the add-ons are only shown
-  isLocked: boolean;
   defaultValues: EventAddonsType;
 };
 
-// The client checks the add-ons they want – after saving, back to the overview
-export function AddonsForm({ eventId, addonsList, isLocked, defaultValues }: AddonsFormProps) {
+// The client checks the add-ons they want, any time – after saving, back to the overview
+export function AddonsForm({ eventId, addonsList, defaultValues }: AddonsFormProps) {
   const t = useTranslations("Dashboard.AddonsEdit");
   const locale = useLocale();
   const { push } = useRouter();
@@ -62,15 +59,6 @@ export function AddonsForm({ eventId, addonsList, isLocked, defaultValues }: Add
 
   return (
     <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex w-full flex-col gap-5">
-      {isLocked && (
-        // same look as the overview alert
-        <Alert className="border-accent/30 bg-accent/5 text-accent-foreground rounded-xl px-4 py-3">
-          <LockIcon />
-          <AlertTitle>{t("locked.title")}</AlertTitle>
-          <AlertDescription>{t("locked.description")}</AlertDescription>
-        </Alert>
-      )}
-
       <Card size="sm">
         <GeneralCardHeader title={t("cardTitle")} icon={<SparklesIcon />} />
         <CardContent className="flex flex-col gap-3">
@@ -99,7 +87,6 @@ export function AddonsForm({ eventId, addonsList, isLocked, defaultValues }: Add
                     <Checkbox
                       id={addon.id}
                       name={field.name}
-                      disabled={isLocked}
                       checked={field.value.includes(addon.id)}
                       onCheckedChange={(checked) => onCheckedChange(addon.id, checked)}
                     />
@@ -118,18 +105,16 @@ export function AddonsForm({ eventId, addonsList, isLocked, defaultValues }: Add
         </CardContent>
       </Card>
 
-      {!isLocked && (
-        <Button type="submit" className="self-end" disabled={isSubmitting || !isDirty}>
-          {isSubmitting ? (
-            <>
-              <Spinner />
-              {t("saving")}
-            </>
-          ) : (
-            t("save")
-          )}
-        </Button>
-      )}
+      <Button type="submit" className="self-end" disabled={isSubmitting || !isDirty}>
+        {isSubmitting ? (
+          <>
+            <Spinner />
+            {t("saving")}
+          </>
+        ) : (
+          t("save")
+        )}
+      </Button>
     </form>
   );
 }
