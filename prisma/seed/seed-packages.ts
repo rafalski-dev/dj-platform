@@ -1,7 +1,7 @@
 import { db } from "@/lib/db";
 import { Prisma } from "../../generated";
 
-// The packages shown on the landing page – run before seed-events.ts (events find them by namePl)
+// The package shown on the landing page (one for now – the demo shows the wide single card) – run before seed-events.ts (events find them by namePl)
 const packagesData: Prisma.PackageCreateInput[] = [
   {
     namePl: "Classic",
@@ -25,86 +25,15 @@ const packagesData: Prisma.PackageCreateInput[] = [
     ],
     isFeatured: false,
   },
-  {
-    namePl: "Premium",
-    nameEn: "Premium",
-    descriptionPl:
-      "Kompleksowa oprawa przyjęcia — od pierwszego powitania aż po ostatni utwór na parkiecie.",
-    descriptionEn: "Complete coverage of the event — from the welcome to the last dance.",
-    featuresPl: [
-      "Profesjonalne nagłośnienie sali",
-      "Oświetlenie parkietu",
-      "DJ i pełna oprawa muzyczna",
-      "Prowadzenie imprezy",
-      "Panel do planowania przyjęcia",
-      "Oprawa wejścia Pary Młodej",
-      "Szeroki wachlarz zabaw i atrakcji",
-      "Efekty dźwiękowe, świetlne i dymne",
-      "Spersonalizowane życzenia i dedykacje",
-      "Pełna personalizacja imprezy",
-    ],
-    featuresEn: [
-      "Professional venue sound",
-      "Dancefloor lighting",
-      "Dj & full music coverage",
-      "Hosting the event",
-      "Online planning panel",
-      "Grand entrance fanfare",
-      "Wide range of games and entertainment",
-      "Special sound, lighting and fog effects",
-      "Custom wishes and dedications",
-      "Full event personalization",
-    ],
-    isFeatured: true,
-  },
-  {
-    namePl: "Signature",
-    nameEn: "Signature",
-    descriptionPl:
-      "Indywidualna oprawa dopracowana do potrzeb klienta — z muzyką na żywo i scenografią świetlną.",
-    descriptionEn:
-      "A full production perfected in every detail — with live musicians and a light-stage design.",
-    featuresPl: [
-      "Profesjonalne nagłośnienie sali",
-      "Oświetlenie parkietu",
-      "DJ i pełna oprawa muzyczna",
-      "Prowadzenie imprezy",
-      "Panel do planowania przyjęcia",
-      "Oprawa wejścia Pary Młodej",
-      "Szeroki wachlarz zabaw i atrakcji",
-      "Efekty dźwiękowe, świetlne i dymne",
-      "Spersonalizowane życzenia i dedykacje",
-      "Pełna personalizacja imprezy",
-      "Muzyka oraz śpiew na żywo",
-      "Napis LED",
-      "Ciężki dym do pierwszego tańca",
-      "Obsługa imprezy w wielu językach",
-      "Dwa sety DJ-skie — różne style",
-    ],
-    featuresEn: [
-      "Professional venue sound",
-      "Dancefloor lighting",
-      "Dj & full music coverage",
-      "Hosting the event",
-      "Online planning panel",
-      "Grand entrance fanfare",
-      "Wide range of games and entertainment",
-      "Special sound, lighting and fog effects",
-      "Custom wishes and dedications",
-      "Full event personalization",
-      "Live music or vocals",
-      "LED sign or venue mapping",
-      "Low fog for the first dance",
-      "Multilingual event support",
-      "Dual DJ sets — different styles",
-    ],
-    isFeatured: false,
-  },
 ];
 
 async function seedPackages() {
-  if (!process.env.DATABASE_URL?.includes("localhost")) {
-    throw new Error("Process can't be run on production");
+  // only the local database, or any database when it is the demo (NEXT_PUBLIC_DEMO_MODE)
+  if (
+    !process.env.DATABASE_URL?.includes("localhost") &&
+    process.env.NEXT_PUBLIC_DEMO_MODE !== "true"
+  ) {
+    throw new Error("Seeds run only on localhost or in the demo");
   }
 
   // a package used by an event can't be deleted (onDelete: Restrict), so the links go first

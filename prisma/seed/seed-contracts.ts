@@ -1,8 +1,12 @@
 import { db } from "@/lib/db";
 
 export async function seedContracts() {
-  if (!process.env.DATABASE_URL?.includes("localhost")) {
-    throw new Error("Process can't be run on production");
+  // only the local database, or any database when it is the demo (NEXT_PUBLIC_DEMO_MODE)
+  if (
+    !process.env.DATABASE_URL?.includes("localhost") &&
+    process.env.NEXT_PUBLIC_DEMO_MODE !== "true"
+  ) {
+    throw new Error("Seeds run only on localhost or in the demo");
   }
   const allEvents = await db.event.findMany({ select: { id: true, clientId: true } });
 
