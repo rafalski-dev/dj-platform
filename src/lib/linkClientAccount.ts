@@ -1,14 +1,16 @@
 import "server-only";
 
+import { IS_DEMO_MODE } from "@/constants/demo";
 import { db } from "@/lib/db";
 
 type AuthUser = { id: string; email: string; emailVerified: boolean; role?: string | null };
 
 // Connects a client record (created by the DJ, e.g. from an accepted inquiry) with the account
 // that has the same email. Only a VERIFIED email – otherwise anyone could sign up with
-// someone else's address and see their event.
+// someone else's address and see their event. The demo sends no verification emails
+// and its data is fake, so there the check is skipped.
 export async function linkClientAccount(user: AuthUser) {
-  if (!user.emailVerified || user.role === "Admin") return;
+  if ((!user.emailVerified && !IS_DEMO_MODE) || user.role === "Admin") return;
 
   try {
     const alreadyLinked = await db.client.findUnique({
