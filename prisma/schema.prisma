@@ -297,7 +297,8 @@ model WeddingDetails {
   groomMother          String?
   groomFather          String?
 
-  weddingKind          WeddingKind
+  // null – a wedding from an inquiry, the client hasn't picked the ceremony yet
+  weddingKind          WeddingKind?
   ceremonyStartsAt     DateTime?
   ceremonyPlace        String?
   ceremonyAddress      String?

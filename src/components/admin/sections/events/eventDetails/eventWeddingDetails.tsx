@@ -30,7 +30,8 @@ export async function EventWeddingDetails({ fetchedData, venue }: EventWeddingDe
     ceremonyAtVenue,
   } = fetchedData;
 
-  const hasCeremony = weddingKind !== "None";
+  // null – a wedding from an inquiry whose client hasn't picked the ceremony yet
+  const hasCeremony = !!weddingKind && weddingKind !== "None";
 
   const sections = [
     {
@@ -52,7 +53,7 @@ export async function EventWeddingDetails({ fetchedData, venue }: EventWeddingDe
       rows: [
         {
           label: t("dateAndPlace.weddingKind.label"),
-          value: t(`dateAndPlace.weddingKind.options.${weddingKind}`),
+          value: weddingKind ? t(`dateAndPlace.weddingKind.options.${weddingKind}`) : null,
         },
         ...(hasCeremony
           ? [

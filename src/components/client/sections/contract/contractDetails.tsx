@@ -24,7 +24,7 @@ export async function ContractDetails({ details }: { details: ContractDetailsTyp
   ]);
   const { client, wedding } = details;
   // a wedding without a ceremony (or another event type) – no ceremony card
-  const ceremony = wedding?.weddingKind !== "None" ? wedding : null;
+  const ceremony = wedding?.weddingKind && wedding.weddingKind !== "None" ? wedding : null;
 
   const clientAddress = [client.streetAndNumber, [client.postcode, client.city].join(" ").trim()]
     .filter(Boolean)

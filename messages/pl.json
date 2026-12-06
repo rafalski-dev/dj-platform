@@ -1009,7 +1009,8 @@
         "fields": {
           "hours": "godziny wydarzenia",
           "guests": "liczba gości",
-          "venueAddress": "adres miejsca"
+          "venueAddress": "adres miejsca",
+          "ceremony": "szczegóły ceremonii"
         },
         "event": {
           "label": "Szczegóły wydarzenia",
@@ -1082,6 +1083,17 @@
           "label": "Liczba gości",
           "required": "Podaj liczbę gości",
           "validation": "Podaj liczbę całkowitą, np. 120"
+        },
+        "weddingKind": {
+          "label": "Rodzaj ceremonii",
+          "placeholder": "Wybierz rodzaj ceremonii",
+          "required": "Wybierz rodzaj ceremonii",
+          "options": {
+            "Church": "Kościelna",
+            "Civil": "Cywilna (USC)",
+            "Outdoor": "Plenerowa",
+            "None": "Bez ceremonii"
+          }
         },
         "ceremonyStartTime": { "required": "Podaj godzinę rozpoczęcia ceremonii" },
         "ceremonyPlace": { "label": "Miejsce ceremonii", "required": "Podaj miejsce ceremonii" },

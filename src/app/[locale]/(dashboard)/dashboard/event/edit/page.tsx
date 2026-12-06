@@ -19,8 +19,9 @@ export default async function EventEdit() {
   // only an inquiry (or nothing) selected – there's no event to edit
   if (!event) return redirect({ href: "/dashboard", locale });
 
-  // a wedding without a ceremony (or another event type) – no ceremony card
-  const wedding = event.wedding?.weddingKind !== "None" ? event.wedding : null;
+  // only a wedding has the ceremony card – the client picks its kind there
+  const isWedding = event.type === "Wedding";
+  const wedding = event.wedding;
   // "11.12.2026" in both languages – same as the inquiry email, in Warsaw time
   const formatDate = (date: Date) => format(new TZDate(date, "Europe/Warsaw"), "dd.MM.yyyy");
 
@@ -33,10 +34,10 @@ export default async function EventEdit() {
           confirmed={{
             date: formatDate(event.date),
             place: event.place,
-            ceremony: wedding
+            ceremony: isWedding
               ? {
                   // no ceremony time yet – the DJ didn't set a separate day, so it's the party day
-                  date: formatDate(wedding.ceremonyStartsAt ?? event.date),
+                  date: formatDate(wedding?.ceremonyStartsAt ?? event.date),
                 }
               : undefined,
           }}
@@ -45,14 +46,15 @@ export default async function EventEdit() {
             startTime: event.startsAt ? toWarsawTime(event.startsAt) : "",
             endTime: event.endsAt ? toWarsawTime(event.endsAt) : "",
             address: event.address ?? "",
-            ceremony: wedding
-              ? {
-                  startTime: wedding.ceremonyStartsAt ? toWarsawTime(wedding.ceremonyStartsAt) : "",
-                  atVenue: wedding.ceremonyAtVenue,
-                  place: wedding.ceremonyPlace ?? "",
-                  address: wedding.ceremonyAddress ?? "",
-                }
-              : undefined,
+            ...(isWedding && {
+              weddingKind: wedding?.weddingKind ?? "",
+              ceremony: {
+                startTime: wedding?.ceremonyStartsAt ? toWarsawTime(wedding.ceremonyStartsAt) : "",
+                atVenue: wedding?.ceremonyAtVenue ?? false,
+                place: wedding?.ceremonyPlace ?? "",
+                address: wedding?.ceremonyAddress ?? "",
+              },
+            }),
           }}
         />
       </div>
