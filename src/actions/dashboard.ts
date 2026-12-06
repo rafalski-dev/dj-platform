@@ -3,7 +3,6 @@
 import { DeleteObjectCommand, HeadObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import {
-  ADDONS_LOCKED_CONTRACT_STATUSES,
   SELECTED_EVENT_COOKIE,
   SIGNED_CONTRACT_MAX_SIZE,
   SIGNED_CONTRACT_TYPES,
@@ -232,13 +231,9 @@ export async function eventAddonsAction(eventId: string, formData: EventAddonsTy
   try {
     const event = await db.event.findFirst({
       where: { id: eventId, client: { userId: session.user.id } },
-      select: { id: true, contract: { select: { status: true } } },
+      select: { id: true },
     });
     if (!event) return { success: false, status: "notFound", message: t("error") };
-
-    const status = event.contract?.status;
-    const isLocked = ADDONS_LOCKED_CONTRACT_STATUSES.some((locked) => locked === status);
-    if (isLocked) return { success: false, status: "locked", message: t("locked.description") };
 
     // unknown ids are skipped – syncEventAddons books only add-ons that exist
     await db.$transaction((tx) => syncEventAddons(tx, event.id, result.data.addons));

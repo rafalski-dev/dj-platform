@@ -10,6 +10,3 @@ export const SIGNED_CONTRACT_TYPES = {
 } as const;
 
 export type SignedContractType = keyof typeof SIGNED_CONTRACT_TYPES;
-
-// Add-ons: the client picks them until the DJ sends the contract – after that it's fixed
-export const ADDONS_LOCKED_CONTRACT_STATUSES = ["Sent", "Signed", "Accepted"] as const;

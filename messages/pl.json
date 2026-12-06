@@ -1036,11 +1036,7 @@
       "saving": "Zapisywanie",
       "saved": "Dodatki zostały zapisane",
       "notSaved": "Nie udało się zapisać dodatków",
-      "error": "Coś poszło nie tak. Spróbuj ponownie.",
-      "locked": {
-        "title": "Dodatki są już ustalone",
-        "description": "Umowa została wysłana, więc dodatków nie można już zmienić. Jeśli potrzebujesz zmiany, skontaktuj się z DJ-em."
-      }
+      "error": "Coś poszło nie tak. Spróbuj ponownie."
     },
     "WeddingEdit": {
       "title": "Wesele",

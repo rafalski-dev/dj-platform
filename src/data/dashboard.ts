@@ -136,7 +136,6 @@ export async function getEventAddonsToEdit(eventId: string) {
       where: { id: eventId, client: { userId: session.user.id } },
       select: {
         id: true,
-        contract: { select: { status: true } },
         eventAddons: { select: { addonId: true, price: true } },
       },
     }),

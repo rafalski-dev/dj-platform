@@ -1036,11 +1036,7 @@
       "saving": "Saving",
       "saved": "Add-ons are saved",
       "notSaved": "Add-ons weren't saved",
-      "error": "Something went wrong. Please try again.",
-      "locked": {
-        "title": "Add-ons are fixed",
-        "description": "The contract has been sent, so the add-ons can't be changed. Contact the DJ if you need a change."
-      }
+      "error": "Something went wrong. Please try again."
     },
     "WeddingEdit": {
       "title": "Wedding",
