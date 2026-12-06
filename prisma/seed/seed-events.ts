@@ -53,7 +53,7 @@ const eventsData: SeedEvent[] = [
       ceremonyAddress: "ul. Kościelna 1, Wieliczka",
     },
     type: EventType.Wedding,
-    packageName: "Premium",
+    packageName: "Classic",
     addons: ["Fotobudka", "Ciężki dym"],
   },
   {
@@ -78,7 +78,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Completed,
-    packageName: "Signature",
+    packageName: "Classic",
     addons: ["Ciężki dym", "Fontanny iskier", "Napis LOVE"],
   },
   {
@@ -100,7 +100,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Completed,
-    packageName: "Premium",
+    packageName: "Classic",
     addons: ["Fotobudka"],
   },
   {
@@ -156,7 +156,7 @@ const eventsData: SeedEvent[] = [
     guestCount: 80,
     type: EventType.Corporate_Event,
     status: EventStatus.Completed,
-    packageName: "Premium",
+    packageName: "Classic",
     addons: ["Neon na zamówienie", "Saksofonista"],
   },
   {
@@ -199,7 +199,7 @@ const eventsData: SeedEvent[] = [
     message: "Pierwsza godzina tylko kolędy i muzyka w tle.",
     type: EventType.Corporate_Event,
     status: EventStatus.Active,
-    packageName: "Premium",
+    packageName: "Classic",
     addons: ["Wokalista na żywo"],
   },
   {
@@ -214,7 +214,7 @@ const eventsData: SeedEvent[] = [
     message: "Polonez o 19:30 - własne nagranie od szkoły.",
     type: EventType.Prom,
     status: EventStatus.Active,
-    packageName: "Premium",
+    packageName: "Classic",
     addons: ["Fontanny iskier", "Konfetti"],
   },
   {
@@ -251,7 +251,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Active,
-    packageName: "Signature",
+    packageName: "Classic",
     addons: ["Ciężki dym", "Fontanny iskier", "Fotobudka", "Wokalista na żywo"],
   },
   {
@@ -270,7 +270,7 @@ const eventsData: SeedEvent[] = [
       weddingKind: WeddingKind.None,
     },
     type: EventType.Wedding,
-    packageName: "Premium",
+    packageName: "Classic",
     addons: [],
   },
   {
@@ -292,7 +292,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Active,
-    packageName: "Premium",
+    packageName: "Classic",
     addons: ["Ciężki dym", "Napis LOVE"],
   },
   {
@@ -316,7 +316,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Completed,
-    packageName: "Premium",
+    packageName: "Classic",
     addons: ["Fotobudka", "Ciężki dym"],
   },
   {
@@ -352,7 +352,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Completed,
-    packageName: "Signature",
+    packageName: "Classic",
     addons: ["Fontanny iskier", "Ciężki dym", "Saksofonista", "Neon na zamówienie"],
   },
   {
@@ -391,7 +391,7 @@ const eventsData: SeedEvent[] = [
     type: EventType.Wedding,
     status: EventStatus.Cancelled,
     message: "Para przełożyła ślub na kolejny rok.",
-    packageName: "Premium",
+    packageName: "Classic",
     addons: ["Fotobudka"],
   },
   {
@@ -405,7 +405,7 @@ const eventsData: SeedEvent[] = [
     guestCount: 70,
     type: EventType.Other,
     status: EventStatus.Active,
-    packageName: "Premium",
+    packageName: "Classic",
     addons: ["Fotobudka", "Neon na zamówienie"],
   },
   {
@@ -433,7 +433,7 @@ const eventsData: SeedEvent[] = [
     guestCount: 85,
     type: EventType.Corporate_Event,
     status: EventStatus.Active,
-    packageName: "Premium",
+    packageName: "Classic",
     addons: ["Fotobudka", "Dodatkowy DJ"],
   },
   {
@@ -447,7 +447,7 @@ const eventsData: SeedEvent[] = [
     guestCount: 180,
     type: EventType.Prom,
     status: EventStatus.Active,
-    packageName: "Premium",
+    packageName: "Classic",
     addons: ["Fontanny iskier", "Konfetti", "Dodatkowy DJ"],
   },
   {
@@ -479,7 +479,7 @@ const eventsData: SeedEvent[] = [
       weddingKind: WeddingKind.None,
     },
     type: EventType.Wedding,
-    packageName: "Signature",
+    packageName: "Classic",
     addons: [],
   },
   {
@@ -501,7 +501,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Active,
-    packageName: "Premium",
+    packageName: "Classic",
     addons: ["Ciężki dym", "Fotobudka"],
   },
   {
@@ -538,7 +538,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Active,
-    packageName: "Signature",
+    packageName: "Classic",
     addons: ["Ciężki dym", "Fontanny iskier", "Napis LOVE", "Fotobudka"],
   },
   {
@@ -575,7 +575,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Cancelled,
-    packageName: "Premium",
+    packageName: "Classic",
     addons: ["Ciężki dym"],
   },
   {
@@ -599,7 +599,7 @@ const eventsData: SeedEvent[] = [
     },
     type: EventType.Wedding,
     status: EventStatus.Active,
-    packageName: "Premium",
+    packageName: "Classic",
     addons: ["Ciężki dym"],
   },
 ];
@@ -616,8 +616,12 @@ function toWeddingCreate(date: string, { ceremonyTime, ...wedding }: SeedWedding
 }
 
 async function seedingEventsData() {
-  if (!process.env.DATABASE_URL?.includes("localhost")) {
-    throw new Error("Process can't be run on production");
+  // only the local database, or any database when it is the demo (NEXT_PUBLIC_DEMO_MODE)
+  if (
+    !process.env.DATABASE_URL?.includes("localhost") &&
+    process.env.NEXT_PUBLIC_DEMO_MODE !== "true"
+  ) {
+    throw new Error("Seeds run only on localhost or in the demo");
   }
 
   const clients = await db.client.findMany({ select: { id: true, name: true } });
@@ -681,10 +685,12 @@ async function seedingEventsData() {
   await db.playlist.deleteMany();
   await db.event.deleteMany();
 
-  // create (not createMany), because wedding details, playlist and add-ons are created as nested relations
-  const events = await db.$transaction(
-    eventsDataWithClientId.map((data) => db.event.create({ data })),
-  );
+  // create (not createMany), because wedding details, playlist and add-ons are created as nested relations;
+  // one by one – a single transaction times out on a remote database (Neon)
+  const events = [];
+  for (const data of eventsDataWithClientId) {
+    events.push(await db.event.create({ data }));
+  }
 
   console.log(`Created ${events.length} events`);
 }
