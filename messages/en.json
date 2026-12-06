@@ -1009,7 +1009,8 @@
         "fields": {
           "hours": "event hours",
           "guests": "number of guests",
-          "venueAddress": "venue address"
+          "venueAddress": "venue address",
+          "ceremony": "ceremony details"
         },
         "event": {
           "label": "Event details",
@@ -1082,6 +1083,17 @@
           "label": "Number of guests",
           "required": "Enter the number of guests",
           "validation": "Enter a whole number, e.g. 120"
+        },
+        "weddingKind": {
+          "label": "Ceremony type",
+          "placeholder": "Select the ceremony type",
+          "required": "Select the ceremony type",
+          "options": {
+            "Church": "Church",
+            "Civil": "Civil (registry office)",
+            "Outdoor": "Outdoor",
+            "None": "No ceremony"
+          }
         },
         "ceremonyStartTime": { "required": "Enter the ceremony start time" },
         "ceremonyPlace": { "label": "Ceremony place", "required": "Enter the ceremony place" },

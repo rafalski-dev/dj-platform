@@ -63,6 +63,16 @@ export async function getEventMissingFields(eventId: string) {
       startsAt: true,
       endsAt: true,
       address: true,
+      type: true,
+      wedding: {
+        select: {
+          weddingKind: true,
+          ceremonyStartsAt: true,
+          ceremonyAtVenue: true,
+          ceremonyPlace: true,
+          ceremonyAddress: true,
+        },
+      },
       client: { select: { streetAndNumber: true, postcode: true, city: true } },
     },
   });
@@ -80,6 +90,7 @@ export async function getEventDetailsToEdit(eventId: string) {
     where: { id: eventId, client: { userId: session.user.id } },
     select: {
       id: true,
+      type: true,
       guestCount: true,
       date: true,
       startsAt: true,

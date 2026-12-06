@@ -117,14 +117,18 @@ export async function eventDetailsAction(eventId: string, formData: EventDetails
   try {
     const event = await db.event.findFirst({
       where: { id: eventId, client: { userId: session.user.id } },
-      select: { date: true, wedding: { select: { weddingKind: true, ceremonyStartsAt: true } } },
+      select: { date: true, type: true, wedding: { select: { ceremonyStartsAt: true } } },
     });
     if (!event) return { success: false, status: "notFound", message: t("error") };
 
-    // the ceremony card is only there for a wedding with a ceremony – then it must come filled in
-    const wedding = event.wedding?.weddingKind !== "None" ? event.wedding : null;
-    const { ceremony } = result.data;
-    if (wedding && !ceremony) return { success: false, status: "invalid", message: t("invalid") };
+    // a wedding must come with its ceremony kind, and with a ceremony – its details
+    const isWedding = event.type === "Wedding";
+    const { weddingKind, ceremony } = result.data;
+    if (isWedding && !weddingKind)
+      return { success: false, status: "invalid", message: t("invalid") };
+    const ceremonyDetails = isWedding && weddingKind !== "None" ? ceremony : undefined;
+    if (isWedding && weddingKind !== "None" && !ceremonyDetails)
+      return { success: false, status: "invalid", message: t("invalid") };
 
     // same as the admin form – an end before the start means the party goes past midnight
     const { eventStartTime, eventEndTime } = dateFormatter(
@@ -133,6 +137,25 @@ export async function eventDetailsAction(eventId: string, formData: EventDetails
       result.data.endTime,
     );
 
+    // no ceremony – its old details are cleared
+    const weddingData = weddingKind
+      ? {
+          weddingKind,
+          // the ceremony day stays as the DJ set it (it can be before the party) – only the time changes
+          ceremonyStartsAt: ceremonyDetails
+            ? dateFormatter(
+                event.wedding?.ceremonyStartsAt ?? event.date,
+                ceremonyDetails.startTime,
+              ).eventStartTime
+            : null,
+          // at the venue – read from the event, not stored twice
+          ceremonyAtVenue: ceremonyDetails?.atVenue ?? false,
+          ceremonyPlace: ceremonyDetails && !ceremonyDetails.atVenue ? ceremonyDetails.place : null,
+          ceremonyAddress:
+            ceremonyDetails && !ceremonyDetails.atVenue ? ceremonyDetails.address : null,
+        }
+      : null;
+
     await db.event.update({
       where: { id: eventId },
       data: {
@@ -140,20 +163,11 @@ export async function eventDetailsAction(eventId: string, formData: EventDetails
         startsAt: eventStartTime,
         endsAt: eventEndTime,
         address: result.data.address,
-        // the ceremony day stays as the DJ set it (it can be before the party) – only the time changes
-        ...(wedding &&
-          ceremony && {
+        // a wedding from an inquiry may have no details row yet – the couple comes later
+        ...(isWedding &&
+          weddingData && {
             wedding: {
-              update: {
-                ceremonyStartsAt: dateFormatter(
-                  wedding.ceremonyStartsAt ?? event.date,
-                  ceremony.startTime,
-                ).eventStartTime,
-                // at the venue – read from the event, not stored twice
-                ceremonyAtVenue: ceremony.atVenue,
-                ceremonyPlace: ceremony.atVenue ? null : ceremony.place,
-                ceremonyAddress: ceremony.atVenue ? null : ceremony.address,
-              },
+              upsert: { create: { bride: "", groom: "", ...weddingData }, update: weddingData },
             },
           }),
       },
@@ -167,8 +181,8 @@ export async function eventDetailsAction(eventId: string, formData: EventDetails
 }
 
 // The couple's people for the DJ (speeches, toasts) – only for the client's own wedding.
-// A wedding from an inquiry has no details row yet – it's created here with no ceremony;
-// the DJ sets the ceremony kind in the admin panel.
+// A wedding from an inquiry has no details row yet – it's created here without a ceremony kind;
+// the client picks it on the Time and Place page (or the DJ in the admin panel).
 export async function weddingDetailsAction(eventId: string, formData: WeddingDetailsType) {
   const session = await getSession();
   const t = await getTranslations("Dashboard.WeddingEdit");
@@ -207,7 +221,7 @@ export async function weddingDetailsAction(eventId: string, formData: WeddingDet
 
     await db.weddingDetails.upsert({
       where: { eventId: event.id },
-      create: { ...data, eventId: event.id, weddingKind: "None" },
+      create: { ...data, eventId: event.id },
       update: data,
     });
 

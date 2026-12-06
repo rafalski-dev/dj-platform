@@ -95,7 +95,7 @@ export function EditEventForm({
         eventEndTime: fetchedData.endsAt ? toWarsawTime(fetchedData.endsAt) : "",
         eventPlace: fetchedData.place,
         eventAddress: fetchedData.address ?? "",
-        weddingKind: wedding?.weddingKind,
+        weddingKind: wedding?.weddingKind ?? undefined,
         ceremonyDate: wedding?.ceremonyStartsAt ? toWarsawDay(wedding.ceremonyStartsAt) : undefined,
         ceremonyStartTime: wedding?.ceremonyStartsAt ? toWarsawTime(wedding.ceremonyStartsAt) : "",
         ceremonyPlace: wedding?.ceremonyPlace ?? "",
