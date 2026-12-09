@@ -10,14 +10,14 @@ import { headers } from "next/headers";
 export async function signInAsDemoAction(role: DemoRole): Promise<DemoSignInResult> {
   const t = await getTranslations("Auth.Login.demo");
 
-  if (!IS_DEMO_MODE || !process.env.DEMO_PASSWORD) {
+  if (!IS_DEMO_MODE || !process.env.DEMO_ACCOUNTS_PASSWORD) {
     return { success: false, status: "error", message: t("error") };
   }
 
   try {
     // nextCookies() in lib/auth.ts sets the session cookie
     await auth.api.signInEmail({
-      body: { email: DEMO_ACCOUNTS[role].email, password: process.env.DEMO_PASSWORD },
+      body: { email: DEMO_ACCOUNTS[role].email, password: process.env.DEMO_ACCOUNTS_PASSWORD },
       headers: await headers(),
     });
     return { success: true, status: "success" };

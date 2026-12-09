@@ -12,11 +12,11 @@ async function seedDemoUsers() {
   ) {
     throw new Error("Seeds run only on localhost or in the demo");
   }
-  if (!process.env.DEMO_PASSWORD) {
-    throw new Error("DEMO_PASSWORD is missing in .env");
+  if (!process.env.DEMO_ACCOUNTS_PASSWORD) {
+    throw new Error("DEMO_ACCOUNTS_PASSWORD is missing in .env");
   }
 
-  const password = await hashPassword(process.env.DEMO_PASSWORD);
+  const password = await hashPassword(process.env.DEMO_ACCOUNTS_PASSWORD);
 
   // sessions, accounts, business details and contract settings go with them (onDelete: Cascade)
   await db.user.deleteMany({ where: { isDemo: true } });
