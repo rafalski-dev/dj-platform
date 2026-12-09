@@ -9,7 +9,7 @@ import { r2 } from "@/lib/r2";
 import { formatZodErrors } from "@/lib/utils";
 import { createContractSchema, CreateContractSchema } from "@/validation/contracts";
 import { getFormatter, getTranslations } from "next-intl/server";
-import { siteConfig } from "@/config/site";
+import { getSiteConfig } from "@/data/site";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { sendEmail } from "@/lib/resend";
@@ -169,7 +169,9 @@ async function sendContractReadyEmail(contract: {
   });
 
   try {
+    const siteConfig = await getSiteConfig();
     const email = ForeignUserTemplate({
+      site: siteConfig,
       locale,
       preview: t("preview", { date: eventDate }),
       heading: t("heading"),

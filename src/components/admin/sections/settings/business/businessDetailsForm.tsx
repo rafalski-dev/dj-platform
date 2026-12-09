@@ -11,6 +11,7 @@ import { businessDetailsSchema, BusinessDetailsType } from "@/validation/setting
 import { BusinessBasicDetails } from "./businessBasicDetails";
 import { BusinessContactDetails } from "./businessContactDetails";
 import { BusinessAddressDetails } from "./businessAddressDetails";
+import { BusinessSocialDetails } from "./businessSocialDetails";
 import { businessDetailsAction } from "@/actions/settings";
 
 type BusinessDetailsFormProps = { defaultValues: BusinessDetailsType; isNew: boolean };
@@ -56,6 +57,7 @@ export function BusinessDetailsForm({ defaultValues, isNew }: BusinessDetailsFor
         <BusinessBasicDetails />
         <BusinessContactDetails />
         <BusinessAddressDetails />
+        <BusinessSocialDetails />
 
         <Button type="submit" className="self-end" disabled={isSubmitting || !isDirty}>
           {isSubmitting ? (

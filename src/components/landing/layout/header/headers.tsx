@@ -16,7 +16,7 @@ export async function HeaderLanding() {
       <Wrapper>
         <div className="flex items-center justify-between py-4">
           <div className="flex w-full items-center justify-between">
-            <Logo href="/" iconSize={22} className="mb-0.75 w-30 text-[24px] lg:text-[20px]" />
+            <Logo href="/" iconSize={22} className="mb-0.75 shrink-0 text-[24px] lg:text-[20px]" />
             <div className="hidden w-full lg:block">
               <NavDesktop navItems={navItems} />
             </div>
@@ -51,7 +51,7 @@ export async function HeaderSimple({ variant }: { variant: "privacy" | "auth" })
           <Logo
             href="/"
             iconSize={22}
-            className={cn("mb-0.75 w-30 text-[24px]", isPrivacy && "lg:text-[20px]")}
+            className={cn("mb-0.75 shrink-0 text-[24px]", isPrivacy && "lg:text-[20px]")}
           />
           <div className="flex items-center gap-3">
             <Link

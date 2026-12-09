@@ -1,4 +1,8 @@
+// The DJ's name and the site address at the top and bottom of every email (from getSiteConfig())
+export type EmailBrand = { name: string; url: string };
+
 export type ForeignUserTemplateProps = {
+  site: EmailBrand;
   locale: string;
   preview: string;
   heading: string;
@@ -9,6 +13,7 @@ export type ForeignUserTemplateProps = {
 };
 
 export type VerifyEmailTemplateProps = {
+  site: EmailBrand;
   locale: string;
   verifyUrl: string;
   messages: {
@@ -24,6 +29,7 @@ export type VerifyEmailTemplateProps = {
 };
 
 export type ResetPasswordTemplateProps = {
+  site: EmailBrand;
   locale: string;
   resetUrl: string;
   messages: {
@@ -39,6 +45,7 @@ export type ResetPasswordTemplateProps = {
 };
 
 export type PasswordChangedTemplateProps = {
+  site: EmailBrand;
   locale: string;
   loginUrl: string;
   messages: {

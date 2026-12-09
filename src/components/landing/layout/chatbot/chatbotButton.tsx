@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/shadcn/button";
 import { CONTACT_FORM_ID } from "@/constants/contact";
 import { useInquiryContext } from "@/hooks/useInquiryContext";
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 import { cn } from "@/lib/utils";
 import { ChatMessage } from "@/types/chatbot";
 import { BotIcon, ChevronDownIcon } from "lucide-react";
@@ -23,6 +24,7 @@ export function Chatbot() {
   const locale = useLocale();
   const t = useTranslations("LandingPage.Chatbot");
   const { setCheckedDate } = useInquiryContext();
+  const { name } = useSiteConfig();
 
   const [isOpen, setIsOpen] = useState(false);
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
@@ -30,7 +32,7 @@ export function Chatbot() {
   const [isLoading, setIsLoading] = useState(false);
   // The welcome message is UI only – slice(1) below keeps it out of the API request
   const [messages, setMessages] = useState<ChatMessage[]>(() => [
-    { id: "welcome", role: "assistant", content: t("welcome") },
+    { id: "welcome", role: "assistant", content: t("welcome", { name }) },
   ]);
 
   useEffect(() => {

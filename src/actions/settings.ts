@@ -80,6 +80,9 @@ export async function businessDetailsAction(formData: BusinessDetailsType) {
     phone: result.data.phone || null,
     region: result.data.region || null,
     country: result.data.country || null,
+    instagramUrl: result.data.instagramUrl || null,
+    facebookUrl: result.data.facebookUrl || null,
+    youtubeUrl: result.data.youtubeUrl || null,
   };
 
   try {
@@ -89,6 +92,8 @@ export async function businessDetailsAction(formData: BusinessDetailsType) {
       update: data,
     });
     revalidatePath("/[locale]/admin/settings/business-details", "page");
+    // the landing, emails and SEO show the DJ's name and contact from here
+    revalidatePath("/[locale]", "layout");
 
     return { success: true, status: "success", message: "Business details saved" };
   } catch (error) {

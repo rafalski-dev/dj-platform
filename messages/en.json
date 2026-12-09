@@ -28,7 +28,7 @@
     },
     "Hero": {
       "sectionLabel": "Dj & Master of ceremonies",
-      "title": "Wedding DJ and MC – Lublin and the surrounding region",
+      "title": "Wedding DJ and MC – {city} and the surrounding region",
       "sectionDescriptionNarrow": "A wedding your guests will remember for years. Every entrance, dance, and tear of joy happens at exactly the right moment.",
       "sectionDescriptionWide": "A wedding your guests will remember for years. With years of experience reading the room, I make sure every entrance, dance, and tear of joy happens at exactly the right moment.",
       "rating": "Rated",
@@ -167,8 +167,8 @@
       "hideButton": "Hide",
       "title": "Ask AI",
       "close": "Hide chat",
-      "welcome": "Hi! I'm the DJ MAVEN AI assistant. Ask me anything about DJ MAVEN, or check if your date is still free.",
-      "assistantLabel": "DJ MAVEN AI Assistant",
+      "welcome": "Hi! I'm the {name} AI assistant. Ask me anything about {name}, or check if your date is still free.",
+      "assistantLabel": "{name} AI Assistant",
       "userLabel": "You",
       "suggestedTitle": "Popular questions",
       "suggested": {
@@ -704,10 +704,10 @@
     "action": "Back to homepage"
   },
   "Metadata": {
-    "title": "Wedding DJ and MC in Lublin | {name}",
-    "description": "{name} — wedding & event DJ and host in Lublin and the surrounding region. Music, lighting and hosting of the highest class, backed by 12 years and 380+ events.",
-    "keywords": "wedding dj lublin,dj lublin,mc lublin,wedding dj,event dj,master of ceremonies,party dj,wedding host",
-    "ogAlt": "{name} — wedding and event DJ and host in Lublin and the surrounding region",
+    "title": "Wedding DJ and MC in {city} | {name}",
+    "description": "{name} — wedding & event DJ and host in {city} and the surrounding region. Music, lighting and hosting of the highest class, backed by 12 years and 380+ events.",
+    "keywords": "wedding dj {city},dj {city},mc {city},wedding dj,event dj,master of ceremonies,party dj,wedding host",
+    "ogAlt": "{name} — wedding and event DJ and host in {city} and the surrounding region",
     "terms": {
       "title": "Terms & Conditions",
       "description": "Terms and conditions for using the {name} website — rules, scope of services, intellectual property and contact."
@@ -1605,6 +1605,9 @@
         },
         "addonDescription": {
           "tooLong": "The description can have up to 300 characters"
+        },
+        "socialUrl": {
+          "validation": "Enter a full link starting with https://"
         }
       }
     },

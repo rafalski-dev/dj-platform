@@ -28,7 +28,7 @@
     },
     "Hero": {
       "sectionLabel": "DJ oraz wodzirej",
-      "title": "DJ i wodzirej na wesele – Lublin i całe Lubelskie",
+      "title": "DJ i wodzirej na wesele – {city} i okolice",
       "sectionDescriptionNarrow": "Wesele, które Wasi goście zapamiętają na lata. Dbam o to, by Wasz wieczór miał idealny rytm — od wzruszeń po parkietowe szaleństwo.",
       "sectionDescriptionWide": "Wesele, które Wasi goście zapamiętają na lata. Dbam o to, by Wasz wieczór miał idealny rytm — od wzruszających, intymnych momentów po parkietowe szaleństwo, które trwa do białego rana.",
       "rating": "Ocena",
@@ -167,8 +167,8 @@
       "hideButton": "Ukryj",
       "title": "Zapytaj AI",
       "close": "Ukryj czat",
-      "welcome": "Cześć! Jestem asystentem AI DJ MAVEN. Zapytaj o cokolwiek albo sprawdź, czy Twój termin jest jeszcze wolny.",
-      "assistantLabel": "Asystent AI DJ MAVEN",
+      "welcome": "Cześć! Jestem asystentem AI {name}. Zapytaj o cokolwiek albo sprawdź, czy Twój termin jest jeszcze wolny.",
+      "assistantLabel": "Asystent AI {name}",
       "userLabel": "Ty",
       "suggestedTitle": "Popularne pytania",
       "suggested": {
@@ -704,10 +704,10 @@
     "action": "Wróć na stronę główną"
   },
   "Metadata": {
-    "title": "DJ i wodzirej na wesele Lublin | {name}",
-    "description": "{name} — DJ i wodzirej na wesela i imprezy w Lublinie i całym Lubelskiem. Muzyka, światło oraz największe hity przez całą noc — 12 lat i ponad 380 zagranych imprez.",
-    "keywords": "dj na wesele lublin,wodzirej lublin,dj lubelskie,dj,wodzirej,wesele,konferansjer,impreza",
-    "ogAlt": "{name} — DJ i wodzirej na wesela i imprezy w Lublinie i całym Lubelskiem",
+    "title": "DJ i wodzirej na wesele {city} | {name}",
+    "description": "{name} — DJ i wodzirej na wesela i imprezy – {city} i okolice. Muzyka, światło oraz największe hity przez całą noc — 12 lat i ponad 380 zagranych imprez.",
+    "keywords": "dj na wesele {city},wodzirej {city},dj,wodzirej,wesele,konferansjer,impreza",
+    "ogAlt": "{name} — DJ i wodzirej na wesela i imprezy – {city} i okolice",
     "terms": {
       "title": "Regulamin",
       "description": "Regulamin korzystania z serwisu {name} — zasady, zakres usług, własność intelektualna i kontakt."
@@ -1602,6 +1602,9 @@
         },
         "addonDescription": {
           "tooLong": "Opis może mieć maksymalnie 300 znaków"
+        },
+        "socialUrl": {
+          "validation": "Podaj pełny link zaczynający się od https://"
         }
       }
     },

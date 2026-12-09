@@ -5,7 +5,7 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { db } from "./db";
 import { sendEmail } from "./resend";
 import { linkClientAccount } from "./linkClientAccount";
-import { siteConfig } from "@/config/site";
+import { getSiteConfig } from "@/data/site";
 import { appConfig } from "@/config/app";
 import { ForeignUserTemplate } from "@/templates/emails/foreignUserTemplate";
 import { ResetPasswordTemplate } from "@/templates/emails/resetPasswordTemplate";
@@ -78,7 +78,9 @@ export const auth = betterAuth({
         const locale = getLocaleFromRequest(request);
         const t = await getTranslations({ locale, namespace: "Emails.ConfirmEmailChange" });
 
+        const siteConfig = await getSiteConfig();
         const email = VerifyEmailTemplate({
+          site: siteConfig,
           locale,
           verifyUrl: url,
           messages: {
@@ -132,7 +134,9 @@ export const auth = betterAuth({
       const locale = getLocaleFromRequest(request);
       const t = await getTranslations({ locale, namespace: "Emails.ExistingAccount" });
 
+      const siteConfig = await getSiteConfig();
       const email = ForeignUserTemplate({
+        site: siteConfig,
         locale,
         preview: t("preview"),
         heading: t("heading"),
@@ -164,7 +168,9 @@ export const auth = betterAuth({
       const locale = getLocaleFromRequest(request);
       const t = await getTranslations({ locale, namespace: "Emails.ResetPassword" });
 
+      const siteConfig = await getSiteConfig();
       const email = ResetPasswordTemplate({
+        site: siteConfig,
         locale,
         resetUrl: url,
         messages: {
@@ -195,7 +201,9 @@ export const auth = betterAuth({
       const locale = getLocaleFromRequest(request);
       const t = await getTranslations({ locale, namespace: "Emails.PasswordChanged" });
 
+      const siteConfig = await getSiteConfig();
       const email = PasswordChangedTemplate({
+        site: siteConfig,
         locale,
         loginUrl: `${process.env.BETTER_AUTH_URL}${getPathname({ href: "/login", locale })}`,
         messages: {
@@ -232,7 +240,9 @@ export const auth = betterAuth({
       const namespace = user.emailVerified ? "Emails.VerifyNewEmail" : "Emails.VerifyEmail";
       const t = await getTranslations({ locale, namespace });
 
+      const siteConfig = await getSiteConfig();
       const email = VerifyEmailTemplate({
+        site: siteConfig,
         locale,
         verifyUrl: url,
         messages: {

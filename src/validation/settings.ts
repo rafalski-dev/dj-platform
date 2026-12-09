@@ -90,7 +90,20 @@ export function businessDetailsSchema(t: SettingsTranslator) {
       .min(1, { error: t("fields.city.required") }),
     region: z.string().trim(),
     country: z.string().trim(),
+    // optional – an empty link hides its icon in the landing footer
+    instagramUrl: socialUrlSchema(t),
+    facebookUrl: socialUrlSchema(t),
+    youtubeUrl: socialUrlSchema(t),
   });
+}
+
+function socialUrlSchema(t: SettingsTranslator) {
+  return z
+    .string()
+    .trim()
+    .refine((val) => val === "" || /^https?:\/\/\S+\.\S+$/.test(val), {
+      error: t("fields.socialUrl.validation"),
+    });
 }
 
 export type BusinessDetailsType = z.infer<ReturnType<typeof businessDetailsSchema>>;

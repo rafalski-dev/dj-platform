@@ -12,9 +12,9 @@ import {
   Text,
 } from "@react-email/components";
 import { PasswordChangedTemplateProps } from "@/types/template";
-import { siteConfig } from "@/config/site";
 
 export function PasswordChangedTemplate({
+  site,
   locale,
   loginUrl,
   messages,
@@ -27,7 +27,7 @@ export function PasswordChangedTemplate({
         <Container style={container}>
           <Row>
             <Column style={cardPad}>
-              <Text style={brand}>{siteConfig.name}</Text>
+              <Text style={brand}>{site.name}</Text>
               <Heading style={heading}>{messages.heading}</Heading>
 
               <Text style={text}>{messages.greeting}</Text>
@@ -42,7 +42,7 @@ export function PasswordChangedTemplate({
               <Hr style={hr} />
 
               <Text style={warning}>{messages.warning}</Text>
-              <Text style={footnote}>{siteConfig.url}</Text>
+              <Text style={footnote}>{site.url}</Text>
             </Column>
           </Row>
         </Container>

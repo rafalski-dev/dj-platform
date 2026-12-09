@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/shadcn/button";
 import { ArrowRight } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 import { useEffect, useRef } from "react";
 import { ChatMessage } from "@/types/chatbot";
 
@@ -17,6 +18,7 @@ type ChatbotListProps = {
 
 export function ChatbotList({ messages, onSubmit, onBookDate, isLoading }: ChatbotListProps) {
   const t = useTranslations("LandingPage.Chatbot");
+  const { name } = useSiteConfig();
   const format = useFormatter();
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -45,7 +47,7 @@ export function ChatbotList({ messages, onSubmit, onBookDate, isLoading }: Chatb
           return (
             <div key={message.id} className="flex flex-col items-start gap-1.5">
               <span className="text-primary text-xs font-semibold tracking-wide uppercase">
-                {t("assistantLabel")}
+                {t("assistantLabel", { name })}
               </span>
               <p className="bg-card text-muted-foreground max-w-[85%] rounded-2xl border px-4 py-3 text-sm leading-relaxed whitespace-pre-line">
                 {message.content}
@@ -67,7 +69,7 @@ export function ChatbotList({ messages, onSubmit, onBookDate, isLoading }: Chatb
         {isLoading && (
           <div className="flex flex-col items-start gap-1.5">
             <span className="text-primary text-xs font-semibold tracking-wide uppercase">
-              {t("assistantLabel")}
+              {t("assistantLabel", { name })}
             </span>
             <p className="bg-card text-subtle-foreground animate-pulse rounded-2xl border px-4 py-3 text-sm">
               {t("thinking")}

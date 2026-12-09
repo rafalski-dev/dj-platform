@@ -1,7 +1,7 @@
 import { SectionPolicy } from "@/components/policy/sectionPolicy";
 import { SectionTitle } from "@/components/landing/shared/sections/sectionTitle";
 import { Wrapper } from "@/components/shared/wrapper";
-import { siteConfig } from "@/config/site";
+import { getSiteConfig } from "@/data/site";
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 
@@ -13,6 +13,8 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Metadata.terms" });
 
+  const siteConfig = await getSiteConfig();
+
   return {
     title: t("title"),
     description: t("description", { name: siteConfig.name }),
@@ -22,6 +24,7 @@ export async function generateMetadata({
 
 export default async function TermsAndConditions() {
   const t = await getTranslations("TermsAndConditions");
+  const siteConfig = await getSiteConfig();
   return (
     <main className="py-25 md:py-35 lg:py-45">
       <Wrapper>
@@ -33,7 +36,7 @@ export default async function TermsAndConditions() {
               content={t("terms.1.content", {
                 url: siteConfig.url,
                 brandName: siteConfig.name,
-                address: `${siteConfig.address.city} ${siteConfig.address.zipCode}, ${siteConfig.address.street} ${siteConfig.address.doorNumber}`,
+                address: siteConfig.address,
               })}
             />
             <SectionPolicy
@@ -60,7 +63,7 @@ export default async function TermsAndConditions() {
             <SectionPolicy
               title={t("terms.8.title")}
               content={t("terms.8.content", {
-                email: siteConfig.contact.email,
+                email: siteConfig.email,
               })}
               boxStyles="border-0 pb-0"
             />

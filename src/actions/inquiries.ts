@@ -1,7 +1,7 @@
 "use server";
 
 import { appConfig } from "@/config/app";
-import { siteConfig } from "@/config/site";
+import { getSiteConfig } from "@/data/site";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { adminCheck } from "@/lib/auth-helpers";
@@ -138,7 +138,9 @@ async function sendInquiryAcceptedEmail(inquiry: Inquiry, hasAccount: boolean) {
   const href = hasAccount ? "/login" : "/register";
 
   try {
+    const siteConfig = await getSiteConfig();
     const email = ForeignUserTemplate({
+      site: siteConfig,
       locale,
       preview: t("preview", { date }),
       heading: t("heading"),

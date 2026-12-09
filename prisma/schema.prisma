@@ -171,6 +171,11 @@ model BusinessDetails {
   region               String?
   country              String?
 
+  // links shown in the landing footer – an empty one hides its icon
+  instagramUrl         String?
+  facebookUrl          String?
+  youtubeUrl           String?
+
   userId               String       @unique
   user                 User         @relation(fields: [userId], references: [id], onDelete: Cascade)
 

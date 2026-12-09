@@ -26,7 +26,7 @@ import {
 } from "@/validation/dashboard";
 import { getTranslations } from "next-intl/server";
 import { cookies } from "next/headers";
-import { siteConfig } from "@/config/site";
+import { getSiteConfig } from "@/data/site";
 import { getPathname } from "@/i18n/navigation";
 import { sendEmail } from "@/lib/resend";
 import { ForeignUserTemplate } from "@/templates/emails/foreignUserTemplate";
@@ -354,7 +354,9 @@ async function sendSignedContractEmail(contract: UploadableContract) {
   })}`;
 
   try {
+    const siteConfig = await getSiteConfig();
     const email = ForeignUserTemplate({
+      site: siteConfig,
       locale: "en",
       preview: `${contract.event.client.name} sent the signed contract ${contract.contractNumber ?? ""}`,
       heading: replaced ? "Signed contract replaced" : "Signed contract received",
@@ -367,7 +369,8 @@ async function sendSignedContractEmail(contract: UploadableContract) {
 
     const { error } = await sendEmail({
       from: `${siteConfig.name} <contact@rafalski.dev>`,
-      to: ["contact@rafalski.dev"],
+      // the DJ's email from Settings → Business details
+      to: [siteConfig.email],
       subject: `Signed contract ${contract.contractNumber ?? ""} – ${contract.event.client.name}`,
       react: email,
       text: await render(email, { plainText: true }),

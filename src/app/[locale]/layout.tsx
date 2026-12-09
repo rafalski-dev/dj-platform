@@ -4,7 +4,8 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { getMessages, getTranslations } from "next-intl/server";
-import { siteConfig } from "@/config/site";
+import { getSiteConfig } from "@/data/site";
+import { SiteConfigProvider } from "@/components/shared/siteConfigProvider";
 import { Metadata } from "next";
 import { Background } from "@/components/ui/decorations/background";
 import { Toaster } from "@/components/ui/shadcn/toast";
@@ -17,14 +18,16 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations("Metadata");
+  const siteConfig = await getSiteConfig();
+  const brand = { name: siteConfig.name, city: siteConfig.city };
   return {
     metadataBase: new URL(siteConfig.url),
     title: {
-      default: t("title", { name: siteConfig.name }),
+      default: t("title", brand),
       template: `%s | ${siteConfig.name}`,
     },
-    description: t("description", { name: siteConfig.name }),
-    keywords: t("keywords").split(","),
+    description: t("description", brand),
+    keywords: t("keywords", brand).split(","),
     authors: [{ name: siteConfig.name, url: siteConfig.url }],
     creator: siteConfig.name,
     publisher: siteConfig.name,
@@ -34,21 +37,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       alternateLocale: locale === "pl" ? "en_US" : "pl_PL",
       url: locale === "pl" ? `${siteConfig.url}/pl` : siteConfig.url,
       siteName: siteConfig.name,
-      title: t("title", { name: siteConfig.name }),
-      description: t("description", { name: siteConfig.name }),
+      title: t("title", brand),
+      description: t("description", brand),
       images: [
         {
           url: "/og-image.jpg", // 1200x630
           width: 1200,
           height: 630,
-          alt: t("ogAlt", { name: siteConfig.name }),
+          alt: t("ogAlt", brand),
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: t("title", { name: siteConfig.name }),
-      description: t("description", { name: siteConfig.name }),
+      title: t("title", brand),
+      description: t("description", brand),
       images: ["/og-image.jpg"],
     },
   };
@@ -60,7 +63,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     notFound();
   }
 
-  const messages = await getMessages();
+  const [messages, siteConfig] = await Promise.all([getMessages(), getSiteConfig()]);
   return (
     <html
       lang={locale}
@@ -70,8 +73,10 @@ export default async function LocaleLayout({ children, params }: Props) {
       <body className="flex min-h-full flex-col">
         <Background />
         <NextIntlClientProvider messages={messages}>
-          <Toaster />
-          {children}
+          <SiteConfigProvider value={siteConfig}>
+            <Toaster />
+            {children}
+          </SiteConfigProvider>
         </NextIntlClientProvider>
       </body>
     </html>
