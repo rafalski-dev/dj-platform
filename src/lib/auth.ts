@@ -6,7 +6,7 @@ import { db } from "./db";
 import { sendEmail } from "./resend";
 import { linkClientAccount } from "./linkClientAccount";
 import { siteConfig } from "@/config/site";
-import { IS_DEMO_MODE } from "@/constants/demo";
+import { appConfig } from "@/config/app";
 import { ForeignUserTemplate } from "@/templates/emails/foreignUserTemplate";
 import { ResetPasswordTemplate } from "@/templates/emails/resetPasswordTemplate";
 import { VerifyEmailTemplate } from "@/templates/emails/verifyEmailTemplate";
@@ -126,7 +126,7 @@ export const auth = betterAuth({
     enabled: true,
     autoSignIn: false,
     // the demo sends no emails, so a new account there can sign in without the link
-    requireEmailVerification: !IS_DEMO_MODE,
+    requireEmailVerification: appConfig.features.emailVerification,
     revokeSessionsOnPasswordReset: true,
     onExistingUserSignUp: async ({ user }, request) => {
       const locale = getLocaleFromRequest(request);

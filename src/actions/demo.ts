@@ -1,6 +1,7 @@
 "use server";
 
-import { DEMO_ACCOUNTS, DemoRole, IS_DEMO_MODE } from "@/constants/demo";
+import { appConfig } from "@/config/app";
+import { DEMO_ACCOUNTS, DemoRole } from "@/constants/demo";
 import { auth } from "@/lib/auth";
 import { DemoSignInResult } from "@/types/demo";
 import { getTranslations } from "next-intl/server";
@@ -10,7 +11,7 @@ import { headers } from "next/headers";
 export async function signInAsDemoAction(role: DemoRole): Promise<DemoSignInResult> {
   const t = await getTranslations("Auth.Login.demo");
 
-  if (!IS_DEMO_MODE || !process.env.DEMO_ACCOUNTS_PASSWORD) {
+  if (!appConfig.features.demoLogin || !process.env.DEMO_ACCOUNTS_PASSWORD) {
     return { success: false, status: "error", message: t("error") };
   }
 

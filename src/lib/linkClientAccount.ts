@@ -1,6 +1,6 @@
 import "server-only";
 
-import { IS_DEMO_MODE } from "@/constants/demo";
+import { appConfig } from "@/config/app";
 import { db } from "@/lib/db";
 
 type AuthUser = { id: string; email: string; emailVerified: boolean; role?: string | null };
@@ -10,7 +10,8 @@ type AuthUser = { id: string; email: string; emailVerified: boolean; role?: stri
 // someone else's address and see their event. The demo sends no verification emails
 // and its data is fake, so there the check is skipped.
 export async function linkClientAccount(user: AuthUser) {
-  if ((!user.emailVerified && !IS_DEMO_MODE) || user.role === "Admin") return;
+  if ((!user.emailVerified && appConfig.features.emailVerification) || user.role === "Admin")
+    return;
 
   try {
     const alreadyLinked = await db.client.findUnique({
