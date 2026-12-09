@@ -14,6 +14,7 @@ export default async function BusinessDetails() {
       <BusinessDetailsForm
         defaultValues={{
           businessName: businessDetails?.businessName ?? "",
+          logoText: businessDetails?.logoText ?? "",
           firstName: businessDetails?.firstName ?? "",
           lastName: businessDetails?.lastName ?? "",
           email: businessDetails?.email ?? "",

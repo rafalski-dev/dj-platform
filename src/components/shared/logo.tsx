@@ -12,9 +12,9 @@ type LogoProps = {
   href: Pathname;
 };
 
-// The DJ's name from Settings → Business details
+// The logo text from Settings → Business details (the business name when it's empty)
 export function Logo({ iconSize, className, href, ...rest }: LogoProps) {
-  const { name } = useSiteConfig();
+  const { logoText } = useSiteConfig();
 
   return (
     <Link
@@ -23,7 +23,7 @@ export function Logo({ iconSize, className, href, ...rest }: LogoProps) {
       {...rest}
     >
       <AudioLines size={iconSize} className="text-accent" />
-      <span className="font-serif tracking-wider whitespace-nowrap">{name}</span>
+      <span className="font-serif tracking-wider whitespace-nowrap">{logoText}</span>
     </Link>
   );
 }

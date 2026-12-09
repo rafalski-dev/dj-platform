@@ -55,6 +55,11 @@ export type ChangePasswordType = z.infer<ReturnType<typeof changePasswordSchema>
 export function businessDetailsSchema(t: SettingsTranslator) {
   return z.object({
     businessName: z.string().trim(),
+    // optional – the logo shows the business name when it's empty
+    logoText: z
+      .string()
+      .trim()
+      .max(30, { error: t("fields.logoText.tooLong") }),
     firstName: z
       .string()
       .trim()

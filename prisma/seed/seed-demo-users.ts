@@ -30,6 +30,7 @@ async function seedDemoUsers() {
       businessDetails: {
         create: {
           businessName: "DJ Maven",
+          logoText: "Maven",
           firstName: "Maks",
           lastName: "Wiśniewski",
           // the landing, SEO and emails show these (getSiteConfig()) – the demo brand, not a real DJ

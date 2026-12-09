@@ -159,6 +159,8 @@ model Verification {
 model BusinessDetails {
   id                   String      @id @default(cuid())
   businessName         String?
+  // shorter text for the logo (e.g. "Maven" for "DJ Maven") – empty means the business name
+  logoText             String?
   firstName            String
   lastName             String
 

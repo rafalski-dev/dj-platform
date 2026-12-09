@@ -6,6 +6,8 @@ import { cache } from "react";
 export type SiteConfig = {
   // the brand – the business name, or the DJ's full name when there is none
   name: string;
+  // the header and footer logo – a shorter version of the name, or the name itself
+  logoText: string;
   fullName: string;
   // this deployment's address (the same one Better Auth uses)
   url: string;
@@ -20,6 +22,7 @@ export type SiteConfig = {
 // A fresh deployment before the DJ fills in Settings → Business details – placeholders that say what's missing
 const PLACEHOLDER = {
   name: "Your DJ name",
+  logoText: "Your DJ name",
   fullName: "Your DJ name",
   email: "",
   phone: "",
@@ -45,8 +48,11 @@ export const getSiteConfig = cache(async (): Promise<SiteConfig> => {
   const fullName = `${details.firstName} ${details.lastName}`.trim();
   const cityLine = [details.postcode, details.city].filter(Boolean).join(" ");
 
+  const name = details.businessName || fullName;
+
   return {
-    name: details.businessName || fullName,
+    name,
+    logoText: details.logoText || name,
     fullName,
     url,
     email: details.email,

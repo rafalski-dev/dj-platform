@@ -1603,6 +1603,9 @@
         "addonDescription": {
           "tooLong": "Opis może mieć maksymalnie 300 znaków"
         },
+        "logoText": {
+          "tooLong": "Użyj maksymalnie 30 znaków"
+        },
         "socialUrl": {
           "validation": "Podaj pełny link zaczynający się od https://"
         }

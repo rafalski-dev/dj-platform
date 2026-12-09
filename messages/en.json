@@ -1606,6 +1606,9 @@
         "addonDescription": {
           "tooLong": "The description can have up to 300 characters"
         },
+        "logoText": {
+          "tooLong": "Use up to 30 characters"
+        },
         "socialUrl": {
           "validation": "Enter a full link starting with https://"
         }

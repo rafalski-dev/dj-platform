@@ -77,6 +77,7 @@ export async function businessDetailsAction(formData: BusinessDetailsType) {
   const data = {
     ...result.data,
     businessName: result.data.businessName || null,
+    logoText: result.data.logoText || null,
     phone: result.data.phone || null,
     region: result.data.region || null,
     country: result.data.country || null,
