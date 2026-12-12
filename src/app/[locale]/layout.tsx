@@ -30,6 +30,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       template: `%s | ${siteConfig.name}`,
     },
     description: t("description", brand),
+    // noindex, not a robots.txt block – Google has to crawl a page to see it (see app/robots.ts)
+    robots: { index: appConfig.features.indexing, follow: appConfig.features.indexing },
     keywords: t("keywords", brand).split(","),
     authors: [{ name: siteConfig.name, url: siteConfig.url }],
     creator: siteConfig.name,

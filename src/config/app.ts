@@ -17,5 +17,7 @@ export const appConfig = {
     // a new account must confirm its email before signing in and before it's linked with a client;
     // the demo has no emails, so there it's off
     emailVerification: !isDemo,
+    // search engines list the site – not the demo (a made-up DJ with fake data)
+    indexing: !isDemo,
   },
 } as const;
