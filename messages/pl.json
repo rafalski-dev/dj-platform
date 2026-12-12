@@ -1232,6 +1232,7 @@
           "serverMessage": {
             "success": "Usunięto umowę {number}.",
             "notFound": "Ta umowa już nie istnieje.",
+            "demoLocked": "Ta umowa należy do konta demo klienta, więc nie można jej usunąć – korzystają z niego też inni odwiedzający.",
             "inUse": "Nie można usunąć tej umowy, bo zależą od niej inne dane.",
             "unknown": "Coś poszło nie tak. Spróbuj ponownie."
           }
@@ -1718,6 +1719,7 @@
           "serverMessage": {
             "success": "Usunięto wydarzenie {name}.",
             "notFound": "To wydarzenie już nie istnieje.",
+            "demoLocked": "To wydarzenie należy do konta demo klienta, więc nie można go usunąć – korzystają z niego też inni odwiedzający.",
             "inUse": "Nie można usunąć tego wydarzenia, bo ma umowę. Zamiast tego anuluj wydarzenie.",
             "unknown": "Coś poszło nie tak. Spróbuj ponownie."
           }
@@ -2213,6 +2215,7 @@
           "serverMessage": {
             "success": "Klient {name} został usunięty.",
             "notFound": "Ten klient już nie istnieje.",
+            "demoLocked": "To konto demo klienta, więc nie można go usunąć – korzystają z niego też inni odwiedzający.",
             "inUse": "Nie można usunąć klienta, bo jedno z jego wydarzeń ma umowę. Zamiast tego anuluj wydarzenie.",
             "unknown": "Coś poszło nie tak. Spróbuj ponownie."
           }

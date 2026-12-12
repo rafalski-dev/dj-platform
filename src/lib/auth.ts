@@ -18,7 +18,19 @@ import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
 // Demo accounts are shared by everyone who opens the demo – one visitor can't lock the others out
-const DEMO_LOCKED_PATHS = ["/change-password", "/change-email"];
+// (new password or email, a linked Google account with the password unlinked, everyone signed out)
+// or rename them. /delete-user is off anyway, listed in case it's turned on
+const DEMO_LOCKED_PATHS = [
+  "/change-password",
+  "/change-email",
+  "/update-user",
+  "/link-social",
+  "/unlink-account",
+  "/revoke-session",
+  "/revoke-sessions",
+  "/revoke-other-sessions",
+  "/delete-user",
+];
 
 function getLocaleFromRequest(request?: Request) {
   const referer = request?.headers.get("referer");
@@ -56,7 +68,7 @@ export const auth = betterAuth({
       if (session?.user.isDemo) {
         throw new APIError("FORBIDDEN", {
           code: "DEMO_ACCOUNT_LOCKED",
-          message: "Demo accounts can't change their password or email",
+          message: "Demo accounts are shared, so their account settings can't be changed",
         });
       }
     }),

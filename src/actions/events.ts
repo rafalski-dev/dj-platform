@@ -3,6 +3,7 @@
 import { eventDataFormatter, syncEventAddons } from "@/lib/actionHelpers";
 import { adminCheck } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
+import { DEMO_CLIENT_WHERE } from "@/constants/demo";
 import { getDbErrorKind } from "@/lib/prismaErrors";
 import { dateFormatter, formatZodErrors } from "@/lib/utils";
 import { createEventSchema, CreateEventSchema } from "@/validation/events";
@@ -76,6 +77,11 @@ export async function deleteEventAction(eventId: string) {
   let eventName: string;
 
   try {
+    const isDemoEvent = await db.event.count({
+      where: { id: eventId, client: DEMO_CLIENT_WHERE },
+    });
+    if (isDemoEvent) return { status: "demoLocked", success: false, message: t("demoLocked") };
+
     const event = await db.event.delete({ where: { id: eventId } });
     eventName = event.name;
   } catch (error) {

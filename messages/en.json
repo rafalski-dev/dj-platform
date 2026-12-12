@@ -1235,6 +1235,7 @@
           "serverMessage": {
             "success": "Contract {number} has been deleted.",
             "notFound": "This contract no longer exists.",
+            "demoLocked": "This contract belongs to the demo client account, so it can't be deleted – other visitors use it too.",
             "inUse": "This contract can't be deleted because other records still depend on it.",
             "unknown": "Something went wrong. Please try again."
           }
@@ -1908,6 +1909,7 @@
           "serverMessage": {
             "success": "{name} has been deleted.",
             "notFound": "This client no longer exists.",
+            "demoLocked": "This is the demo client account, so it can't be deleted – other visitors use it too.",
             "inUse": "This client can't be deleted because one of their events has a contract. Cancel the event instead.",
             "unknown": "Something went wrong. Please try again."
           }
@@ -2009,6 +2011,7 @@
           "serverMessage": {
             "success": "{name} has been deleted.",
             "notFound": "This event no longer exists.",
+            "demoLocked": "This event belongs to the demo client account, so it can't be deleted – other visitors use it too.",
             "inUse": "This event can't be deleted because it has a contract. Cancel the event instead.",
             "unknown": "Something went wrong. Please try again."
           }

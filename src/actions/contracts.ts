@@ -5,6 +5,7 @@ import { appConfig } from "@/config/app";
 import { adminCheck } from "@/lib/auth-helpers";
 import { buildContractPdf } from "@/lib/contractPdf";
 import { db } from "@/lib/db";
+import { DEMO_CLIENT_WHERE } from "@/constants/demo";
 import { getDbErrorKind } from "@/lib/prismaErrors";
 import { r2 } from "@/lib/r2";
 import { formatZodErrors } from "@/lib/utils";
@@ -80,6 +81,11 @@ export async function deleteContractAction(contractId: string) {
   let contractNumber: string;
 
   try {
+    const isDemoContract = await db.contract.count({
+      where: { id: contractId, event: { client: DEMO_CLIENT_WHERE } },
+    });
+    if (isDemoContract) return { status: "demoLocked", success: false, message: t("demoLocked") };
+
     const contract = await db.contract.delete({ where: { id: contractId } });
     contractNumber = contract.contractNumber ?? "";
   } catch (error) {

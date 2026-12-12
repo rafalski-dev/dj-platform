@@ -37,6 +37,11 @@ export function AccountEmailDetails({ currentEmail }: { currentEmail: string }) 
       callbackURL: getPathname({ href: "/admin/settings/account-details", locale }),
     });
 
+    if (error?.code === "DEMO_ACCOUNT_LOCKED") {
+      toast.add({ type: "error", title: "A demo account can't change its email." });
+      return;
+    }
+
     if (error) {
       toast.add({ type: "error", title: "Couldn't send the link", description: error.message });
       return;
