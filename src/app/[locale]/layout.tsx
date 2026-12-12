@@ -35,7 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "website",
       locale: locale === "pl" ? "pl_PL" : "en_US",
       alternateLocale: locale === "pl" ? "en_US" : "pl_PL",
-      url: locale === "pl" ? `${siteConfig.url}/pl` : siteConfig.url,
+      // the default language has no prefix (routing.ts – "as-needed")
+      url: locale === routing.defaultLocale ? siteConfig.url : `${siteConfig.url}/${locale}`,
       siteName: siteConfig.name,
       title: t("title", brand),
       description: t("description", brand),

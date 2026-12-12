@@ -1,8 +1,10 @@
+import { appConfig } from "@/config/app";
 import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
   locales: ["en", "pl"],
-  defaultLocale: "en",
+  // per deployment – see appConfig
+  defaultLocale: appConfig.defaultLocale,
   localePrefix: "as-needed",
   localeDetection: false,
   pathnames: {
