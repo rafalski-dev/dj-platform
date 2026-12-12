@@ -445,6 +445,8 @@
         "description": "Wersja demo – zobacz aplikację bez zakładania konta.",
         "adminBtn": "Zaloguj jako admin",
         "clientBtn": "Zaloguj jako klient",
+        "adminHint": "Strona DJ-a: klienci, wydarzenia, zapytania, umowy i playlisty.",
+        "clientHint": "Strona klienta ({name}): szczegóły wydarzenia, umowa i playlista.",
         "error": "Nie udało się zalogować do wersji demo. Spróbuj ponownie."
       }
     },

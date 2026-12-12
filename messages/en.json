@@ -445,6 +445,8 @@
         "description": "Demo version – explore the app without creating an account.",
         "adminBtn": "Sign in as admin",
         "clientBtn": "Sign in as client",
+        "adminHint": "The DJ's side: clients, events, inquiries, contracts and playlists.",
+        "clientHint": "The client's side ({name}): event details, contract and playlist.",
         "error": "Couldn't sign in to the demo. Please try again."
       }
     },
