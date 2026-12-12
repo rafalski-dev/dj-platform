@@ -21,6 +21,7 @@ import {
 import { TZDate } from "@date-fns/tz";
 import { format } from "date-fns";
 import { getLocale, getTranslations } from "next-intl/server";
+import { appConfig } from "@/config/app";
 import z from "zod";
 
 export async function checkDateAction(date: Date): Promise<CheckDateResult> {
@@ -147,7 +148,9 @@ export async function sendContactFormAction(formData: ContactSchema): Promise<Co
     console.error("Inquiry notification email failed", err);
   }
 
-  return { success: true, status: "success", message: t("serverMessage.success") };
+  // the demo sends no emails – nobody will "contact you shortly", so say where the inquiry went
+  const messageKey = appConfig.features.sendEmails ? "success" : "successDemo";
+  return { success: true, status: "success", message: t(`serverMessage.${messageKey}`) };
 }
 
 export async function subscribeNewsletterAction(email: string): Promise<NewsletterResult> {

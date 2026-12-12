@@ -1,6 +1,7 @@
 "use server";
 
 import { PutObjectCommand } from "@aws-sdk/client-s3";
+import { appConfig } from "@/config/app";
 import { adminCheck } from "@/lib/auth-helpers";
 import { buildContractPdf } from "@/lib/contractPdf";
 import { db } from "@/lib/db";
@@ -140,10 +141,17 @@ export async function sendContractAction(contractId: string) {
   const isEmailSent = await sendContractReadyEmail(contract);
   const number = contract.contractNumber ?? "";
 
+  // the demo sends no emails – don't tell the DJ the client got one
+  const messageKey = !appConfig.features.sendEmails
+    ? "successDemo"
+    : isEmailSent
+      ? "success"
+      : "successNoEmail";
+
   return {
     success: true,
     status: "success",
-    message: isEmailSent ? t("success", { number }) : t("successNoEmail", { number }),
+    message: t(messageKey, { number }),
   };
 }
 

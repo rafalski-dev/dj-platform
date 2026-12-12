@@ -282,6 +282,7 @@
           "validationError": "Sprawdź zaznaczone pola i spróbuj ponownie.",
           "sendingError": "Coś poszło nie tak podczas wysyłania formularza. Spróbuj ponownie.",
           "success": "Gratulacje! Formularz wysłany. Wkrótce się odezwę.",
+          "successDemo": "Zapytanie zostało zapisane. To wersja demo, więc mail nie został wysłany – zaloguj się jako admin, a zobaczysz je w Zapytaniach.",
           "serverError": "Coś poszło nie tak. Spróbuj ponownie.",
           "tooManyRequests": "Za dużo prób. Spróbuj ponownie za {minutes, plural, one {# minutę} few {# minuty} many {# minut} other {# minuty}} albo zadzwoń: {phone}"
         },
@@ -540,7 +541,9 @@
         "server": {
           "success": {
             "title": "Sprawdź skrzynkę",
-            "description": "Wysłaliśmy Ci email z instrukcjami resetowania hasła."
+            "description": "Wysłaliśmy Ci email z instrukcjami resetowania hasła.",
+            "demoTitle": "Wersja demo",
+            "demoDescription": "W wersji demo maile nie są wysyłane, więc link do zmiany hasła do Ciebie nie dotrze."
           },
           "error": {
             "title": "Coś poszło nie tak",
@@ -1268,6 +1271,7 @@
           },
           "serverMessage": {
             "success": "Wysłano umowę {number}.",
+            "successDemo": "Wysłano umowę {number}. To wersja demo, więc klient nie dostał maila.",
             "notFound": "Ta umowa już nie istnieje.",
             "alreadySent": "Ta umowa została już wysłana.",
             "successNoEmail": "Wysłano umowę {number}, ale mail do klienta nie doszedł. Daj mu znać sam.",
@@ -2301,6 +2305,7 @@
           },
           "serverMessage": {
             "success": "Utworzono wydarzenie i wysłano klientowi maila z potwierdzeniem.",
+            "successDemo": "Utworzono wydarzenie. To wersja demo, więc mail do klienta nie został wysłany.",
             "notFound": "To zapytanie już nie istnieje.",
             "alreadyHandled": "To zapytanie zostało już rozpatrzone.",
             "dateTaken": "Na ten dzień jest już wydarzenie.",

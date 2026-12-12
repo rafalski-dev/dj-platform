@@ -117,10 +117,17 @@ export async function acceptInquiryAction(inquiryId: string) {
   // The event already exists – a failed email only changes the message for the DJ
   const isEmailSent = await sendInquiryAcceptedEmail(accepted.inquiry, accepted.hasAccount);
 
+  // the demo sends no emails – don't tell the DJ the client got one
+  const messageKey = !appConfig.features.sendEmails
+    ? "successDemo"
+    : isEmailSent
+      ? "success"
+      : "successNoEmail";
+
   return {
     success: true,
     status: "success",
-    message: t(isEmailSent ? "success" : "successNoEmail"),
+    message: t(messageKey),
     eventId: accepted.eventId,
   };
 }

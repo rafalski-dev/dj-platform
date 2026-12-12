@@ -13,6 +13,7 @@ import { Spinner } from "@/components/ui/shadcn/spinner";
 import { toast } from "@/components/ui/shadcn/toast";
 import { getPathname, Link } from "@/i18n/navigation";
 import { authClient } from "@/lib/auth-client";
+import { appConfig } from "@/config/app";
 import { createResetPasswordSchema } from "@/validation/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
@@ -67,10 +68,20 @@ export default function ResetPassword() {
       return;
     }
 
+    // the demo sends no emails – "check your inbox" would send the visitor looking for nothing
+    const isEmailSent = appConfig.features.sendEmails;
     toast.add({
       type: "warning",
-      title: t("ResetPassword.form.server.success.title"),
-      description: t("ResetPassword.form.server.success.description"),
+      title: t(
+        isEmailSent
+          ? "ResetPassword.form.server.success.title"
+          : "ResetPassword.form.server.success.demoTitle",
+      ),
+      description: t(
+        isEmailSent
+          ? "ResetPassword.form.server.success.description"
+          : "ResetPassword.form.server.success.demoDescription",
+      ),
       timeout: 8000,
     });
     reset();

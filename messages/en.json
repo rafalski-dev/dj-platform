@@ -282,6 +282,7 @@
           "validationError": "Please check the highlighted fields and please try again.",
           "sendingError": "Something went wrong while sending your form. Please try again.",
           "success": "Congratulations! Form submitted. I will contact you shortly.",
+          "successDemo": "Your inquiry has been saved. This is a demo, so no email was sent – sign in as admin to see it under Inquiries.",
           "serverError": "Something went wrong. Please try again.",
           "tooManyRequests": "Too many attempts. Try again in {minutes, plural, one {# minute} other {# minutes}} or call me: {phone}"
         },
@@ -540,7 +541,9 @@
         "server": {
           "success": {
             "title": "Check your inbox",
-            "description": "We've sent you an email with instructions to reset your password."
+            "description": "We've sent you an email with instructions to reset your password.",
+            "demoTitle": "Demo version",
+            "demoDescription": "No email is sent in the demo, so a password reset link can't reach you."
           },
           "error": {
             "title": "Something went wrong",
@@ -1271,6 +1274,7 @@
           },
           "serverMessage": {
             "success": "Contract {number} has been sent.",
+            "successDemo": "Contract {number} has been sent. This is a demo, so the client didn't get an email.",
             "notFound": "This contract no longer exists.",
             "alreadySent": "This contract has already been sent.",
             "successNoEmail": "Contract {number} has been sent, but the email to the client failed. Let them know yourself.",
@@ -2304,6 +2308,7 @@
           },
           "serverMessage": {
             "success": "The event was created and the client got a confirmation email.",
+            "successDemo": "The event was created. This is a demo, so no email was sent to the client.",
             "notFound": "This inquiry no longer exists.",
             "alreadyHandled": "This inquiry has already been handled.",
             "dateTaken": "There's already an event on this day.",
