@@ -87,15 +87,7 @@ function pickSongs(list: SeedSong[], offset: number, count: number) {
   return Array.from({ length: count }, (_, i) => list[(offset + i) % list.length]);
 }
 
-async function seedingSongsData() {
-  // only the local database, or any database when it is the demo (NEXT_PUBLIC_DEMO_MODE)
-  if (
-    !process.env.DATABASE_URL?.includes("localhost") &&
-    process.env.NEXT_PUBLIC_DEMO_MODE !== "true"
-  ) {
-    throw new Error("Seeds run only on localhost or in the demo");
-  }
-
+export async function seedSongs() {
   const playlists = await db.playlist.findMany({
     select: { id: true, event: { select: { type: true } } },
     orderBy: { createdAt: "asc" },
@@ -132,13 +124,3 @@ async function seedingSongsData() {
 
   console.log(`Created ${count} songs in ${playlists.length} playlists`);
 }
-
-seedingSongsData()
-  .then(async () => {
-    await db.$disconnect();
-  })
-  .catch(async (err) => {
-    console.error(err);
-    await db.$disconnect();
-    process.exit(1);
-  });

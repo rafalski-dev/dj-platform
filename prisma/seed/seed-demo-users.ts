@@ -4,14 +4,7 @@ import { hashPassword } from "better-auth/crypto";
 import { Role } from "../../generated";
 
 // Run last – the client account is linked with the client from seed-clients.ts
-async function seedDemoUsers() {
-  // only the local database, or any database when it is the demo (NEXT_PUBLIC_DEMO_MODE)
-  if (
-    !process.env.DATABASE_URL?.includes("localhost") &&
-    process.env.NEXT_PUBLIC_DEMO_MODE !== "true"
-  ) {
-    throw new Error("Seeds run only on localhost or in the demo");
-  }
+export async function seedDemoUsers() {
   if (!process.env.DEMO_ACCOUNTS_PASSWORD) {
     throw new Error("DEMO_ACCOUNTS_PASSWORD is missing in .env");
   }
@@ -76,13 +69,3 @@ async function seedDemoUsers() {
 
   console.log(`Created demo users: ${admin.email}, ${client.email}`);
 }
-
-seedDemoUsers()
-  .then(async () => {
-    await db.$disconnect();
-  })
-  .catch(async (error) => {
-    console.error(error);
-    await db.$disconnect();
-    process.exit(1);
-  });

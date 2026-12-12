@@ -77,14 +77,6 @@ const addonsData: SeedAddon[] = [
 ];
 
 export async function seedAddons() {
-  // only the local database, or any database when it is the demo (NEXT_PUBLIC_DEMO_MODE)
-  if (
-    !process.env.DATABASE_URL?.includes("localhost") &&
-    process.env.NEXT_PUBLIC_DEMO_MODE !== "true"
-  ) {
-    throw new Error("Seeds run only on localhost or in the demo");
-  }
-
   // an add-on used by an event can't be deleted (onDelete: Restrict), so the links go first
   await db.eventAddons.deleteMany();
   await db.addon.deleteMany();
@@ -93,13 +85,3 @@ export async function seedAddons() {
 
   console.log(`Seeded ${count} add-ons`);
 }
-
-seedAddons()
-  .then(async () => {
-    await db.$disconnect();
-  })
-  .catch(async (error) => {
-    console.error(error);
-    await db.$disconnect();
-    process.exit(1);
-  });

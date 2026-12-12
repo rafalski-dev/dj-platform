@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
+    "seed": "tsx prisma/seed/run.ts",
     "vercel-build": "prisma generate && ([ \"$VERCEL_ENV\" != production ] || prisma migrate deploy) && next build",
     "start": "next start",
     "lint": "eslint",

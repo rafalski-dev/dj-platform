@@ -615,15 +615,7 @@ function toWeddingCreate(date: string, { ceremonyTime, ...wedding }: SeedWedding
   };
 }
 
-async function seedingEventsData() {
-  // only the local database, or any database when it is the demo (NEXT_PUBLIC_DEMO_MODE)
-  if (
-    !process.env.DATABASE_URL?.includes("localhost") &&
-    process.env.NEXT_PUBLIC_DEMO_MODE !== "true"
-  ) {
-    throw new Error("Seeds run only on localhost or in the demo");
-  }
-
+export async function seedEvents() {
   const clients = await db.client.findMany({ select: { id: true, name: true } });
   const addons = await db.addon.findMany({ select: { id: true, namePl: true, price: true } });
   const packages = await db.package.findMany({ select: { id: true, namePl: true } });
@@ -694,13 +686,3 @@ async function seedingEventsData() {
 
   console.log(`Created ${events.length} events`);
 }
-
-seedingEventsData()
-  .then(async () => {
-    await db.$disconnect();
-  })
-  .catch(async (err) => {
-    console.error(err);
-    await db.$disconnect();
-    process.exit(1);
-  });

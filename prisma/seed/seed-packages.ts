@@ -27,15 +27,7 @@ const packagesData: Prisma.PackageCreateInput[] = [
   },
 ];
 
-async function seedPackages() {
-  // only the local database, or any database when it is the demo (NEXT_PUBLIC_DEMO_MODE)
-  if (
-    !process.env.DATABASE_URL?.includes("localhost") &&
-    process.env.NEXT_PUBLIC_DEMO_MODE !== "true"
-  ) {
-    throw new Error("Seeds run only on localhost or in the demo");
-  }
-
+export async function seedPackages() {
   // a package used by an event can't be deleted (onDelete: Restrict), so the links go first
   await db.event.updateMany({ data: { packageId: null } });
   await db.package.deleteMany();
@@ -47,13 +39,3 @@ async function seedPackages() {
 
   console.log(`Seeded ${packagesData.length} packages`);
 }
-
-seedPackages()
-  .then(async () => {
-    await db.$disconnect();
-  })
-  .catch(async (error) => {
-    console.error(error);
-    await db.$disconnect();
-    process.exit(1);
-  });
