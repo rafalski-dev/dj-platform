@@ -9,6 +9,9 @@ import { SiteConfigProvider } from "@/components/shared/siteConfigProvider";
 import { Metadata } from "next";
 import { Background } from "@/components/ui/decorations/background";
 import { Toaster } from "@/components/ui/shadcn/toast";
+import { DemoBanner } from "@/components/shared/demoBanner";
+import { appConfig } from "@/config/app";
+import { cn } from "@/lib/utils";
 
 type Props = {
   children: React.ReactNode;
@@ -68,14 +71,15 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html
       lang={locale}
-      className={`dark ${cormorant.variable} ${manrope.variable}`}
+      className={cn("dark", appConfig.isDemo && "demo", cormorant.variable, manrope.variable)}
       data-scroll-behavior="smooth"
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col pt-(--demo-bar)">
         <Background />
         <NextIntlClientProvider messages={messages}>
           <SiteConfigProvider value={siteConfig}>
             <Toaster />
+            {appConfig.isDemo && <DemoBanner />}
             {children}
           </SiteConfigProvider>
         </NextIntlClientProvider>

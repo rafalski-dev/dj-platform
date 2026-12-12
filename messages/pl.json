@@ -703,6 +703,12 @@
     "description": "Strona, której szukasz, nie istnieje lub została przeniesiona. Sprawdź adres albo wróć na stronę główną.",
     "action": "Wróć na stronę główną"
   },
+  "DemoBanner": {
+    "label": "Wersja demo",
+    "description": "dane resetują się co noc, maile nie są wysyłane",
+    "github": "Kod na GitHubie",
+    "newTab": "(otwiera się w nowej karcie)"
+  },
   "Metadata": {
     "title": "DJ i wodzirej na wesele {city} | {name}",
     "description": "{name} — DJ i wodzirej na wesela i imprezy – {city} i okolice. Muzyka, światło oraz największe hity przez całą noc — 12 lat i ponad 380 zagranych imprez.",

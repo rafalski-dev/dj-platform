@@ -703,6 +703,12 @@
     "description": "The page you're looking for doesn't exist or has been moved. Check the address or go back to the homepage.",
     "action": "Back to homepage"
   },
+  "DemoBanner": {
+    "label": "Demo version",
+    "description": "the data resets every night and no emails are sent",
+    "github": "Code on GitHub",
+    "newTab": "(opens in a new tab)"
+  },
   "Metadata": {
     "title": "Wedding DJ and MC in {city} | {name}",
     "description": "{name} — wedding & event DJ and host in {city} and the surrounding region. Music, lighting and hosting of the highest class, backed by 12 years and 380+ events.",

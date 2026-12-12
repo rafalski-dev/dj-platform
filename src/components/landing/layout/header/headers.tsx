@@ -12,7 +12,7 @@ export async function HeaderLanding() {
   const navItems = await getLandingNavItems();
 
   return (
-    <header className="bg-background/70 border-border fixed top-0 left-0 z-50 w-full border-b backdrop-blur-md">
+    <header className="bg-background/70 border-border fixed top-(--demo-bar) left-0 z-50 w-full border-b backdrop-blur-md">
       <Wrapper>
         <div className="flex items-center justify-between py-4">
           <div className="flex w-full items-center justify-between">
@@ -40,10 +40,10 @@ export async function HeaderSimple({ variant }: { variant: "privacy" | "auth" })
   return (
     <header
       className={cn(
-        "top-0 left-0 z-50 w-full",
+        "left-0 z-50 w-full",
         isPrivacy
-          ? "bg-background/70 border-border fixed border-b backdrop-blur-md"
-          : "absolute bg-transparent",
+          ? "bg-background/70 border-border fixed top-(--demo-bar) border-b backdrop-blur-md"
+          : "absolute top-0 bg-transparent",
       )}
     >
       <Wrapper>
