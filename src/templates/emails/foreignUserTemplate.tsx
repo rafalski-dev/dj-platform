@@ -13,9 +13,9 @@ import {
   Text,
 } from "@react-email/components";
 import { ForeignUserTemplateProps } from "@/types/template";
-import { siteConfig } from "@/config/site";
 
 export function ForeignUserTemplate({
+  site,
   locale,
   preview,
   heading,
@@ -32,7 +32,7 @@ export function ForeignUserTemplate({
         <Container style={container}>
           <Row>
             <Column style={cardPad}>
-              <Text style={brand}>{siteConfig.name}</Text>
+              <Text style={brand}>{site.name}</Text>
               <Heading style={headingStyle}>{heading}</Heading>
 
               {paragraphs.map((paragraph) => (
@@ -58,7 +58,7 @@ export function ForeignUserTemplate({
               <Hr style={hr} />
 
               {footnote && <Text style={footnoteStyle}>{footnote}</Text>}
-              <Text style={footnoteStyle}>{siteConfig.url}</Text>
+              <Text style={footnoteStyle}>{site.url}</Text>
             </Column>
           </Row>
         </Container>

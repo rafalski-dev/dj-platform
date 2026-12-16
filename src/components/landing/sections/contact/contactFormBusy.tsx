@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/shadcn/button";
-import { siteConfig } from "@/config/site";
+import { useSiteConfig } from "@/hooks/useSiteConfig";
 import { CalendarX, PhoneIcon } from "lucide-react";
 import { ContactFormStatus } from "./contactFormStatus";
 
@@ -20,6 +20,8 @@ export function ContactFormBusy({
   otherDateBtnMessage,
   onOtherDate,
 }: ContactFormBusyProps) {
+  const { phone } = useSiteConfig();
+
   return (
     <ContactFormStatus
       icon={<CalendarX size={30} />}
@@ -27,10 +29,12 @@ export function ContactFormBusy({
       title={title}
       description={description}
     >
-      <Button nativeButton={false} render={<a href={`tel:${siteConfig.contact.number}`} />}>
-        <PhoneIcon />
-        {callBtnMessage}
-      </Button>
+      {phone && (
+        <Button nativeButton={false} render={<a href={`tel:${phone}`} />}>
+          <PhoneIcon />
+          {callBtnMessage}
+        </Button>
+      )}
       <Button variant="outline" onClick={onOtherDate}>
         {otherDateBtnMessage}
       </Button>

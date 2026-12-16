@@ -3,20 +3,22 @@ import { getLandingNavItems } from "@/data/landingPage";
 import { Logo } from "@/components/shared/logo";
 import { Wrapper } from "@/components/shared/wrapper";
 import { FooterSection } from "./footerSection";
-import { socialMedia } from "@/constants/socialMedia";
+import { getSocialMedia } from "@/constants/socialMedia";
 import { getTranslations } from "next-intl/server";
 import { FooterSocialSection } from "./footerSocialSection";
-import { siteConfig } from "@/config/site";
+import { getSiteConfig } from "@/data/site";
 import { getCurrentYear } from "@/lib/utils";
 
 // landing – full footer; privacy (terms, privacy policy) – no description and no section links,
 // an empty cell keeps the client and social columns where they are on the landing
 export async function Footer({ variant = "landing" }: { variant?: "landing" | "privacy" }) {
   const isLanding = variant === "landing";
-  const [t, navItems] = await Promise.all([
+  const [t, navItems, siteConfig] = await Promise.all([
     getTranslations("LandingPage.Footer"),
     isLanding ? getLandingNavItems() : [],
+    getSiteConfig(),
   ]);
+  const socialMedia = getSocialMedia(siteConfig.socialMedia);
 
   return (
     <footer className="border-border border-t pt-15 pb-8">
@@ -33,7 +35,9 @@ export async function Footer({ variant = "landing" }: { variant?: "landing" | "p
             </div>
             {isLanding ? <FooterSection title={t("navTitle")} linksList={navItems} /> : <div />}
             <FooterSection title={t("clientTitle")} linksList={clientItems} />
-            <FooterSocialSection title={t("socialTitle")} linksList={socialMedia} />
+            {socialMedia.length > 0 && (
+              <FooterSocialSection title={t("socialTitle")} linksList={socialMedia} />
+            )}
           </div>
           <div className="border-border text-popover-foreground flex justify-between border-t pt-7">
             <p className="text-sm">

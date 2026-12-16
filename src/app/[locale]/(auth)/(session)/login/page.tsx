@@ -16,7 +16,7 @@ import { Separator } from "@/components/ui/shadcn/separator";
 import { Spinner } from "@/components/ui/shadcn/spinner";
 import { toast } from "@/components/ui/shadcn/toast";
 import { getPathname, Link, useRouter } from "@/i18n/navigation";
-import { IS_DEMO_MODE } from "@/constants/demo";
+import { appConfig } from "@/config/app";
 import { authClient } from "@/lib/auth-client";
 import { getErrorTranslation } from "@/lib/utils";
 import { createLoginSchema } from "@/validation/auth";
@@ -139,7 +139,9 @@ function LoginCard() {
         </h1>
         <CardDescription>{t("Login.description")}</CardDescription>
 
-        {IS_DEMO_MODE && <DemoLoginButtons disabled={isGoogleSubmitting || isSubmitting} />}
+        {appConfig.features.demoLogin && (
+          <DemoLoginButtons disabled={isGoogleSubmitting || isSubmitting} />
+        )}
 
         <Button
           className="my-5 w-full gap-3 text-[15px]"

@@ -159,6 +159,8 @@ model Verification {
 model BusinessDetails {
   id                   String      @id @default(cuid())
   businessName         String?
+  // shorter text for the logo (e.g. "Maven" for "DJ Maven") – empty means the business name
+  logoText             String?
   firstName            String
   lastName             String
 
@@ -170,6 +172,11 @@ model BusinessDetails {
   city                 String?
   region               String?
   country              String?
+
+  // links shown in the landing footer – an empty one hides its icon
+  instagramUrl         String?
+  facebookUrl          String?
+  youtubeUrl           String?
 
   userId               String       @unique
   user                 User         @relation(fields: [userId], references: [id], onDelete: Cascade)

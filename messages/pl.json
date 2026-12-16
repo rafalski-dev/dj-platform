@@ -28,7 +28,7 @@
     },
     "Hero": {
       "sectionLabel": "DJ oraz wodzirej",
-      "title": "DJ i wodzirej na wesele – Lublin i całe Lubelskie",
+      "title": "DJ i wodzirej na wesele – {city} i okolice",
       "sectionDescriptionNarrow": "Wesele, które Wasi goście zapamiętają na lata. Dbam o to, by Wasz wieczór miał idealny rytm — od wzruszeń po parkietowe szaleństwo.",
       "sectionDescriptionWide": "Wesele, które Wasi goście zapamiętają na lata. Dbam o to, by Wasz wieczór miał idealny rytm — od wzruszających, intymnych momentów po parkietowe szaleństwo, które trwa do białego rana.",
       "rating": "Ocena",
@@ -167,8 +167,8 @@
       "hideButton": "Ukryj",
       "title": "Zapytaj AI",
       "close": "Ukryj czat",
-      "welcome": "Cześć! Jestem asystentem AI DJ MAVEN. Zapytaj o cokolwiek albo sprawdź, czy Twój termin jest jeszcze wolny.",
-      "assistantLabel": "Asystent AI DJ MAVEN",
+      "welcome": "Cześć! Jestem asystentem AI {name}. Zapytaj o cokolwiek albo sprawdź, czy Twój termin jest jeszcze wolny.",
+      "assistantLabel": "Asystent AI {name}",
       "userLabel": "Ty",
       "suggestedTitle": "Popularne pytania",
       "suggested": {
@@ -282,6 +282,7 @@
           "validationError": "Sprawdź zaznaczone pola i spróbuj ponownie.",
           "sendingError": "Coś poszło nie tak podczas wysyłania formularza. Spróbuj ponownie.",
           "success": "Gratulacje! Formularz wysłany. Wkrótce się odezwę.",
+          "successDemo": "Zapytanie zostało zapisane. To wersja demo, więc mail nie został wysłany – zaloguj się jako admin, a zobaczysz je w Zapytaniach.",
           "serverError": "Coś poszło nie tak. Spróbuj ponownie.",
           "tooManyRequests": "Za dużo prób. Spróbuj ponownie za {minutes, plural, one {# minutę} few {# minuty} many {# minut} other {# minuty}} albo zadzwoń: {phone}"
         },
@@ -445,6 +446,8 @@
         "description": "Wersja demo – zobacz aplikację bez zakładania konta.",
         "adminBtn": "Zaloguj jako admin",
         "clientBtn": "Zaloguj jako klient",
+        "adminHint": "Strona DJ-a: klienci, wydarzenia, zapytania, umowy i playlisty.",
+        "clientHint": "Strona klienta ({name}): szczegóły wydarzenia, umowa i playlista.",
         "error": "Nie udało się zalogować do wersji demo. Spróbuj ponownie."
       }
     },
@@ -538,7 +541,9 @@
         "server": {
           "success": {
             "title": "Sprawdź skrzynkę",
-            "description": "Wysłaliśmy Ci email z instrukcjami resetowania hasła."
+            "description": "Wysłaliśmy Ci email z instrukcjami resetowania hasła.",
+            "demoTitle": "Wersja demo",
+            "demoDescription": "W wersji demo maile nie są wysyłane, więc link do zmiany hasła do Ciebie nie dotrze."
           },
           "error": {
             "title": "Coś poszło nie tak",
@@ -703,11 +708,17 @@
     "description": "Strona, której szukasz, nie istnieje lub została przeniesiona. Sprawdź adres albo wróć na stronę główną.",
     "action": "Wróć na stronę główną"
   },
+  "DemoBanner": {
+    "label": "Wersja demo",
+    "description": "dane resetują się co noc, maile nie są wysyłane",
+    "github": "Kod na GitHubie",
+    "newTab": "(otwiera się w nowej karcie)"
+  },
   "Metadata": {
-    "title": "DJ i wodzirej na wesele Lublin | {name}",
-    "description": "{name} — DJ i wodzirej na wesela i imprezy w Lublinie i całym Lubelskiem. Muzyka, światło oraz największe hity przez całą noc — 12 lat i ponad 380 zagranych imprez.",
-    "keywords": "dj na wesele lublin,wodzirej lublin,dj lubelskie,dj,wodzirej,wesele,konferansjer,impreza",
-    "ogAlt": "{name} — DJ i wodzirej na wesela i imprezy w Lublinie i całym Lubelskiem",
+    "title": "DJ i wodzirej na wesele {city} | {name}",
+    "description": "{name} — DJ i wodzirej na wesela i imprezy – {city} i okolice. Muzyka, światło oraz największe hity przez całą noc — 12 lat i ponad 380 zagranych imprez.",
+    "keywords": "dj na wesele {city},wodzirej {city},dj,wodzirej,wesele,konferansjer,impreza",
+    "ogAlt": "{name} — DJ i wodzirej na wesela i imprezy – {city} i okolice",
     "terms": {
       "title": "Regulamin",
       "description": "Regulamin korzystania z serwisu {name} — zasady, zakres usług, własność intelektualna i kontakt."
@@ -1221,6 +1232,7 @@
           "serverMessage": {
             "success": "Usunięto umowę {number}.",
             "notFound": "Ta umowa już nie istnieje.",
+            "demoLocked": "Ta umowa należy do konta demo klienta, więc nie można jej usunąć – korzystają z niego też inni odwiedzający.",
             "inUse": "Nie można usunąć tej umowy, bo zależą od niej inne dane.",
             "unknown": "Coś poszło nie tak. Spróbuj ponownie."
           }
@@ -1260,6 +1272,7 @@
           },
           "serverMessage": {
             "success": "Wysłano umowę {number}.",
+            "successDemo": "Wysłano umowę {number}. To wersja demo, więc klient nie dostał maila.",
             "notFound": "Ta umowa już nie istnieje.",
             "alreadySent": "Ta umowa została już wysłana.",
             "successNoEmail": "Wysłano umowę {number}, ale mail do klienta nie doszedł. Daj mu znać sam.",
@@ -1602,6 +1615,12 @@
         },
         "addonDescription": {
           "tooLong": "Opis może mieć maksymalnie 300 znaków"
+        },
+        "logoText": {
+          "tooLong": "Użyj maksymalnie 30 znaków"
+        },
+        "socialUrl": {
+          "validation": "Podaj pełny link zaczynający się od https://"
         }
       }
     },
@@ -1700,6 +1719,7 @@
           "serverMessage": {
             "success": "Usunięto wydarzenie {name}.",
             "notFound": "To wydarzenie już nie istnieje.",
+            "demoLocked": "To wydarzenie należy do konta demo klienta, więc nie można go usunąć – korzystają z niego też inni odwiedzający.",
             "inUse": "Nie można usunąć tego wydarzenia, bo ma umowę. Zamiast tego anuluj wydarzenie.",
             "unknown": "Coś poszło nie tak. Spróbuj ponownie."
           }
@@ -2195,6 +2215,7 @@
           "serverMessage": {
             "success": "Klient {name} został usunięty.",
             "notFound": "Ten klient już nie istnieje.",
+            "demoLocked": "To konto demo klienta, więc nie można go usunąć – korzystają z niego też inni odwiedzający.",
             "inUse": "Nie można usunąć klienta, bo jedno z jego wydarzeń ma umowę. Zamiast tego anuluj wydarzenie.",
             "unknown": "Coś poszło nie tak. Spróbuj ponownie."
           }
@@ -2287,6 +2308,7 @@
           },
           "serverMessage": {
             "success": "Utworzono wydarzenie i wysłano klientowi maila z potwierdzeniem.",
+            "successDemo": "Utworzono wydarzenie. To wersja demo, więc mail do klienta nie został wysłany.",
             "notFound": "To zapytanie już nie istnieje.",
             "alreadyHandled": "To zapytanie zostało już rozpatrzone.",
             "dateTaken": "Na ten dzień jest już wydarzenie.",

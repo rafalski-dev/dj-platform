@@ -28,7 +28,7 @@
     },
     "Hero": {
       "sectionLabel": "Dj & Master of ceremonies",
-      "title": "Wedding DJ and MC – Lublin and the surrounding region",
+      "title": "Wedding DJ and MC – {city} and the surrounding region",
       "sectionDescriptionNarrow": "A wedding your guests will remember for years. Every entrance, dance, and tear of joy happens at exactly the right moment.",
       "sectionDescriptionWide": "A wedding your guests will remember for years. With years of experience reading the room, I make sure every entrance, dance, and tear of joy happens at exactly the right moment.",
       "rating": "Rated",
@@ -167,8 +167,8 @@
       "hideButton": "Hide",
       "title": "Ask AI",
       "close": "Hide chat",
-      "welcome": "Hi! I'm the DJ MAVEN AI assistant. Ask me anything about DJ MAVEN, or check if your date is still free.",
-      "assistantLabel": "DJ MAVEN AI Assistant",
+      "welcome": "Hi! I'm the {name} AI assistant. Ask me anything about {name}, or check if your date is still free.",
+      "assistantLabel": "{name} AI Assistant",
       "userLabel": "You",
       "suggestedTitle": "Popular questions",
       "suggested": {
@@ -282,6 +282,7 @@
           "validationError": "Please check the highlighted fields and please try again.",
           "sendingError": "Something went wrong while sending your form. Please try again.",
           "success": "Congratulations! Form submitted. I will contact you shortly.",
+          "successDemo": "Your inquiry has been saved. This is a demo, so no email was sent – sign in as admin to see it under Inquiries.",
           "serverError": "Something went wrong. Please try again.",
           "tooManyRequests": "Too many attempts. Try again in {minutes, plural, one {# minute} other {# minutes}} or call me: {phone}"
         },
@@ -445,6 +446,8 @@
         "description": "Demo version – explore the app without creating an account.",
         "adminBtn": "Sign in as admin",
         "clientBtn": "Sign in as client",
+        "adminHint": "The DJ's side: clients, events, inquiries, contracts and playlists.",
+        "clientHint": "The client's side ({name}): event details, contract and playlist.",
         "error": "Couldn't sign in to the demo. Please try again."
       }
     },
@@ -538,7 +541,9 @@
         "server": {
           "success": {
             "title": "Check your inbox",
-            "description": "We've sent you an email with instructions to reset your password."
+            "description": "We've sent you an email with instructions to reset your password.",
+            "demoTitle": "Demo version",
+            "demoDescription": "No email is sent in the demo, so a password reset link can't reach you."
           },
           "error": {
             "title": "Something went wrong",
@@ -703,11 +708,17 @@
     "description": "The page you're looking for doesn't exist or has been moved. Check the address or go back to the homepage.",
     "action": "Back to homepage"
   },
+  "DemoBanner": {
+    "label": "Demo version",
+    "description": "the data resets every night and no emails are sent",
+    "github": "Code on GitHub",
+    "newTab": "(opens in a new tab)"
+  },
   "Metadata": {
-    "title": "Wedding DJ and MC in Lublin | {name}",
-    "description": "{name} — wedding & event DJ and host in Lublin and the surrounding region. Music, lighting and hosting of the highest class, backed by 12 years and 380+ events.",
-    "keywords": "wedding dj lublin,dj lublin,mc lublin,wedding dj,event dj,master of ceremonies,party dj,wedding host",
-    "ogAlt": "{name} — wedding and event DJ and host in Lublin and the surrounding region",
+    "title": "Wedding DJ and MC in {city} | {name}",
+    "description": "{name} — wedding & event DJ and host in {city} and the surrounding region. Music, lighting and hosting of the highest class, backed by 12 years and 380+ events.",
+    "keywords": "wedding dj {city},dj {city},mc {city},wedding dj,event dj,master of ceremonies,party dj,wedding host",
+    "ogAlt": "{name} — wedding and event DJ and host in {city} and the surrounding region",
     "terms": {
       "title": "Terms & Conditions",
       "description": "Terms and conditions for using the {name} website — rules, scope of services, intellectual property and contact."
@@ -1224,6 +1235,7 @@
           "serverMessage": {
             "success": "Contract {number} has been deleted.",
             "notFound": "This contract no longer exists.",
+            "demoLocked": "This contract belongs to the demo client account, so it can't be deleted – other visitors use it too.",
             "inUse": "This contract can't be deleted because other records still depend on it.",
             "unknown": "Something went wrong. Please try again."
           }
@@ -1263,6 +1275,7 @@
           },
           "serverMessage": {
             "success": "Contract {number} has been sent.",
+            "successDemo": "Contract {number} has been sent. This is a demo, so the client didn't get an email.",
             "notFound": "This contract no longer exists.",
             "alreadySent": "This contract has already been sent.",
             "successNoEmail": "Contract {number} has been sent, but the email to the client failed. Let them know yourself.",
@@ -1605,6 +1618,12 @@
         },
         "addonDescription": {
           "tooLong": "The description can have up to 300 characters"
+        },
+        "logoText": {
+          "tooLong": "Use up to 30 characters"
+        },
+        "socialUrl": {
+          "validation": "Enter a full link starting with https://"
         }
       }
     },
@@ -1890,6 +1909,7 @@
           "serverMessage": {
             "success": "{name} has been deleted.",
             "notFound": "This client no longer exists.",
+            "demoLocked": "This is the demo client account, so it can't be deleted – other visitors use it too.",
             "inUse": "This client can't be deleted because one of their events has a contract. Cancel the event instead.",
             "unknown": "Something went wrong. Please try again."
           }
@@ -1991,6 +2011,7 @@
           "serverMessage": {
             "success": "{name} has been deleted.",
             "notFound": "This event no longer exists.",
+            "demoLocked": "This event belongs to the demo client account, so it can't be deleted – other visitors use it too.",
             "inUse": "This event can't be deleted because it has a contract. Cancel the event instead.",
             "unknown": "Something went wrong. Please try again."
           }
@@ -2290,6 +2311,7 @@
           },
           "serverMessage": {
             "success": "The event was created and the client got a confirmation email.",
+            "successDemo": "The event was created. This is a demo, so no email was sent to the client.",
             "notFound": "This inquiry no longer exists.",
             "alreadyHandled": "This inquiry has already been handled.",
             "dateTaken": "There's already an event on this day.",

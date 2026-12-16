@@ -1,22 +1,23 @@
-import { siteConfig } from "@/config/site";
 import { ContactDataItemType } from "@/types/contact";
 import type { EventType } from "../../generated";
 
 // The hero date check scrolls here – to the form itself, not the top of the contact section
 export const CONTACT_FORM_ID = "contact-form";
 
-export const contactDetailsData: ContactDataItemType[] = [
-  {
-    nameKey: "email",
-    content: siteConfig.contact.email,
-    href: `mailto:${siteConfig.contact.email}`,
-  },
-  {
-    nameKey: "phone",
-    content: siteConfig.contact.number,
-    href: `tel:${siteConfig.contact.number}`,
-  },
-];
+// The DJ's email and phone from getSiteConfig() – an empty one isn't listed
+export function getContactDetails({
+  email,
+  phone,
+}: {
+  email: string;
+  phone: string;
+}): ContactDataItemType[] {
+  const items: ContactDataItemType[] = [
+    { nameKey: "email", content: email, href: `mailto:${email}` },
+    { nameKey: "phone", content: phone, href: `tel:${phone}` },
+  ];
+  return items.filter((item) => item.content);
+}
 
 // value = Prisma EventType, so an accepted inquiry maps straight onto an Event
 export const eventTypeKeys = [

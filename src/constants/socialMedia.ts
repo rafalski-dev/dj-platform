@@ -1,8 +1,12 @@
+import type { SiteConfig } from "@/data/site";
 import { SocialItem } from "@/types/socialMedia";
-import { siteConfig } from "@/config/site";
 
-export const socialMedia: SocialItem[] = [
-  { name: "Instagram", url: siteConfig.socialMedia.instagram, icon: "instagram" },
-  { name: "Facebook", url: siteConfig.socialMedia.facebook, icon: "facebook" },
-  { name: "YouTube", url: siteConfig.socialMedia.youtube, icon: "youtube" },
-];
+// The DJ's links from getSiteConfig() – an empty one isn't shown
+export function getSocialMedia(links: SiteConfig["socialMedia"]): SocialItem[] {
+  const items: SocialItem[] = [
+    { name: "Instagram", url: links.instagram, icon: "instagram" },
+    { name: "Facebook", url: links.facebook, icon: "facebook" },
+    { name: "YouTube", url: links.youtube, icon: "youtube" },
+  ];
+  return items.filter((item) => item.url);
+}

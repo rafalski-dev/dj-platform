@@ -1,7 +1,7 @@
 import { SectionPolicy } from "@/components/policy/sectionPolicy";
 import { SectionTitle } from "@/components/landing/shared/sections/sectionTitle";
 import { Wrapper } from "@/components/shared/wrapper";
-import { siteConfig } from "@/config/site";
+import { getSiteConfig } from "@/data/site";
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 
@@ -13,6 +13,8 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Metadata.privacy" });
 
+  const siteConfig = await getSiteConfig();
+
   return {
     title: t("title"),
     description: t("description", { name: siteConfig.name }),
@@ -22,6 +24,7 @@ export async function generateMetadata({
 
 export default async function PrivacyPolicy() {
   const t = await getTranslations("PrivacyPolicy");
+  const siteConfig = await getSiteConfig();
   return (
     <main className="py-25 md:py-35 lg:py-45">
       <Wrapper>
@@ -31,9 +34,9 @@ export default async function PrivacyPolicy() {
             <SectionPolicy
               title={t("policy.1.title")}
               content={t("policy.1.content", {
-                email: siteConfig.contact.email,
+                email: siteConfig.email,
                 brandName: siteConfig.fullName,
-                address: `${siteConfig.address.city} ${siteConfig.address.zipCode}, ${siteConfig.address.street} ${siteConfig.address.doorNumber}`,
+                address: siteConfig.address,
               })}
             />
             <SectionPolicy
@@ -58,13 +61,13 @@ export default async function PrivacyPolicy() {
             <SectionPolicy
               title={t("policy.6.title")}
               content={t("policy.6.content")}
-              footer={t("policy.6.footer", { email: siteConfig.contact.email })}
+              footer={t("policy.6.footer", { email: siteConfig.email })}
             />
             <SectionPolicy title={t("policy.7.title")} content={t("policy.7.content")} />
             <SectionPolicy
               title={t("policy.8.title")}
               content={t("policy.8.content", {
-                email: siteConfig.contact.email,
+                email: siteConfig.email,
               })}
               boxStyles="border-0 pb-0"
             />

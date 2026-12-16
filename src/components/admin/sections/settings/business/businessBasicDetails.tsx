@@ -20,6 +20,12 @@ export function BusinessBasicDetails() {
           label="Business name"
           placeholder="DJ Maven Events"
         />
+        <ControlledInput
+          control={control}
+          name="logoText"
+          label="Logo text (when shorter than the business name)"
+          placeholder="Maven"
+        />
         <div className="flex flex-col gap-3 md:flex-row">
           <ControlledInput
             control={control}

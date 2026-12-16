@@ -102,7 +102,7 @@ export function EditClientForm({ fetchedData, clientId }: EditClientFormProps) {
                 <Contact />
                 <Address />
               </div>
-              <div className="flex flex-col gap-5 lg:sticky lg:top-23 lg:w-2/5 lg:self-start">
+              <div className="flex flex-col gap-5 lg:sticky lg:top-[calc(5.75rem+var(--demo-bar))] lg:w-2/5 lg:self-start">
                 {clientType === "Individual" ? <IndividualSummary /> : <BusinessSummary />}
                 {errors.root?.serverError && (
                   <FormError error={errors.root.serverError.message} className="mt-0" />

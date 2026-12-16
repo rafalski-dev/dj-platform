@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { isDateAvailable } from "@/data/events";
-import { siteConfig } from "@/config/site";
+import { getSiteConfig } from "@/data/site";
 import { CHATBOT_HISTORY_LIMIT } from "@/constants/chatbot";
 import { FAQData } from "@/constants/faq";
 import { anthropic } from "@/lib/anthropic";
@@ -9,17 +9,20 @@ import { chatbotRequestSchema, isoDateSchema } from "@/validation/chatbot";
 import { getTranslations } from "next-intl/server";
 import { NextRequest } from "next/server";
 
-const checkAvailabilityTool: Anthropic.Tool = {
-  name: "check_availability",
-  description: `Checks if ${siteConfig.name} is free on a given date. Use it whenever the user asks about a specific date.`,
-  input_schema: {
-    type: "object",
-    properties: {
-      date: { type: "string", description: "The event date in YYYY-MM-DD format" },
+// The DJ's name comes from the database, so the tool is built per request
+function createCheckAvailabilityTool(djName: string): Anthropic.Tool {
+  return {
+    name: "check_availability",
+    description: `Checks if ${djName} is free on a given date. Use it whenever the user asks about a specific date.`,
+    input_schema: {
+      type: "object",
+      properties: {
+        date: { type: "string", description: "The event date in YYYY-MM-DD format" },
+      },
+      required: ["date"],
     },
-    required: ["date"],
-  },
-};
+  };
+}
 
 // "sv-SE" formats as YYYY-MM-DD – today in Poland, not in UTC
 function getTodayInWarsaw() {
@@ -41,6 +44,7 @@ export async function POST(request: NextRequest) {
   }
 
   const { locale } = result.data;
+  const siteConfig = await getSiteConfig();
 
   // Before anything else – every message costs money, so bots count too
   const limit = await rateLimit("chatbot");
@@ -50,7 +54,7 @@ export async function POST(request: NextRequest) {
       {
         error: tChatbot("tooManyRequests", {
           minutes: limit.retryAfterMinutes,
-          phone: siteConfig.contact.number,
+          phone: siteConfig.phone,
         }),
       },
       { status: 429 },
@@ -80,7 +84,7 @@ export async function POST(request: NextRequest) {
 
       Rules:
       - Answer only using the information in <faq>. Don't invent prices, dates or services.
-      - If the answer isn't in <faq>, say you don't know and suggest the contact form on this page or phone number ${siteConfig.contact.number}.
+      - If the answer isn't in <faq>, say you don't know and suggest the contact form on this page or phone number ${siteConfig.phone}.
       - Reply in the same language the user writes in (Polish or English).
       - Keep answers short: 2–4 sentences, friendly and natural.
       - Talk about ${siteConfig.name} in the third person.
@@ -97,7 +101,7 @@ export async function POST(request: NextRequest) {
       model: "claude-haiku-5-5",
       max_tokens: 500,
       system: system,
-      tools: [checkAvailabilityTool],
+      tools: [createCheckAvailabilityTool(siteConfig.name)],
     };
 
     // 1st call: Claude answers right away, or asks us to run the tool

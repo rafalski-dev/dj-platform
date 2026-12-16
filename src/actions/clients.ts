@@ -3,6 +3,7 @@
 import { clientDataFormatter } from "@/lib/actionHelpers";
 import { adminCheck } from "@/lib/auth-helpers";
 import { db } from "@/lib/db";
+import { DEMO_CLIENT_WHERE } from "@/constants/demo";
 import { getDbErrorKind } from "@/lib/prismaErrors";
 import { formatZodErrors } from "@/lib/utils";
 import { createClientSchema, CreateClientType } from "@/validation/clients";
@@ -54,6 +55,9 @@ export async function deleteClientAction(clientId: string) {
   let clientName: string;
 
   try {
+    const isDemoClient = await db.client.count({ where: { id: clientId, ...DEMO_CLIENT_WHERE } });
+    if (isDemoClient) return { status: "demoLocked", success: false, message: t("demoLocked") };
+
     const client = await db.client.delete({ where: { id: clientId } });
     clientName = client.name;
   } catch (error) {

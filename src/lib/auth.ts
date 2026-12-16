@@ -5,8 +5,8 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { db } from "./db";
 import { sendEmail } from "./resend";
 import { linkClientAccount } from "./linkClientAccount";
-import { siteConfig } from "@/config/site";
-import { IS_DEMO_MODE } from "@/constants/demo";
+import { getSiteConfig } from "@/data/site";
+import { appConfig } from "@/config/app";
 import { ForeignUserTemplate } from "@/templates/emails/foreignUserTemplate";
 import { ResetPasswordTemplate } from "@/templates/emails/resetPasswordTemplate";
 import { VerifyEmailTemplate } from "@/templates/emails/verifyEmailTemplate";
@@ -18,7 +18,19 @@ import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
 // Demo accounts are shared by everyone who opens the demo – one visitor can't lock the others out
-const DEMO_LOCKED_PATHS = ["/change-password", "/change-email"];
+// (new password or email, a linked Google account with the password unlinked, everyone signed out)
+// or rename them. /delete-user is off anyway, listed in case it's turned on
+const DEMO_LOCKED_PATHS = [
+  "/change-password",
+  "/change-email",
+  "/update-user",
+  "/link-social",
+  "/unlink-account",
+  "/revoke-session",
+  "/revoke-sessions",
+  "/revoke-other-sessions",
+  "/delete-user",
+];
 
 function getLocaleFromRequest(request?: Request) {
   const referer = request?.headers.get("referer");
@@ -56,7 +68,7 @@ export const auth = betterAuth({
       if (session?.user.isDemo) {
         throw new APIError("FORBIDDEN", {
           code: "DEMO_ACCOUNT_LOCKED",
-          message: "Demo accounts can't change their password or email",
+          message: "Demo accounts are shared, so their account settings can't be changed",
         });
       }
     }),
@@ -78,7 +90,9 @@ export const auth = betterAuth({
         const locale = getLocaleFromRequest(request);
         const t = await getTranslations({ locale, namespace: "Emails.ConfirmEmailChange" });
 
+        const siteConfig = await getSiteConfig();
         const email = VerifyEmailTemplate({
+          site: siteConfig,
           locale,
           verifyUrl: url,
           messages: {
@@ -126,13 +140,15 @@ export const auth = betterAuth({
     enabled: true,
     autoSignIn: false,
     // the demo sends no emails, so a new account there can sign in without the link
-    requireEmailVerification: !IS_DEMO_MODE,
+    requireEmailVerification: appConfig.features.emailVerification,
     revokeSessionsOnPasswordReset: true,
     onExistingUserSignUp: async ({ user }, request) => {
       const locale = getLocaleFromRequest(request);
       const t = await getTranslations({ locale, namespace: "Emails.ExistingAccount" });
 
+      const siteConfig = await getSiteConfig();
       const email = ForeignUserTemplate({
+        site: siteConfig,
         locale,
         preview: t("preview"),
         heading: t("heading"),
@@ -164,7 +180,9 @@ export const auth = betterAuth({
       const locale = getLocaleFromRequest(request);
       const t = await getTranslations({ locale, namespace: "Emails.ResetPassword" });
 
+      const siteConfig = await getSiteConfig();
       const email = ResetPasswordTemplate({
+        site: siteConfig,
         locale,
         resetUrl: url,
         messages: {
@@ -195,7 +213,9 @@ export const auth = betterAuth({
       const locale = getLocaleFromRequest(request);
       const t = await getTranslations({ locale, namespace: "Emails.PasswordChanged" });
 
+      const siteConfig = await getSiteConfig();
       const email = PasswordChangedTemplate({
+        site: siteConfig,
         locale,
         loginUrl: `${process.env.BETTER_AUTH_URL}${getPathname({ href: "/login", locale })}`,
         messages: {
@@ -232,7 +252,9 @@ export const auth = betterAuth({
       const namespace = user.emailVerified ? "Emails.VerifyNewEmail" : "Emails.VerifyEmail";
       const t = await getTranslations({ locale, namespace });
 
+      const siteConfig = await getSiteConfig();
       const email = VerifyEmailTemplate({
+        site: siteConfig,
         locale,
         verifyUrl: url,
         messages: {

@@ -3,6 +3,7 @@ import { SectionLabel } from "@/components/landing/shared/sections/sectionLabel"
 import { SectionDescription } from "@/components/landing/shared/sections/sectionDescription";
 import { StarIcon } from "@/components/ui/icons/starIcon";
 import { getTranslations } from "next-intl/server";
+import { getSiteConfig } from "@/data/site";
 import { CustomImage } from "@/components/landing/shared/customImage";
 import { BgGlowOrb } from "@/components/ui/decorations/glowOrbs";
 import { Section } from "@/components/landing/shared/sections/section";
@@ -11,7 +12,7 @@ import { HeroDateCheck } from "./heroDateCheck";
 import { ShinyText } from "@/components/ui/decorations/shinyText";
 
 export async function Hero() {
-  const t = await getTranslations("LandingPage");
+  const [t, siteConfig] = await Promise.all([getTranslations("LandingPage"), getSiteConfig()]);
 
   return (
     <Section className="relative pt-25 pb-16 md:pt-35 md:pb-24 lg:flex lg:min-h-[min(100dvh,980px)] lg:items-center lg:pt-24 lg:pb-12">
@@ -36,7 +37,7 @@ export async function Hero() {
                 easing="linear"
                 yoyo
               >
-                {t("Hero.title")}
+                {t("Hero.title", { city: siteConfig.city })}
               </ShinyText>
             </h1>
             <div className="animate-rise delay-160">

@@ -1,15 +1,17 @@
 "use server";
 
 import { PutObjectCommand } from "@aws-sdk/client-s3";
+import { appConfig } from "@/config/app";
 import { adminCheck } from "@/lib/auth-helpers";
 import { buildContractPdf } from "@/lib/contractPdf";
 import { db } from "@/lib/db";
+import { DEMO_CLIENT_WHERE } from "@/constants/demo";
 import { getDbErrorKind } from "@/lib/prismaErrors";
 import { r2 } from "@/lib/r2";
 import { formatZodErrors } from "@/lib/utils";
 import { createContractSchema, CreateContractSchema } from "@/validation/contracts";
 import { getFormatter, getTranslations } from "next-intl/server";
-import { siteConfig } from "@/config/site";
+import { getSiteConfig } from "@/data/site";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { sendEmail } from "@/lib/resend";
@@ -79,6 +81,11 @@ export async function deleteContractAction(contractId: string) {
   let contractNumber: string;
 
   try {
+    const isDemoContract = await db.contract.count({
+      where: { id: contractId, event: { client: DEMO_CLIENT_WHERE } },
+    });
+    if (isDemoContract) return { status: "demoLocked", success: false, message: t("demoLocked") };
+
     const contract = await db.contract.delete({ where: { id: contractId } });
     contractNumber = contract.contractNumber ?? "";
   } catch (error) {
@@ -140,10 +147,17 @@ export async function sendContractAction(contractId: string) {
   const isEmailSent = await sendContractReadyEmail(contract);
   const number = contract.contractNumber ?? "";
 
+  // the demo sends no emails – don't tell the DJ the client got one
+  const messageKey = !appConfig.features.sendEmails
+    ? "successDemo"
+    : isEmailSent
+      ? "success"
+      : "successNoEmail";
+
   return {
     success: true,
     status: "success",
-    message: isEmailSent ? t("success", { number }) : t("successNoEmail", { number }),
+    message: t(messageKey, { number }),
   };
 }
 
@@ -169,7 +183,9 @@ async function sendContractReadyEmail(contract: {
   });
 
   try {
+    const siteConfig = await getSiteConfig();
     const email = ForeignUserTemplate({
+      site: siteConfig,
       locale,
       preview: t("preview", { date: eventDate }),
       heading: t("heading"),

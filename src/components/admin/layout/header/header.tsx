@@ -13,13 +13,17 @@ export async function HeaderAdmin() {
   return (
     <header
       className={
-        "bg-background/70 border-border fixed top-0 left-0 z-50 w-full border-b backdrop-blur-md print:hidden"
+        "bg-background/70 border-border fixed top-(--demo-bar) left-0 z-50 w-full border-b backdrop-blur-md print:hidden"
       }
     >
       <Wrapper>
         <div className={"flex items-center justify-between py-4"}>
           <div className="flex w-full items-center">
-            <Logo href="/admin" iconSize={22} className="mb-0.75 w-30 text-[24px] lg:text-[20px]" />
+            <Logo
+              href="/admin"
+              iconSize={22}
+              className="mb-0.75 shrink-0 text-[24px] lg:text-[20px]"
+            />
           </div>
           <div className="hidden lg:block">
             <div className="flex">

@@ -1,4 +1,4 @@
-import { siteConfig } from "@/config/site";
+import { getSiteConfig } from "@/data/site";
 import { Section } from "@/components/landing/shared/sections/section";
 import { SectionDescription } from "@/components/landing/shared/sections/sectionDescription";
 import { SectionLabel } from "@/components/landing/shared/sections/sectionLabel";
@@ -11,7 +11,10 @@ import { CustomImage } from "@/components/landing/shared/customImage";
 import aboutImg from "@/assets/images/about.jpg";
 
 export async function About() {
-  const t = await getTranslations("LandingPage.About");
+  const [t, siteConfig] = await Promise.all([
+    getTranslations("LandingPage.About"),
+    getSiteConfig(),
+  ]);
   return (
     <Section anchorLink={t("id")}>
       <Wrapper>

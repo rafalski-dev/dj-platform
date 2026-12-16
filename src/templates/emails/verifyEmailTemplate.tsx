@@ -12,9 +12,13 @@ import {
   Text,
 } from "@react-email/components";
 import { VerifyEmailTemplateProps } from "@/types/template";
-import { siteConfig } from "@/config/site";
 
-export function VerifyEmailTemplate({ locale, verifyUrl, messages }: VerifyEmailTemplateProps) {
+export function VerifyEmailTemplate({
+  site,
+  locale,
+  verifyUrl,
+  messages,
+}: VerifyEmailTemplateProps) {
   return (
     <Html lang={locale}>
       <Head />
@@ -23,7 +27,7 @@ export function VerifyEmailTemplate({ locale, verifyUrl, messages }: VerifyEmail
         <Container style={container}>
           <Row>
             <Column style={cardPad}>
-              <Text style={brand}>{siteConfig.name}</Text>
+              <Text style={brand}>{site.name}</Text>
               <Heading style={heading}>{messages.heading}</Heading>
 
               <Text style={text}>{messages.greeting}</Text>
@@ -38,7 +42,7 @@ export function VerifyEmailTemplate({ locale, verifyUrl, messages }: VerifyEmail
               <Hr style={hr} />
 
               <Text style={footnote}>{messages.ignore}</Text>
-              <Text style={footnote}>{siteConfig.url}</Text>
+              <Text style={footnote}>{site.url}</Text>
             </Column>
           </Row>
         </Container>

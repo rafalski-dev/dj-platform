@@ -55,6 +55,11 @@ export type ChangePasswordType = z.infer<ReturnType<typeof changePasswordSchema>
 export function businessDetailsSchema(t: SettingsTranslator) {
   return z.object({
     businessName: z.string().trim(),
+    // optional – the logo shows the business name when it's empty
+    logoText: z
+      .string()
+      .trim()
+      .max(30, { error: t("fields.logoText.tooLong") }),
     firstName: z
       .string()
       .trim()
@@ -90,7 +95,20 @@ export function businessDetailsSchema(t: SettingsTranslator) {
       .min(1, { error: t("fields.city.required") }),
     region: z.string().trim(),
     country: z.string().trim(),
+    // optional – an empty link hides its icon in the landing footer
+    instagramUrl: socialUrlSchema(t),
+    facebookUrl: socialUrlSchema(t),
+    youtubeUrl: socialUrlSchema(t),
   });
+}
+
+function socialUrlSchema(t: SettingsTranslator) {
+  return z
+    .string()
+    .trim()
+    .refine((val) => val === "" || /^https?:\/\/\S+\.\S+$/.test(val), {
+      error: t("fields.socialUrl.validation"),
+    });
 }
 
 export type BusinessDetailsType = z.infer<ReturnType<typeof businessDetailsSchema>>;

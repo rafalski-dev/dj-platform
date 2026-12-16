@@ -24,8 +24,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
     <>
       <HeaderClient />
       <Wrapper>
-        <div className="grid min-h-dvh grid-cols-1 pt-18 lg:grid-cols-[250px_1fr]">
-          <aside className="border-border hidden h-[calc(100dvh-4.5rem)] border-r pr-5 lg:sticky lg:top-18 lg:flex lg:flex-col lg:justify-between lg:py-8">
+        <div className="grid min-h-[calc(100dvh-var(--demo-bar))] grid-cols-1 pt-18 lg:grid-cols-[250px_1fr]">
+          <aside className="border-border hidden h-[calc(100dvh-4.5rem-var(--demo-bar))] border-r pr-5 lg:sticky lg:top-[calc(4.5rem+var(--demo-bar))] lg:flex lg:flex-col lg:justify-between lg:py-8">
             <NavigationClientDesktop
               eventSelector={<EventSelector />}
               hasEvent={hasEvent}

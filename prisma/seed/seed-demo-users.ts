@@ -4,14 +4,7 @@ import { hashPassword } from "better-auth/crypto";
 import { Role } from "../../generated";
 
 // Run last – the client account is linked with the client from seed-clients.ts
-async function seedDemoUsers() {
-  // only the local database, or any database when it is the demo (NEXT_PUBLIC_DEMO_MODE)
-  if (
-    !process.env.DATABASE_URL?.includes("localhost") &&
-    process.env.NEXT_PUBLIC_DEMO_MODE !== "true"
-  ) {
-    throw new Error("Seeds run only on localhost or in the demo");
-  }
+export async function seedDemoUsers() {
   if (!process.env.DEMO_ACCOUNTS_PASSWORD) {
     throw new Error("DEMO_ACCOUNTS_PASSWORD is missing in .env");
   }
@@ -30,15 +23,20 @@ async function seedDemoUsers() {
       businessDetails: {
         create: {
           businessName: "DJ Maven",
+          logoText: "Maven",
           firstName: "Maks",
           lastName: "Wiśniewski",
-          phone: "500100200",
-          email: DEMO_ACCOUNTS.admin.email,
+          // the landing, SEO and emails show these (getSiteConfig()) – the demo brand, not a real DJ
+          phone: "500 100 200",
+          email: "contact@djmaven.com",
           streetAndNumber: "ul. Muzyczna 7",
           postcode: "20-001",
           city: "Lublin",
           region: "lubelskie",
           country: "Polska",
+          instagramUrl: "https://www.instagram.com/",
+          facebookUrl: "https://www.facebook.com/",
+          youtubeUrl: "https://www.youtube.com/",
         },
       },
       contractSettings: { create: { overtimeRate: 400 } },
@@ -71,13 +69,3 @@ async function seedDemoUsers() {
 
   console.log(`Created demo users: ${admin.email}, ${client.email}`);
 }
-
-seedDemoUsers()
-  .then(async () => {
-    await db.$disconnect();
-  })
-  .catch(async (error) => {
-    console.error(error);
-    await db.$disconnect();
-    process.exit(1);
-  });

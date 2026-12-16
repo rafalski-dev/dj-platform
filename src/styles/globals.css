@@ -106,6 +106,14 @@
   /* Skeleton */
   --skeleton-base: rgb(33, 28, 20);
   --skeleton-second: rgb(27, 23, 17);
+
+  /* Height of the demo banner – 0 outside the demo */
+  --demo-bar: 0px;
+}
+
+/* layout.tsx adds the "demo" class to <html> in the demo deployment */
+:root.demo {
+  --demo-bar: 2rem;
 }
 
 @layer base {
@@ -117,6 +125,8 @@
 
   html {
     scrollbar-gutter: stable;
+    /* anchors (scroll-mt-*) land below the demo banner too */
+    scroll-padding-top: var(--demo-bar);
   }
 
   body {

@@ -590,14 +590,7 @@ const businessClientsData: BusinessSeed[] = [
   },
 ];
 
-async function seedClient() {
-  // only the local database, or any database when it is the demo (NEXT_PUBLIC_DEMO_MODE)
-  if (
-    !process.env.DATABASE_URL?.includes("localhost") &&
-    process.env.NEXT_PUBLIC_DEMO_MODE !== "true"
-  ) {
-    throw new Error("Seeds run only on localhost or in the demo");
-  }
+export async function seedClients() {
   await db.contract.deleteMany();
   await db.playlist.deleteMany();
   await db.event.deleteMany();
@@ -637,17 +630,9 @@ async function seedClient() {
     createdAt: new Date(Date.now() - index * WEEK_IN_MS),
   }));
 
-  const clients = await db.client.createMany({ data: clientsWithDates });
+  const { count } = await db.client.createMany({ data: clientsWithDates });
 
-  console.log(clients);
+  console.log(
+    `Seeded ${count} clients (${individualClients.length} individual, ${businessClients.length} business)`,
+  );
 }
-
-seedClient()
-  .then(async () => {
-    await db.$disconnect();
-  })
-  .catch(async (err) => {
-    console.error(err);
-    await db.$disconnect();
-    process.exit(1);
-  });

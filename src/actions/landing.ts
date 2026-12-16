@@ -4,7 +4,7 @@ import { EmailTemplate } from "@/templates/emails/emailTemplate";
 import { resend, sendEmail } from "@/lib/resend";
 import { eventTypeKeys } from "@/constants/contact";
 import { isDateAvailable } from "@/data/events";
-import { siteConfig } from "@/config/site";
+import { getSiteConfig } from "@/data/site";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { db } from "@/lib/db";
@@ -21,6 +21,7 @@ import {
 import { TZDate } from "@date-fns/tz";
 import { format } from "date-fns";
 import { getLocale, getTranslations } from "next-intl/server";
+import { appConfig } from "@/config/app";
 import z from "zod";
 
 export async function checkDateAction(date: Date): Promise<CheckDateResult> {
@@ -33,7 +34,7 @@ export async function checkDateAction(date: Date): Promise<CheckDateResult> {
       status: "rateLimited",
       message: t("serverMessage.tooManyRequests", {
         minutes: limit.retryAfterMinutes,
-        phone: siteConfig.contact.number,
+        phone: (await getSiteConfig()).phone,
       }),
     };
 
@@ -62,7 +63,7 @@ export async function sendContactFormAction(formData: ContactSchema): Promise<Co
       status: "rateLimited",
       message: t("serverMessage.tooManyRequests", {
         minutes: limit.retryAfterMinutes,
-        phone: siteConfig.contact.number,
+        phone: (await getSiteConfig()).phone,
       }),
     };
 
@@ -124,10 +125,12 @@ export async function sendContactFormAction(formData: ContactSchema): Promise<Co
       locale: routing.defaultLocale,
     });
 
-    // Sent from the landing page and from the client panel – so the email doesn't say where it came from
+    // Sent from the landing page and from the client panel – so the email doesn't say where it came from.
+    // To the DJ's email from Settings → Business details
+    const siteConfig = await getSiteConfig();
     const { error } = await sendEmail({
       from: `${siteConfig.name} <contact@rafalski.dev>`,
-      to: ["contact@rafalski.dev"],
+      to: [siteConfig.email],
       replyTo: validatedFormData.email,
       subject: `New booking enquiry – ${validatedFormData.firstName} ${validatedFormData.lastName}`,
       react: EmailTemplate({
@@ -145,7 +148,9 @@ export async function sendContactFormAction(formData: ContactSchema): Promise<Co
     console.error("Inquiry notification email failed", err);
   }
 
-  return { success: true, status: "success", message: t("serverMessage.success") };
+  // the demo sends no emails – nobody will "contact you shortly", so say where the inquiry went
+  const messageKey = appConfig.features.sendEmails ? "success" : "successDemo";
+  return { success: true, status: "success", message: t(`serverMessage.${messageKey}`) };
 }
 
 export async function subscribeNewsletterAction(email: string): Promise<NewsletterResult> {

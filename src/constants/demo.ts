@@ -1,11 +1,12 @@
-// Feature flag of the demo version (Vercel). NEXT_PUBLIC_, because the login page (client) needs it too
-export const IS_DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
+import type { Prisma } from "../../generated";
 
-// Shared demo accounts, created by prisma/seed/seed-demo-users.ts – the password is DEMO_ACCOUNTS_PASSWORD in .env.
-// The client is a seeded client with an upcoming event, so the client panel isn't empty
 export const DEMO_ACCOUNTS = {
   admin: { name: "DJ Maven", email: "admin@example.com" },
   client: { name: "Natalia Baran", email: "natalia.baran@example.com" },
 } as const;
 
 export type DemoRole = keyof typeof DEMO_ACCOUNTS;
+
+// The client record of the shared demo client account (Natalia) – a Prisma filter for "is this hers?".
+// Every visitor signs in to it, so the demo admin can't delete it (or its events and contracts)
+export const DEMO_CLIENT_WHERE = { user: { isDemo: true } } satisfies Prisma.ClientWhereInput;

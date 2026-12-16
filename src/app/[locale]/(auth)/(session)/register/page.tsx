@@ -16,7 +16,7 @@ import { Separator } from "@/components/ui/shadcn/separator";
 import { Spinner } from "@/components/ui/shadcn/spinner";
 import { toast } from "@/components/ui/shadcn/toast";
 import { getPathname, Link, useRouter } from "@/i18n/navigation";
-import { IS_DEMO_MODE } from "@/constants/demo";
+import { appConfig } from "@/config/app";
 import { authClient } from "@/lib/auth-client";
 import { getErrorTranslation } from "@/lib/utils";
 import { createRegisterSchema } from "@/validation/auth";
@@ -69,7 +69,7 @@ export default function Register() {
     }
 
     // the demo sends no verification email – the new account can sign in right away
-    if (IS_DEMO_MODE) {
+    if (!appConfig.features.emailVerification) {
       toast.add({
         type: "success",
         title: t("Register.form.server.success.title"),
